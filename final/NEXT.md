@@ -2,7 +2,7 @@
 
 ## Hand in by 12/20 23:59
 1. `final/slides/Team03.pdf` (29 pages, keep this exact name).
-2. Concept video link: https://seatsaver-live.vercel.app/video  (file: `final/video/SeatSaver-concept-video.mp4`, subtitles: the `.srt` next to it).
+2. Concept video (music only, no voice) link: https://seatsaver-live.vercel.app/video  (file: `final/video/SeatSaver-concept-video.mp4`, subtitles: the `.srt` next to it).
 
 ## Live
 - Presentation: https://seatsaver-live.vercel.app (arrow keys, S = speaker notes, ? = all keys). How to run offline: `present/README.md`.

@@ -1,5 +1,7 @@
 # Concept video: asset inventory
 
+> **Dec 19 update:** the final video has no voice-over. Its music is `music/cafe-lofi.wav`, an original track made by `render/music.py` (no samples, no downloads). Notes below about voice and `ambient-bed.wav` are for the older version.
+
 Every picture and clip we can reuse, where it is, and which scene in `SCRIPT.md` uses it.
 Paths are from the repo root. Sizes in pixels. Durations measured with `ffprobe`.
 

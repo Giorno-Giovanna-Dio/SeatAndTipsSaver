@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the concept video from the presentation website (present/) plus a few full-screen scenes.
   python3 final/video/render/build_video.py [--only id,id] [--join]
-Needs timeline.json and vo/full-vo-with-music.wav (made by full_audio.py).
+Sound is music only (no voice-over): music/cafe-lofi.wav, made by music.py. Scene times come from timeline.json.
 Each part is rendered 8 frames longer than its slot, and those 8 frames are the crossfade into the next part,
 so every part still starts exactly where its voice line expects it."""
 import json, os, subprocess, sys
@@ -30,9 +30,9 @@ for k, s in enumerate(S):
     if k: fc.append(f'{prev}[{k}:v]xfade=transition=fade:duration={X:.5f}:offset={s["start"]:.5f}[x{k}]'); prev = f'[x{k}]'
 fc.append(f'{prev}fade=t=in:d=0.4,fade=t=out:st={TL["total"] - 0.8}:d=0.8,format=yuv420p[v]')
 out = f'{V}/SeatSaver-concept-video.mp4'
-subprocess.run(['ffmpeg', '-v', 'error', '-y', *inp, '-i', f'{V}/vo/full-vo-with-music.wav', '-filter_complex', ';'.join(fc), '-map', '[v]', '-map', f'{len(S)}:a',
-                '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-r', '30', '-t', str(TL['total']), '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out], check=True)
-# subtitles: split each voice line into sentences, timed by length
+subprocess.run(['ffmpeg', '-v', 'error', '-y', *inp, '-i', f'{V}/music/cafe-lofi.wav', '-filter_complex', ';'.join(fc), '-map', '[v]', '-map', f'{len(S)}:a',
+                '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-r', '30', '-t', str(TL['total']), '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out], check=True)
+# subtitles: the old voice-over script, kept as optional on-screen explanations
 import re
 def tc(x): return f'{int(x//3600):02}:{int(x%3600//60):02}:{int(x%60):02},{int(x%1*1000):03}'
 text = dict(l.split('|', 1) for l in open(f'{V}/vo/lines.txt').read().strip().split('\n')); n = 0; srt = []

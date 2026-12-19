@@ -1,5 +1,7 @@
 # SeatSaver concept video: script (draft 1)
 
+> **Dec 19 update:** the final video has no voice-over. It uses music only (`render/music.py`). The voice-over text below is kept as the optional subtitles.
+
 - Length: **3:31.5** (16 scenes). Timings below come from the measured voice-over files in `vo/` (`vo/durations.txt`).
 - Style: crowdfunding pitch. Warm, plain voice. Espresso background, copper accents, cream text (brand colors from `final/FACTS.md`).
 - Every number and claim is from `final/FACTS.md`. Nothing here may be added unless it is in FACTS first.
