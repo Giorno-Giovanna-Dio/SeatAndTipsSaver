@@ -16,7 +16,7 @@ The Expo app has the same look as the guest website since 2026-12-20. Its pictur
 ## Left to do
 - 12/21: hand in `final/report/Team03_Report.pdf` (source `report.html`, rebuild with `node final/report/build.js`, charts with `figs/make_figs.py`). Read it once first. Practise the talk.
 - 12/25 23:55: PeerReview_03_41370034H.pdf and TeamEvaluation_03_41370034H.pdf.
-- Try the app on a real phone in Expo Go (tested: web build 10/10, and Expo Go in the iPhone 17 simulator; not a real phone yet).
+- Try the app on a real phone in Expo Go (it opened and loaded live seats on David's iPhone on 12/20; walk through check-in, staff and admin once before the talk).
 - Ask David: merge `final-deliverables` into `main`?
 
 ## Weak spots a professor could ask about (final/proof/RECEIPTS.md)

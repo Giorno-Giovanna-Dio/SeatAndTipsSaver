@@ -1,0 +1,13 @@
+PASS guest: demo account made on first use, logged in
+PASS guest: checked in at T4
+PASS staff: Mei created on first use, logged in
+PASS staff: duties 1, 2, 4 saved on the server once
+PASS staff: activity and earnings open
+PASS admin: logged in, overview shows the live tables
+PASS admin: guest's order accepted
+PASS admin: tips page opens
+PASS admin: ended the guest's session after a second tap
+PASS back to guest: still logged in, table released
+PASS logins are kept after a restart
+PASS demo data: all three roles work without a server
+PASS no page errors

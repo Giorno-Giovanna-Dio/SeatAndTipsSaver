@@ -12,6 +12,8 @@ export default function RootLayout() {
         <StatusBar style="dark" />
         <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: C.cream } }}>
           <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="crew" />
+          <Stack.Screen name="manager" />
           <Stack.Screen name="checkout" />
           <Stack.Screen name="settings" />
           <Stack.Screen name="table/[id]" />

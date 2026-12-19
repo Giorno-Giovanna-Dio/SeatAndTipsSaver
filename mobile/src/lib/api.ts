@@ -12,8 +12,11 @@ export class ApiError extends Error {
   }
 }
 
+export type CallOpts = { method?: string; body?: unknown; timeoutMs?: number; headers?: Record<string, string> };
+
 export interface Backend {
   readonly kind: "live" | "demo";
+  call<T>(path: string, opts?: CallOpts): Promise<T>; // used by the staff and admin screens
   health(): Promise<boolean>;
   tables(): Promise<{ tables: Table[]; camera: Camera }>;
   login(email: string, password: string): Promise<{ token: string; name: string }>;
@@ -39,10 +42,10 @@ export class LiveBackend implements Backend {
   readonly kind = "live" as const;
   constructor(private base: string, private token: string | null) {}
 
-  private async call<T>(path: string, opts: { method?: string; body?: unknown; timeoutMs?: number } = {}): Promise<T> {
+  async call<T>(path: string, opts: CallOpts = {}): Promise<T> {
     const ctl = new AbortController();
     const timer = setTimeout(() => ctl.abort(), opts.timeoutMs ?? 6000);
-    const headers: Record<string, string> = { "Content-Type": "application/json" };
+    const headers: Record<string, string> = { "Content-Type": "application/json", ...opts.headers };
     if (this.token) headers.Authorization = "Bearer " + this.token;
     try {
       const res = await fetch(this.base + path, {

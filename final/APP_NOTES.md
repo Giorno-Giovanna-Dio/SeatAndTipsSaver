@@ -50,7 +50,11 @@ The JS tests in `backend/tests/*.test.js` belong to the unused Node backend and 
 
 ## 3. The Expo app (`mobile/`)
 
-Expo SDK 58, TypeScript, Expo Router (tabs: Seats, Book, My table, Points; plus Check out and Settings).
+Expo SDK 58, TypeScript, Expo Router (guest tabs: Seats, Book, My table, Points; plus Check out and Settings).
+Tap the name under "SeatSaver" (top left) to switch between Guest, Staff (Log, Activity, Earnings) and Admin (Overview, Orders, Tips).
+Each login screen shows a demo account with a "Use demo account" button: guest `demo@example.com` / `seatsaver`, staff `Mei` / `2468`,
+admin `admin` / `admin`. The guest and Mei are created on the server the first time. Admin login only works on the café Wi-Fi.
+Live camera, room setup, table links and the room test stay on the admin website. Test: `mobile/scripts/verify_roles.py` (13 checks).
 It uses the same endpoints and login as the website (`website/app.js`): `POST /api/auth/signup|login` →
 `Authorization: Bearer <token>`, `/api/tables`, `/api/me`, `/api/checkin`, `/api/sessions/{id}/extend|leave|tip|checkout`,
 `/api/availability`, `/api/bookings`. Seats refresh every 3 s (polling; the website uses SSE, which React Native lacks).

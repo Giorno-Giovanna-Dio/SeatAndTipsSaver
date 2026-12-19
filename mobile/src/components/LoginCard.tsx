@@ -1,8 +1,8 @@
 import React, { useState } from "react";
-import { Pressable, Text } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import { useStore } from "@/lib/store";
 import { C } from "@/lib/theme";
-import { Button, Card, Field, H2, Muted } from "./ui";
+import { Button, Card, DemoLogin, Field, H2, Muted } from "./ui";
 
 // Customer account: email + password, same as the web app (POST /api/auth/login or /api/auth/signup).
 export function LoginCard({ onDone }: { onDone?: () => void }) {
@@ -30,6 +30,8 @@ export function LoginCard({ onDone }: { onDone?: () => void }) {
   };
 
   return (
+    <View style={{ gap: 12 }}>
+    <DemoLogin role="guest" names={["Email", "Password"]} onDone={onDone} />
     <Card>
       <H2 first>{signup ? "Create an account" : "Log in"}</H2>
       {mode === "demo" ? <Muted>Demo mode: any email and password works.</Muted> : null}
@@ -39,12 +41,13 @@ export function LoginCard({ onDone }: { onDone?: () => void }) {
       <Field label="Password" value={password} onChangeText={setPassword} secureTextEntry
         placeholder={signup ? "At least 6 characters" : ""} onSubmitEditing={submit} testID="password" />
       {msg ? <Text style={{ color: C.danger, fontSize: 14 }}>{msg}</Text> : null}
-      <Button title={signup ? "Create account" : "Log in"} onPress={submit} busy={busy} testID="login-submit" />
+      <Button title={signup ? "Create account" : "Log in"} kind="secondary" onPress={submit} busy={busy} testID="login-submit" />
       <Pressable onPress={() => { setSignup(!signup); setMsg(""); }} style={{ alignSelf: "center", minHeight: 44, justifyContent: "center" }}>
         <Text style={{ color: C.copper, fontWeight: "700" }}>
           {signup ? "Have an account? Log in" : "New here? Create an account"}
         </Text>
       </Pressable>
     </Card>
+    </View>
   );
 }

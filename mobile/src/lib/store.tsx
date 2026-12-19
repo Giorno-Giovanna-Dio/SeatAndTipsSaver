@@ -2,9 +2,21 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import Constants from "expo-constants";
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { Platform } from "react-native";
-import { LiveBackend, normalizeUrl, type Backend } from "./api";
+import { ApiError, LiveBackend, normalizeUrl, type Backend, type CallOpts } from "./api";
 import { DemoBackend } from "./demo";
-import type { Camera, Me, Table } from "./types";
+import type { Camera, Me, Table, WaiterRow } from "./types";
+
+// One app, three jobs. Guests use an email account, staff a name and PIN, admins a username and password.
+export type Role = "guest" | "crew" | "manager";
+export type StaffRole = Exclude<Role, "guest">;
+
+// Accounts for class demos, shown on the login screens. They only exist on our own demo server.
+export const DEMO_LOGIN: Record<Role, { user: string; secret: string }> = {
+  guest: { user: "demo@example.com", secret: "seatsaver" },
+  crew: { user: "Mei", secret: "2468" },
+  manager: { user: "admin", secret: "admin" },
+};
+const TOKEN_HEADER: Record<StaffRole, string> = { crew: "X-Waiter-Token", manager: "X-Staff-Token" };
 
 // Server address, first match wins:
 // 1. what the user saved in Settings
@@ -47,6 +59,13 @@ type Store = {
   retry(): Promise<void>;
   signIn(email: string, password: string, signup: boolean, name?: string): Promise<string>;
   signOut(): Promise<void>;
+  role: Role;
+  setRole(r: Role): void;
+  staffToken(r: StaffRole): string | undefined;
+  staffSignIn(r: StaffRole, user: string, secret: string): Promise<void>;
+  staffSignOut(r: StaffRole): void;
+  staffCall<T>(r: StaffRole, path: string, opts?: CallOpts): Promise<T>;
+  demoSignIn(r: Role): Promise<void>;
 };
 
 const Ctx = createContext<Store | null>(null);
@@ -67,6 +86,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [pendingTable, setPendingTable] = useState<string | null>(null);
   const [toast, setToast] = useState<Toast>(null);
   const fails = useRef(0);
+  const [role, setRole] = useState<Role>("guest");
+  const [staffTokens, setStaffTokens] = useState<Record<string, string>>({}); // "live:crew" -> token
 
   const mode: Mode = forceDemo ? "demo" : liveOk === null ? "connecting" : liveOk ? "live" : "demo";
   const token = mode === "demo" ? demoToken : liveToken;
@@ -80,6 +101,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       const [u, t, f] = await Promise.all([
         AsyncStorage.getItem("serverUrl"), AsyncStorage.getItem("token"), AsyncStorage.getItem("forceDemo"),
       ]);
+      try { setStaffTokens(JSON.parse((await AsyncStorage.getItem("staffTokens")) || "{}")); } catch { /* start logged out */ }
       if (u) setUrl(u);
       if (t) setLiveToken(t);
       if (f === "1") setForce(true);
@@ -181,7 +203,61 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     setMe(null);
   }, [mode]);
 
+  const keep = useCallback((key: string, tok: string | null) => {
+    setStaffTokens((cur) => {
+      const next = { ...cur };
+      if (tok) next[key] = tok;
+      else delete next[key];
+      AsyncStorage.setItem("staffTokens", JSON.stringify(next));
+      return next;
+    });
+  }, []);
+  const staffToken = useCallback((r: StaffRole) => staffTokens[`${backend.kind}:${r}`], [staffTokens, backend]);
+  const staffLogin = useCallback(async (r: StaffRole, user: string, secret: string) => {
+    const res = await backend.call<{ token: string }>(r === "crew" ? "/api/waiter/login" : "/api/staff/login", {
+      method: "POST", body: r === "crew" ? { name: user, pin: secret } : { username: user, password: secret },
+    });
+    return res.token;
+  }, [backend]);
+  const staffSignIn = useCallback(async (r: StaffRole, user: string, secret: string) => {
+    keep(`${backend.kind}:${r}`, await staffLogin(r, user, secret));
+  }, [backend, keep, staffLogin]);
+  const staffSignOut = useCallback((r: StaffRole) => keep(`${backend.kind}:${r}`, null), [backend, keep]);
+  const staffCall = useCallback(async <T,>(r: StaffRole, path: string, opts: CallOpts = {}) => {
+    try {
+      return await backend.call<T>(path, { ...opts, headers: { [TOKEN_HEADER[r]]: staffToken(r) || "" } });
+    } catch (e: any) {
+      if (e?.status === 401) staffSignOut(r);
+      throw e;
+    }
+  }, [backend, staffToken, staffSignOut]);
+
+  // One tap login for demos. The first time on a new server it also creates the demo guest or waiter.
+  const demoSignIn = useCallback(async (r: Role) => {
+    const { user, secret } = DEMO_LOGIN[r];
+    if (r === "guest") {
+      try { await signIn(user, secret, false); }
+      catch (e: any) {
+        if (e?.status !== 401) throw e;
+        await signIn(user, secret, true, "Amy");
+      }
+      return;
+    }
+    try { await staffSignIn(r, user, secret); }
+    catch (e: any) {
+      if (r !== "crew" || !(e?.status >= 400)) throw e;
+      const headers = { [TOKEN_HEADER.manager]: await staffLogin("manager", DEMO_LOGIN.manager.user, DEMO_LOGIN.manager.secret) };
+      const { waiters } = await backend.call<{ waiters: WaiterRow[] }>("/api/staff/waiters", { headers });
+      if (waiters.some((w) => w.name.toLowerCase() === user.toLowerCase())) {
+        throw new ApiError(`${user} has a different PIN on this server. An admin can change it.`, 409);
+      }
+      await backend.call("/api/staff/waiters", { method: "POST", headers, body: { name: user, pin: secret } });
+      await staffSignIn(r, user, secret);
+    }
+  }, [backend, signIn, staffLogin, staffSignIn]);
+
   const value: Store = {
+    role, setRole, staffToken, staffSignIn, staffSignOut, staffCall, demoSignIn,
     ready, mode, forceDemo, serverUrl, backend, token, tables, camera, me, updatedAt, pendingTable, toast,
     setPendingTable, showToast, refresh, setServerUrl, setForceDemo, retry, signIn, signOut,
   };

@@ -85,3 +85,43 @@ export type CheckoutResult = {
   checkout: { tip_twd: number | null; tip_pct: number | null };
   left?: LeaveResult | null;
 };
+
+// ---- staff and admin
+export type WaiterRow = { id: number; name: string; active: number | boolean };
+export type DutyLog = {
+  id: number; table_id: string; logged_at: string; status: string; reason?: string | null;
+  duties: number[]; duty_names: string[]; waiter_name?: string;
+};
+export type WaiterCard = {
+  tables: number; confirmed_visits: number; logs: number; flagged: number; first_visit_avg_min: number | null;
+  suggested_avg_pct: number | null; left_avg_pct: number | null; tips_twd: number; stars_avg: number | null; reviews: number;
+  comments: { stars: number | null; tags: string[]; comment: string | null }[];
+};
+export type WaiterMe = {
+  waiter: { id: number; name: string };
+  duties: Record<string, string>;
+  tables: { id: string; name: string; state: string }[];
+  recent_logs: DutyLog[];
+  to_log: { table_id: string; minutes: number }[];
+  card: WaiterCard;
+  tips_all_time_twd: number;
+  tips_by_table: { table_id: string; tip_twd: number }[];
+  camera: { active: boolean };
+};
+export type Summary = {
+  camera: Camera;
+  tables: Table[];
+  active_sessions: Session[];
+  recent_events: { id: number; table_id: string; prev_state: string | null; state: string; device_ts?: string; received_at: string; source?: string }[];
+};
+export type Order = {
+  id: number; table_id: string; status: string; created_at: string; total_twd: number;
+  items: { name: string; quantity: number; unit_price_twd: number }[];
+};
+export type TipsOverview = {
+  tables: { table_id: string; served: boolean; suggested_pct: number; started_at: string; served_by: { name: string }[]; reasons: string[]; confirmed_visits: number }[];
+  waiters: ({ id: number; name: string } & WaiterCard)[];
+  flagged: DutyLog[];
+  recent_checkouts: { id: number; created_at: string; table_id: string; served_by: string; suggested_pct: number | null; tip_twd: number | null; tip_pct: number | null; stars: number | null }[];
+  rules: { base: number; per_extra: number; max_extra: number; quick: number; slow: number; quick_min: number; slow_min: number; min: number; max: number };
+};

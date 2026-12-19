@@ -1,5 +1,5 @@
-PASS seat states change live: {'T3': ('free', 'occupied')}; app now shows T3 = 'Quiet corner Occupied Free ~01:33' (T1 before: 'Window 1 Free 2 seats')
-PASS signed up as amy1797697087@example.test
+PASS seat states change live: {'T1': ('occupied', 'away')}; app now shows T1 = 'Window 1 Away Free ~01:05' (T1 before: 'Window 1 Occupied Free ~02:10')
+PASS signed up as amy1797699333@example.test
 PASS deep link /table/T1 opened My table with the code filled in
 PASS checked in at T1; time left shows '120 min'
 PASS extended: time left now '180 min'

@@ -1,12 +1,12 @@
 import { router } from "expo-router";
 import React, { useState } from "react";
 import {
-  ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type TextInputProps, type ViewStyle,
+  ActivityIndicator, Image, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type TextInputProps, type ViewStyle,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { SvgXml } from "react-native-svg";
 import { ICON_PATHS, foodXml, tableXml, type IconName } from "@/lib/art";
-import { hhmm, useStore } from "@/lib/store";
+import { DEMO_LOGIN, hhmm, useStore, type Role } from "@/lib/store";
 import { C, STATE_COLOR, STATE_LABEL, onState, radius, shadow } from "@/lib/theme";
 import type { Table } from "@/lib/types";
 
@@ -84,17 +84,63 @@ export function Screen({ title, subtitle, children, back, footer, hideTitle }: {
   );
 }
 
+export const ROLES: Record<Role, { label: string; sub: string; path: "/" | "/crew" | "/manager"; icon: number }> = {
+  guest: { label: "Guest", sub: "Find a seat, check in, tip", path: "/", icon: require("../../assets/role-customer.png") },
+  crew: { label: "Staff", sub: "Log service, see your tips", path: "/crew", icon: require("../../assets/role-crew.png") },
+  manager: { label: "Admin", sub: "Tables, orders and tips", path: "/manager", icon: require("../../assets/role-manager.png") },
+};
+
+// Drawer from the bottom: pick which of the three apps to use.
+function RoleSheet({ open, close }: { open: boolean; close: () => void }) {
+  const { role, setRole } = useStore();
+  const insets = useSafeAreaInsets();
+  const go = (r: Role) => {
+    close();
+    if (r === role) return;
+    setRole(r);
+    if (router.canDismiss()) router.dismissAll();
+    router.replace(ROLES[r].path);
+  };
+  return (
+    <Modal visible={open} transparent animationType="slide" onRequestClose={close}>
+      <Pressable style={{ flex: 1 }} onPress={close} accessibilityLabel="Close" />
+      <View style={[s.sheet, { paddingBottom: 20 + insets.bottom }]}>
+        <View style={s.grab} />
+        <Text style={[s.h2, { marginBottom: 2 }]}>Use SeatSaver as</Text>
+        {(Object.keys(ROLES) as Role[]).map((r) => (
+          <Pressable key={r} testID={`role-${r}`} accessibilityRole="button" accessibilityState={{ selected: r === role }} onPress={() => go(r)}
+            style={[s.roleRow, r === role && { backgroundColor: C.tint, borderColor: C.copper }]}>
+            <Image source={ROLES[r].icon} style={{ width: 48, height: 48, borderRadius: 14 }} />
+            <View style={{ flex: 1 }}>
+              <Text style={{ fontSize: 17, fontWeight: "700", color: C.ink }}>{ROLES[r].label}</Text>
+              <Text style={{ fontSize: 14, color: C.muted }}>{ROLES[r].sub}</Text>
+            </View>
+            {r === role ? <Icon name="check" color={C.copper} /> : null}
+          </Pressable>
+        ))}
+      </View>
+    </Modal>
+  );
+}
+
 function TopBar({ topInset }: { topInset: number }) {
+  const { role } = useStore();
+  const [open, setOpen] = useState(false);
   return (
     <View style={[s.top, { paddingTop: topInset + 10 }]}>
       <View style={s.topIn}>
-        <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
-          <Image source={require("../../assets/icon.png")} style={{ width: 34, height: 34, borderRadius: 10 }} accessibilityIgnoresInvertColors />
+        <Pressable testID="role-switch" accessibilityRole="button" accessibilityLabel={`${ROLES[role].label}. Switch app`} onPress={() => setOpen(true)}
+          style={{ flexDirection: "row", alignItems: "center", gap: 10, minHeight: 44 }}>
+          <Image source={ROLES[role].icon} style={{ width: 34, height: 34, borderRadius: 10 }} accessibilityIgnoresInvertColors />
           <View>
             <Text style={s.brand}>SeatSaver</Text>
-            <Text style={{ fontSize: 12, color: C.muted, lineHeight: 14 }}>For guests</Text>
+            <View style={{ flexDirection: "row", alignItems: "center", gap: 2 }}>
+              <Text style={{ fontSize: 13, fontWeight: "600", color: C.copper, lineHeight: 17 }}>{ROLES[role].label}</Text>
+              <View style={{ transform: [{ rotate: "90deg" }] }}><Icon name="right" size={14} color={C.copper} /></View>
+            </View>
           </View>
-        </View>
+        </Pressable>
+        <RoleSheet open={open} close={() => setOpen(false)} />
         <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
           <StatusPill />
           <Pressable accessibilityRole="button" accessibilityLabel="Settings" onPress={() => router.push("/settings")} style={s.round}>
@@ -265,6 +311,48 @@ export function Row({ children, style }: { children: React.ReactNode; style?: Vi
   return <View style={[{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 10 }, style]}>{children}</View>;
 }
 
+// Asks once more before doing something that can't be undone ("End" -> "Sure?").
+export function ConfirmButton({ title, onPress }: { title: string; onPress: () => void }) {
+  const [ask, setAsk] = useState(false);
+  return <Button small kind={ask ? "primary" : "secondary"} title={ask ? "Sure?" : title} onPress={() => { if (ask) onPress(); setAsk(!ask); }} />;
+}
+
+export function Tiles({ items }: { items: [string | number, string, boolean?][] }) {
+  return (
+    <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10 }}>
+      {items.map(([v, l, hot]) => (
+        <View key={l} style={{ width: "47%", flexGrow: 1, backgroundColor: hot ? C.warnBg : C.soft, borderRadius: 18, padding: 14 }}>
+          <Text style={{ fontSize: 26, fontWeight: "800", letterSpacing: -0.6, color: hot ? C.warn : C.ink }}>{v}</Text>
+          <Text style={{ fontSize: 14, color: hot ? C.warn : C.muted }}>{l}</Text>
+        </View>
+      ))}
+    </View>
+  );
+}
+
+// Login details for class demos, with a button that uses them right away.
+export function DemoLogin({ role, names, onDone }: { role: Role; names: [string, string]; onDone?: () => void }) {
+  const { demoSignIn } = useStore();
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+  const d = DEMO_LOGIN[role];
+  return (
+    <View style={{ backgroundColor: C.tint, borderRadius: 18, padding: 16, gap: 10 }}>
+      <Text style={{ fontSize: 17, fontWeight: "700", color: C.ink }}>Demo account</Text>
+      {([[names[0], d.user], [names[1], d.secret]] as const).map(([k, v]) => (
+        <Row key={k}><Text style={s.muted}>{k}</Text><Text selectable style={{ fontSize: 16, fontWeight: "600", color: C.ink }}>{v}</Text></Row>
+      ))}
+      {err ? <Text style={{ color: C.danger, fontSize: 14 }}>{err}</Text> : null}
+      <Button title="Use demo account" testID="demo-login" busy={busy} onPress={async () => {
+        setBusy(true); setErr("");
+        try { await demoSignIn(role); onDone?.(); }
+        catch (e: any) { setErr(e?.message || "Couldn't log in."); }
+        finally { setBusy(false); }
+      }} />
+    </View>
+  );
+}
+
 // Rows with a thin line between them.
 export function Lines({ children }: { children: React.ReactNode }) {
   return (
@@ -277,6 +365,9 @@ export function Lines({ children }: { children: React.ReactNode }) {
 }
 
 const s = StyleSheet.create({
+  sheet: { backgroundColor: C.card, borderTopLeftRadius: 26, borderTopRightRadius: 26, padding: 20, paddingTop: 10, gap: 10, width: "100%", maxWidth: 640, alignSelf: "center", ...shadow, shadowOpacity: 0.28, shadowRadius: 40 },
+  grab: { width: 40, height: 5, borderRadius: 3, backgroundColor: C.soft2, alignSelf: "center", marginBottom: 8 },
+  roleRow: { flexDirection: "row", alignItems: "center", gap: 14, padding: 12, borderRadius: 18, borderWidth: 2, borderColor: "transparent", backgroundColor: C.soft },
   top: { backgroundColor: C.cream, paddingHorizontal: 16, paddingBottom: 10 },
   topIn: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", width: "100%", maxWidth: 608, alignSelf: "center" },
   page: { padding: 16, paddingTop: 8, gap: 12, width: "100%", maxWidth: 640, alignSelf: "center" },
