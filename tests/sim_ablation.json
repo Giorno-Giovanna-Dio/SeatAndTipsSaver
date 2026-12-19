@@ -1,0 +1,27 @@
+{
+  "runs": 1000,
+  "policies_at_5.2fps": [
+    {"policy": "no_away_state", "wrong_bag_pct": 100.0, "wrong_nobag_pct": 100.0, "blocked_min": 0.50, "never_released": 0},
+    {"policy": "one_timer_5min_no_bags", "wrong_bag_pct": 51.3, "wrong_nobag_pct": 51.3, "blocked_min": 5.49, "never_released": 0},
+    {"policy": "one_timer_10min", "wrong_bag_pct": 0.0, "wrong_nobag_pct": 0.0, "blocked_min": 10.49, "never_released": 0},
+    {"policy": "seatsaver", "wrong_bag_pct": 0.0, "wrong_nobag_pct": 51.3, "blocked_min": 5.49, "never_released": 0}
+  ],
+  "seated_30min_false_away_pct": [
+    {"fps": 10.0, "miss": 0.15, "overall_miss": 0.448, "false_away_pct": 0.0, "released_pct": 0.0, "mean_sit_to_occupied_s": 5.3, "never_occupied": 0},
+    {"fps": 10.0, "miss": 0.45, "overall_miss": 0.642, "false_away_pct": 0.0, "released_pct": 0.0, "mean_sit_to_occupied_s": 5.9, "never_occupied": 0},
+    {"fps": 10.0, "miss": 0.70, "overall_miss": 0.805, "false_away_pct": 0.0, "released_pct": 0.0, "mean_sit_to_occupied_s": 8.4, "never_occupied": 0},
+    {"fps": 10.0, "miss": 0.85, "overall_miss": 0.903, "false_away_pct": 0.8, "released_pct": 0.0, "mean_sit_to_occupied_s": 19.8, "never_occupied": 0},
+    {"fps": 5.2, "miss": 0.15, "overall_miss": 0.448, "false_away_pct": 0.0, "released_pct": 0.0, "mean_sit_to_occupied_s": 6.4, "never_occupied": 0},
+    {"fps": 5.2, "miss": 0.45, "overall_miss": 0.642, "false_away_pct": 0.0, "released_pct": 0.0, "mean_sit_to_occupied_s": 9.0, "never_occupied": 0},
+    {"fps": 5.2, "miss": 0.70, "overall_miss": 0.805, "false_away_pct": 0.1, "released_pct": 0.0, "mean_sit_to_occupied_s": 19.6, "never_occupied": 0},
+    {"fps": 5.2, "miss": 0.85, "overall_miss": 0.903, "false_away_pct": 48.8, "released_pct": 4.1, "mean_sit_to_occupied_s": 115.2, "never_occupied": 0},
+    {"fps": 2.0, "miss": 0.15, "overall_miss": 0.448, "false_away_pct": 0.0, "released_pct": 0.0, "mean_sit_to_occupied_s": 9.7, "never_occupied": 0},
+    {"fps": 2.0, "miss": 0.45, "overall_miss": 0.642, "false_away_pct": 2.4, "released_pct": 0.0, "mean_sit_to_occupied_s": 18.0, "never_occupied": 0},
+    {"fps": 2.0, "miss": 0.70, "overall_miss": 0.805, "false_away_pct": 78.4, "released_pct": 2.9, "mean_sit_to_occupied_s": 84.1, "never_occupied": 0},
+    {"fps": 2.0, "miss": 0.85, "overall_miss": 0.903, "false_away_pct": 79.3, "released_pct": 69.0, "mean_sit_to_occupied_s": 684.1, "never_occupied": 178},
+    {"fps": 1.0, "miss": 0.15, "overall_miss": 0.448, "false_away_pct": 3.4, "released_pct": 0.0, "mean_sit_to_occupied_s": 27.2, "never_occupied": 0},
+    {"fps": 1.0, "miss": 0.45, "overall_miss": 0.642, "false_away_pct": 71.8, "released_pct": 12.9, "mean_sit_to_occupied_s": 165.3, "never_occupied": 0},
+    {"fps": 1.0, "miss": 0.70, "overall_miss": 0.805, "false_away_pct": 33.9, "released_pct": 29.1, "mean_sit_to_occupied_s": 840.7, "never_occupied": 641},
+    {"fps": 1.0, "miss": 0.85, "overall_miss": 0.903, "false_away_pct": 1.1, "released_pct": 1.0, "mean_sit_to_occupied_s": 658.7, "never_occupied": 989}
+  ]
+}

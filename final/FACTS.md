@@ -97,3 +97,16 @@ Mount camera high → laptop runs **YOLO11n on ~15 frames** to find table + benc
 - Server tests now: 129 passed, 0 skipped (with OpenCV installed). Tip rehearsal 14/14 after fixing the waiter-pad table bug in website/app.js.
 - Proof re-run: 20 proven, 3 partly proven, 1 needs the board (final/proof/RECEIPTS.md).
 - Student IDs are only in the PDF slides and repo notes, not on the public websites or in the video.
+
+## Added Dec 19 (night, for the report)
+- Policy comparison at 5.2 frames/s, 1000 runs each (`device/tests/sim_ablation.cpp` -> `tests/sim_ablation.json`), trips of 1-10 min:
+  bag left behind: 51.3% wrongly released if bags are ignored, 0% with SeatSaver. Nothing left behind: still 51.3% (check in to get 10 min).
+- "A restroom break never loses the seat" is only true within the limit: 5 min with nothing left, 10 min with a bag or after check-in.
+- Load test on this Mac (`tests/load_results_2026-12-19.json`): 60 live maps, 12,000 of 12,000 updates delivered, 4.0 ms median, 14.3 ms p95, no Wi-Fi involved.
+- Video is pulled by the laptop by default for the orange-shirt check (about 2 pictures/s, café network, not stored). Do not say "no picture leaves the board" without this.
+- Room test: the backpack was outside the zone, so the 5 min rule ran where the 10 min rule was meant.
+- NFC: the server can bind a tag to a table and refuse a log from the wrong tag; a tap does not yet confirm a visit.
+- Simulated noise: "15% missed" is the base rate; with bursts about 45% of person detections are missing overall ("dim light": about 64%).
+- The only saved board log (Nov 18) saw people about once per second, which is about 80% missed at 5.2 frames/s. The real miss rate is not measured.
+- Room-test clip: T1 starts as Away (earlier use), not Free. The event log of that day is not saved, and "within 2 s" is from notes only (the clip shows about 3 s).
+- The board's RTSP video has no password: keep it on a network guests cannot join.

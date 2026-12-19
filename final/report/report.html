@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>SeatSaver: Fair Café Seating with On-Device Vision and Timed Seat States</title>
+<style>
+@page{size:8.5in 11in;margin:.72in .67in .8in;@bottom-center{content:counter(page);font:8pt "Times New Roman"}@top-left{content:"TEAM 03: SEATSAVER";font:7pt "Times New Roman"}@top-right{content:"CSC9017 IOT APPLICATIONS AND PRACTICE, FALL 2026";font:7pt "Times New Roman"}}
+*{box-sizing:border-box}
+body{margin:0;font:10pt/11.9pt "Times New Roman","Songti TC",serif;color:#000;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+header{text-align:center;hyphens:manual}
+h1{font:22pt/25pt "Times New Roman";margin:2pt 0 9pt}
+.au{font-size:11pt;margin:0 0 3pt}.af{font-size:9pt;line-height:11pt;margin:0 0 11pt}
+main{columns:2;column-gap:.24in;column-fill:balance}
+p{margin:0;text-indent:1em;orphans:2;widows:2}
+.abs{font-weight:bold;font-size:9pt;line-height:10.6pt;margin-bottom:5pt}
+h2{font:10pt/12pt "Times New Roman";font-variant:small-caps;text-align:center;margin:10pt 0 4pt;break-after:avoid}
+h3{font:italic 10pt/12pt "Times New Roman";text-align:left;margin:7pt 0 2pt;break-after:avoid}
+h2+p,h3+p,.eq+p.c{text-indent:1em}.c{text-indent:0!important}
+ul,ol{margin:3pt 0 3pt 1.3em;padding:0}li{margin-bottom:1.5pt}
+figure{margin:7pt 0 9pt;break-inside:avoid;text-align:left}
+figure img{width:100%;display:block}
+figcaption{font-size:8pt;line-height:9.5pt;margin-top:4pt;text-align:justify}
+.wide{column-span:all;margin:8pt 0 10pt}
+.tb{break-inside:avoid;margin:7pt 0 9pt;font-size:8pt;line-height:9.6pt}
+.tb .cap{text-align:center;font-size:8pt;margin-bottom:3pt;text-indent:0}.tb .cap span{font-variant:small-caps}
+table{border-collapse:collapse;width:100%;border-top:.8pt solid;border-bottom:.8pt solid;hyphens:manual}
+th{border-bottom:.5pt solid;font-weight:bold;text-align:left;vertical-align:bottom}
+td,th{padding:1.8pt 3pt;vertical-align:top;text-align:left}.n{text-align:right;white-space:nowrap}
+.tb .note{font-size:7.5pt;line-height:9pt;text-indent:0;margin-top:2pt}
+.eq{display:flex;align-items:center;justify-content:space-between;margin:2pt 0;padding:5pt 0 3pt;break-inside:avoid}.eq math{flex:1;text-align:center}
+math{font-family:"STIX Two Math",math}
+.cs mtd{text-align:left;padding-right:.6em}
+.refs{font-size:8pt;line-height:9.5pt;list-style:none;margin:0;padding:0;hyphens:auto}.refs li{padding-left:1.9em;text-indent:-1.9em;margin-bottom:2pt;overflow-wrap:anywhere}
+.nt{font-size:8pt;line-height:9.6pt;border-top:.5pt solid;padding-top:3pt;margin-top:7pt;break-inside:avoid}.nt p{text-indent:1em}
+code{font:8.5pt Menlo,monospace}
+</style></head><body>
+<header><h1>SeatSaver: Fair Café Seating with On-Device Vision and&nbsp;Timed Seat States</h1>
+<p class="au" style="text-indent:0">楊子葶, 陳柔蓁, 鍾岳熹, and 古立雄</p>
+<p class="af" style="text-indent:0">Team 03, CSC9017 Internet of Things Applications and Practice, National Taiwan Normal University, Taipei, Taiwan</p></header>
+<main>
+<p class="abs"><i>Abstract</i>—Café seats are shared, but a seat held by a bag looks taken for hours, and a guest who steps out for a minute looks the same as one who has gone. We present SeatSaver, a seat-sharing system built around one low-cost camera board. The board detects people and bags on its own neural processor, gives each person an anonymous number, and runs timers that move each table through four states: free, occupied, away, and released. The “away” state protects a guest on a short break, and a visible bag extends that protection from 5 to 10 minutes. A laptop server turns the states into a live seat map, check-in, booking, and points for leaving on time. The same events support an optional tip suggestion based on logged service. In simulation at 5.2 frames/s, the rate seen on the board, for guests who left a bag, using it as a cue cut wrong releases on 1–10 minute trips from 51.3% to 0%; all of these trips are shorter than the 10.5-minute limit. Trips with nothing left behind were still released wrongly in 51.3% of cases, so guests who check in get the full 10 minutes. In a first real test with one table and four people, the table became occupied, away, released, and free as designed, but the test also exposed two faults: a bag outside the table zone and an unrecognized waiter. We report both, with what remains to be tested.</p>
+<p class="abs"><i>Index Terms</i>—Edge computing, human-centered computing, Internet of Things, object detection, occupancy sensing, privacy, smart spaces.</p>
+
+<h2>I. Introduction</h2>
+<p>Many people use a café as a place to study or work, so a seat may be in use for hours. Three problems follow. First, a bag or laptop can hold a seat long after its owner has left. Second, staff and other guests cannot tell a restroom break from a departure: clearing the table too early is unfair to the person who comes back, and clearing it too late wastes a seat. Third, a person at the door cannot see which tables are free or about to become free.</p>
+<p>Sensors that report only “person” or “no person” do not solve the second problem, because the fair answer depends on <i>how long</i> a person has been gone and on <i>what they left behind</i>. This paper asks: how can a system help people share limited seats more fairly, without nagging them and without sending camera pictures to the cloud?</p>
+<p>Our answer, SeatSaver, uses one camera board for the tables in its view. It contributes the following.</p>
+<ul><li><b>Timed seat states with a belongings cue.</b> A four-state model runs on the board and treats an absence as “away” before it becomes “released”. We measure what the away state and the bag cue each add.</li>
+<li><b>A complete working system.</b> Firmware, server, website, and mobile app cover sensing, check-in, booking, reminders, and rewards, and events are kept when Wi-Fi fails.</li>
+<li><b>Service-based tip suggestions.</b> A waiter’s log counts only when the camera saw a waiter at the table or staff approve it. This confirms the visit, not each duty.</li>
+<li><b>An open account of the evidence.</b> We separate simulation, software tests, and the real room, and report what failed.</li></ul>
+
+<h2>II. Related Work</h2>
+<p>Occupancy sensing is well studied for lighting, heating, and air quality; a recent review covers the sensors and algorithms in use [1]. Those systems usually need a count for a room. Seat sharing needs a decision for each table, and a wrong decision affects a particular person.</p>
+<p><i>Per-seat sensors.</i> Nguyen <i>et al.</i> [2] addressed seat “hogging” in a campus library with capacitive and infrared sensors, and separated an empty seat, a seated person, and an empty seat whose table space holds objects. Okoronkwo <i>et al.</i> [3] combined pressure and RFID sensors and reported about 99% average accuracy for the physical prototype. These approaches avoid cameras, but need hardware at every seat.</p>
+<p><i>Cameras.</i> Yang <i>et al.</i> [4] used Faster R-CNN to find people in library seats and a second classifier for the seats without people. Risaldi <i>et al.</i> [5] combined YOLOv8, SORT tracking, and geometric overlap to find available restaurant tables, with 91.08% accuracy at 14.58 frames/s on a CPU. Callemein <i>et al.</i> [6] ran a person counter inside a low-resolution ceiling sensor to protect privacy. SeatSaver shares ideas with all three: detection, tracking, and processing near the camera [7] (Table I). Its focus is the step <i>after</i> detection, where time and belongings decide what is fair.</p>
+<div class="tb"><p class="cap">TABLE I<br><span>Comparison With Related Seat and Occupancy Systems</span></p>
+<table><tr><th>Work</th><th>Sensing</th><th>Left items</th><th>Timed grace</th></tr>
+<tr><td>Nguyen [2]</td><td>Capacitive, IR; per seat</td><td>Yes</td><td>–</td></tr>
+<tr><td>Okoronkwo [3]</td><td>Pressure, RFID; per seat</td><td>–</td><td>–</td></tr>
+<tr><td>Yang [4]</td><td>Camera, Faster R-CNN</td><td>Yes</td><td>–</td></tr>
+<tr><td>Risaldi [5]</td><td>Camera, YOLOv8 + SORT</td><td>–</td><td>–</td></tr>
+<tr><td>Callemein [6]</td><td>Ceiling camera, embedded</td><td>–</td><td>–</td></tr>
+<tr><td><b>SeatSaver</b></td><td>Camera, on-board NPU</td><td>Yes</td><td>Yes</td></tr></table>
+<p class="note">“–” means not stated in the published abstract; it does not mean the feature is absent.</p></div>
+<p><i>Tipping.</i> A meta-analysis of 74 studies found only a small positive relation between service quality and tip size, and found that tips also differ with the server’s race and gender [8]. Racial differences remained in a restaurant study that controlled for perceived service [9]. This motivates a suggestion that starts from recorded service; it does not show that such a suggestion removes bias.</p>
+
+<h2>III. System Design</h2>
+<p>Fig. 1 shows the three parts of the system. The camera board decides the seat states. A laptop in the café keeps sessions and serves the pages. Guests, waiters, and staff use a phone or laptop.</p>
+<figure class="wide"><img src="figs/fig-arch.svg" alt="Architecture"><figcaption>Fig. 1. System architecture. Seat decisions are made on the board. Seat events carry text only. Video is a separate stream on the café network that can be switched off.</figcaption></figure>
+<h3>A. Camera Board and Detection</h3>
+<p>The device is a Realtek AMB82-mini [10] with a 500 MHz processor, a neural processing unit (NPU) rated at 0.4 TOPS, dual-band Wi-Fi, a real-time clock, a microSD slot, and a wide-angle 1080p camera. It runs from a 5 V phone charger or power bank. The NPU runs YOLOv4-tiny [11], [12] on 576 × 320 pictures and reports the COCO [13] classes person, backpack, handbag, suitcase, and laptop. We observed about 5.2 frames/s (65 ms per inference) on the board during development; that reading was not saved to a log, so we treat it as an operating point and not as a benchmark.</p>
+<h3>B. Anonymous Tracking and Table Zones</h3>
+<p>Person boxes are linked between frames by greedy matching on intersection over union (IoU), in the spirit of SORT [14] but without a motion model. A pair needs an IoU above 0.25; a track must be seen twice to count and is dropped after 2.5 s. Each track has only a running number: no face or appearance feature is computed. A person or bag belongs to a table when a point three quarters of the way down its box lies inside the table’s polygon.</p>
+<p>To set up a room, the laptop runs YOLO11n [15] on about 15 frames and proposes table and seating zones. Staff correct them, or draw them by hand, and the board downloads the new layout over Wi-Fi without new firmware.</p>
+<h3>C. Seat States</h3>
+<figure><img src="figs/fig-states.svg" alt="Seat states"><figcaption>Fig. 2. Seat states and timers on the board. A guest who returns while the table is away or released is marked occupied again after 5 s.</figcaption></figure>
+<p>Fig. 2 gives the rules. A table becomes occupied after a person has been present for 5 s, and away after 30 s with nobody. Gaps in detection shorter than 1.5 s are bridged. Let <i>T</i><sub>a</sub> = 30 s be the away delay. A table is released after a total absence of</p>
+<div class="eq"><math display="block"><mrow><msub><mi>T</mi><mi>rel</mi></msub><mo>=</mo><msub><mi>T</mi><mi mathvariant="normal">a</mi></msub><mo>+</mo><mrow><mo>{</mo><mtable class="cs"><mtr><mtd><mn>10</mn><mspace width=".25em"/><mtext>min</mtext></mtd><mtd><mtext>if a bag is visible</mtext></mtd></mtr><mtr><mtd><mn>5</mn><mspace width=".25em"/><mtext>min</mtext></mtd><mtd><mtext>otherwise.</mtext></mtd></mtr></mtable></mrow></mrow></math><span>(1)</span></div>
+<p>A bag that appears on a free table with nobody there also becomes away after 30 s, so placing a bag does not count as sitting down. A released table becomes free once it has been empty for 10 s. If a bag is left for good, the table stays released, not free, until the bag is removed.</p>
+<p>The camera cannot know that a person who left nothing behind plans to return. The server therefore adds a second rule: a guest who has <i>checked in</i> keeps the table for the full 10 minutes away, and receives a message with the time to be back.</p>
+<h3>D. Reliable Events</h3>
+<p>The board sends each state change to the server as an HTTP request with a unique event number. Network work runs in its own task, so a slow server does not stop seat tracking. If a request fails, the event waits in memory and on the microSD card and is sent later in order. The server ignores an event number it has already stored, so a repeated request has no effect. An event older than the latest one stored for that table is added to the history without changing the live state. The board finds the server’s address by a local broadcast, so that address may change; the board can join only the Wi-Fi networks, up to three, stored when the firmware was built.</p>
+<h3>E. Server, Website, and App</h3>
+<p>The server uses Python, FastAPI, and SQLite, and pushes changes to open web pages through server-sent events. Guests see a live map, scan a table’s QR code to check in for 120 minutes, add 60 minutes with a purchase, or book a table, which is held for 10 minutes (Fig. 3). Leaving on time earns 10 points, with 5 more if the guest leaves soon after a reminder. There are no fines. An Expo mobile app offers the main guest functions (map, check-in, extension, booking, and checkout) but not yet the messages, and asks the same server for new states every 3 s. Staff can view the tables, reset a table to free, end a session, and manage waiters.</p>
+<figure><img src="figs/fig-ui.jpg" alt="App screens"><figcaption>Fig. 3. The mobile app: (a) live seat map, (b) the guest’s own table, and (c) checkout with a suggested tip. The tables shown are driven by a simulated camera.</figcaption></figure>
+<h3>F. Tip Suggestion</h3>
+<p>A waiter logs work with nine numbered duties. In the first version, a log counts when the camera also sees an orange shirt at the same table for at least 10 s within ±3 minutes; the color check (at least 40% orange pixels in the shoulder area) runs on the laptop because the board’s software does not expose the pixels. Logs without a match are flagged, and staff can accept or dismiss them. The suggested percentage is</p>
+<div class="eq"><math display="block"><mrow><mi>p</mi><mo>=</mo><msubsup><mrow><mo>[</mo><mrow><msub><mi>w</mi><mn>0</mn></msub><mo>+</mo><msub><mi>w</mi><mn>1</mn></msub><mi>min</mi><mo>(</mo><mi>e</mi><mo>,</mo><mn>5</mn><mo>)</mo><mo>+</mo><msub><mi>w</mi><mn>2</mn></msub><mi>q</mi><mo>+</mo><msub><mi>w</mi><mn>3</mn></msub><mi>s</mi></mrow><mo>]</mo></mrow><mn>5</mn><mn>20</mn></msubsup></mrow></math><span>(2)</span></div>
+<p class="c">where <i>e</i> counts refills, special requests, and solved problems in accepted logs; <i>q</i> = 1 if the first visit came within 3 minutes; <i>s</i> = 1 if it came after 10 minutes; and the brackets limit the result to 5–20%. The starting weights are <i>w</i> = (10, 1, 2, −2). For example, one refill and a first visit after 1 minute give 10 + 1 + 2 = 13%. Tipping is always optional, and “no tip” is always offered. From 30 checkouts with accepted service and a known tip percentage on, the weights are refitted by ridge regression [16] pulled toward these starting values. We have no real checkout data yet, so the learning step is implemented but not evaluated.</p>
+<p>After the room test (Section V-D) we began a second way to identify the table: an NFC sticker. Tapping it opens the waiter page with the table already chosen. We showed this on an iPhone with a separate web demo. The server can bind a tag number to a table and refuses a log when the page sends a different number, but a log without a tag number is still accepted, and a tap does not yet confirm a visit. A copied link would also open the page, so a real deployment needs signed, changing links.</p>
+<h3>G. Privacy</h3>
+<p>Seat sensing needs no picture to leave the board: an event holds only table, device, and event numbers, a state, a people count, a bag flag, and a time. Two other functions do use video: the staff view with room setup, and the orange-shirt check, for which the laptop reads about two pictures per second. <b>In the current default settings this video stream is on.</b> It stays on the café’s own network, but the board’s stream has no password, so that network must not be shared with guests. The check discards each picture after use, and video is stored only when staff press Record. A café that does not use these functions can turn the stream off in the firmware, and seat sensing still works. Checking in links a guest’s account to a table and a time, so only the camera data are anonymous.</p>
+
+<h2>IV. Evaluation Method</h2>
+<p>We use three kinds of evidence and keep them apart.</p>
+<p><i>1) Simulation.</i> The seat-logic file that runs on the board is compiled unchanged on a computer and fed artificial detections. Person detections are missing in 15% of frames, and in bursts, which last 5 s on average and cover half of the time, a further 70% are lost, so about 45% are missing overall. Bags are missing in 25% of frames, and boxes shift slightly. Each frame is used once; on the board the logic runs about ten times per second and may read one detection result twice. Seven scripted scenarios (100 runs each) and the choice of confirmation time (300 runs per value) use 10 frames/s. Because the board is slower, a second study runs at 5.2 frames/s, with 1000 runs per setting, and compares four release policies:</p>
+<ul><li><i>30 s only:</i> no away state;</li><li><i>5 min, bags ignored:</i> one timer, person detection only;</li><li><i>10 min for all:</i> one longer timer;</li><li><i>SeatSaver:</i> the rule in (1).</li></ul>
+<p>All policies see the same trips of 1–10 minutes. A <i>wrong release</i> is a table released before the returning guest is shown as occupying it again. <i>Blocked time</i> is how long a truly empty table stays unavailable.</p>
+<p><i>2) Software tests.</i> Automatic tests cover the server rules, and scripts drive real browser pages against the server with a simulated camera. A load test opens 60 live seat maps and runs 20 active guests for 60 s.</p>
+<p><i>3) Real room.</i> On November 21, 2026, we mounted the board above one outdoor four-seat table. Four people took part: one administrator, two guests, and one waiter. The guests sat, left, and did not return.</p>
+
+<h2>V. Results</h2>
+<h3>A. Choice of Timers</h3>
+<figure><img src="figs/fig-tuning.svg" alt="Tuning results"><figcaption>Fig. 4. Simulated timer choices. (a) Passers-by wrongly shown as occupying a table, by confirmation time (300 runs each at 10 frames/s; a pass lasts 1–4 s). (b) Wrong releases on trips of 1–10 minutes for four policies (1000 runs each at 5.2 frames/s). “Blocked” is the mean time an empty table stays unavailable.</figcaption></figure>
+<p>With a 3 s confirmation time, 58.7% of passers-by made a free table look occupied (Fig. 4(a)). At 5 s this fell to 3.0%, while a guest who sat down was shown after 5.7 s on average (6.4 s at 5.2 frames/s). At 8 s it reached 0%, but guests waited 8.9 s. We chose 5 s.</p>
+<h3>B. What the Away State and Bag Cue Add</h3>
+<p>Without an away state a table is released after 30 s, so every trip of a minute or more loses the table (Fig. 4(b)). A 5-minute timer that ignores bags still released the tables of 51.3% of guests who had left a bag. SeatSaver released none of them in 1000 runs, and a table left with nothing on it was blocked for the same 5.5 minutes. A 10-minute timer for everyone also avoids wrong releases, but nearly doubles the blocked time to 10.5 minutes. The cue has a cost of its own: if a guest forgets a bag, release takes 10.5 minutes in place of 5.5, and staff must remove the bag before the table is free.</p>
+<p>The cue cannot help a guest who leaves nothing: 51.3% of those trips ended in a wrong release. This is close to what the rule itself predicts. For trips <i>D</i> spread evenly over 1–10 minutes and a release after 5.5 minutes,</p>
+<div class="eq"><math display="block"><mrow><mi>P</mi><mo>(</mo><mi>D</mi><mo>&gt;</mo><mn>5.5</mn><mo>)</mo><mo>=</mo><mfrac><mrow><mn>10</mn><mo>−</mo><mn>5.5</mn></mrow><mrow><mn>10</mn><mo>−</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mn>50</mn><mi>%</mi><mo>.</mo></mrow></math><span>(3)</span></div>
+<p>Likewise, 0% with a bag holds because no trip here is longer than the 10.5-minute limit; longer trips would be released. The result shows that the cue survives noisy detection, not that a guest can never lose a seat. Checking in moves a guest without a bag to the 10-minute rule, which is the main reason the QR step exists.</p>
+<h3>C. Robustness to Noise and Frame Rate</h3>
+<div class="tb"><p class="cap">TABLE II<br><span>Scripted Scenarios in Simulation (100 Runs Each)</span></p>
+<table><tr><th>Scenario</th><th class="n">State<br>accuracy</th><th class="n">Wrong<br>releases</th><th class="n">Leave to<br>away (s)</th></tr>
+<tr><td>Normal stay, then leave</td><td class="n">100.0%</td><td class="n">0</td><td class="n">29.7</td></tr>
+<tr><td>4 min break, bag stays</td><td class="n">99.9%</td><td class="n">0</td><td class="n">29.8</td></tr>
+<tr><td>Bag left, nobody returns</td><td class="n">99.9%</td><td class="n">0</td><td class="n">29.8</td></tr>
+<tr><td>Seat saved with a bag only</td><td class="n">98.5%</td><td class="n">0</td><td class="n">–</td></tr>
+<tr><td>Group of three</td><td class="n">100.0%</td><td class="n">0</td><td class="n">29.9</td></tr>
+<tr><td>Dim light (64% missed overall)</td><td class="n">99.9%</td><td class="n">0</td><td class="n">29.6</td></tr>
+<tr><td>False detections (1% of frames)</td><td class="n">98.3%</td><td class="n">0</td><td class="n">41.3</td></tr></table>
+<p class="note">State accuracy is the share of seconds in which the state equals that of the same rules with perfect detection. A release is counted as wrong here if a guest is present or returns within 60 s.</p></div>
+<p>Table II lists the scripted scenarios. No wrong release occurred in 700 runs. Only the 4-minute break includes a guest who returns, and the rules were designed for these cases, so this is a check of noise tolerance and not an estimate of a wrong-release rate. False detections had the clearest cost: leaving was noticed after 41 s in place of 30 s.</p>
+<figure><img src="figs/fig-robust.svg" alt="Robustness"><figcaption>Fig. 5. Share of 30-minute stays in which a seated guest was wrongly marked away at least once, by frame rate and overall share of missed detections, bursts included (1000 runs per cell). In the hatched cells marked * the table was never shown as occupied in some runs, so a low value there is not a good result.</figcaption></figure>
+<p>Fig. 5 shows how far detection can degrade. At 5.2 frames/s, seated guests were almost never marked away with up to 81% of detections missing (0.1%), but 48.8% were at 90%. Slower cameras fail sooner: with 64% missing, 2.4% were marked away at 2 frames/s and 71.8% at 1 frame/s. Heavy misses also delay the start of a stay: at 5.2 frames/s with 81% missing, a table took 19.6 s on average to become occupied. Frame rate therefore matters for correct states, not only for speed, because the 1.5 s bridge needs several chances to see a person.</p>
+<h3>D. Real Room Test</h3>
+<p>When the video clip starts, T1 is still away from earlier use, with a backpack already on the bench. The table became occupied when two guests sat down, then away, released, and free (Fig. 6, Table III), so the test did not record a change from free to occupied. Released came 5 min 0 s after away, and free 11 s later. People standing outside the zone at the edge of the picture did not affect the table. We kept no log of the delay between board and laptop; in the clip, the laptop shows the away state about 3 s after the noted event time.</p>
+<figure class="wide"><img src="figs/fig-room.jpg" alt="Room test"><figcaption>Fig. 6. Frames from the November 21 room test, with faces blurred: (a) two guests at table T1, shown as occupied; (b) the guests have left and the table is still occupied because 30 s have not passed; (c) the table is away. The backpack in (b) stands on the bench, outside the zone, and was not counted.</figcaption></figure>
+<div class="tb"><p class="cap">TABLE III<br><span>Room Test Timeline, November 21, 2026</span></p>
+<table><tr><th>State of T1</th><th class="n">Event record</th><th class="n">Video overlay</th><th>Rule</th></tr>
+<tr><td>Occupied</td><td class="n">13:55:51</td><td class="n">by 13:55:54</td><td>5 s present</td></tr>
+<tr><td>Away</td><td class="n">13:57:27</td><td class="n">by 13:57:30</td><td>30 s absent</td></tr>
+<tr><td>Released</td><td class="n">14:02:27</td><td class="n">not in clip</td><td>5 min, no bag seen</td></tr>
+<tr><td>Free</td><td class="n">14:02:38</td><td class="n">not in clip</td><td>10 s empty</td></tr></table>
+<p class="note">Event times were noted from the event log on the test day; the log itself was not archived. The video clip shows the first two changes.</p></div>
+<p>The test also showed two faults that simulation could not.</p>
+<ul><li><b>The zone was too small.</b> It covered the tabletop but not the benches, so a backpack on a bench was not assigned to the table. The board therefore used the 5-minute rule where the 10-minute rule was intended. For a real guest on a longer break, this is the wrong release that the bag cue is meant to prevent. Zones must include the seating.</li>
+<li><b>The waiter was not recognized.</b> The waiter wore no orange shirt and was tracked as a guest. No visit was confirmed, so no service-based suggestion could be made. This led to the NFC tag and to a default 10% suggestion for the whole team when no log is accepted.</li></ul>
+<p>In a separate 2.3-minute recording from the board on November 18, the tracker gave out 19 person numbers, 10 of them for less than 2 s, with one likely change of number for the same person. A backpack was seen for 16 s. The log holds 173 frames with a tracked person, or 1.3 per second, and the longest track (23 s) was seen only about once per second, with eight gaps longer than 1 s. At 5.2 frames/s, seeing a person once per second means that about 80% of detections are missing, which is close to the failing cells of Fig. 5. The recording shows detection and tracking running on the device, but real detection can be much sparser than our default noise, and its miss rate has not been measured.</p>
+<h3>E. Software and Load</h3>
+<div class="tb"><p class="cap">TABLE IV<br><span>Software Checks Repeated on December 19, 2026</span></p>
+<table><tr><th>Check</th><th>Result</th></tr>
+<tr><td>Seat-logic checks</td><td>35 of 35 passed</td></tr>
+<tr><td>Server tests</td><td>129 of 129 passed</td></tr>
+<tr><td>Tip workflow in browser pages</td><td>14 of 14 passed</td></tr>
+<tr><td>Mobile app (web build) with live server</td><td>10 of 10 passed</td></tr>
+<tr><td>Firmware build</td><td>9.58 MB, 57% of the limit</td></tr>
+<tr><td>Replay of 3 stored events, sent twice</td><td>3 stored, 3 ignored</td></tr>
+<tr><td>Live updates, 60 open seat maps</td><td>12 000 of 12 000 delivered</td></tr>
+<tr><td>Update delay, median / 95th percentile</td><td>4.0 ms / 14.3 ms</td></tr></table></div>
+<p>Table IV lists checks we repeated for this report. The first run of the tip workflow passed 13 of 14 and found a real error: after a table tag was scanned, saving a log moved the waiter’s page back to the scanned table. We fixed it and repeated the run. In the load test, 200 state changes reached all 60 open maps with no errors. Server and clients ran on one laptop (Apple M3), so these delays exclude Wi-Fi.</p>
+
+<h2>VI. Discussion and Limitations</h2>
+<p><i>Fairness is a setting, not a fact.</i> The release time trades one person’s break against another’s search for a seat. Fig. 4(b) makes that trade visible, and a café can choose a different point. A system that releases a seat should also say so in advance, which is why guests are told when to return.</p>
+<p><i>Limits of the evidence.</i> The real test had one table, one session, and four people. Wrong releases and state accuracy have been measured only in simulation, where our noise model decides how hard the problem is: real misses may be more frequent, as the November 18 recording suggests, or last longer, for example when a guest is hidden behind another. The frame rate and the board’s own microSD replay were seen during development but have no saved log, and the event log of the room test was not archived. On our 640 × 360 test clip, automatic room setup found no table; in such a case staff must draw the zone by hand. The app has been tested as a web build and not on a physical phone.</p>
+<p><i>Social limits.</i> A camera over a table can make people uneasy even when no picture is kept, so the café should post a clear notice. Logging duties also observes waiters; they should agree to it and see their own records, as our waiter page allows. Tipping is not customary in Taiwan, where a 10% service charge is common, so the tip function suits other markets or an optional thank-you. Whether it makes tips fairer is an open question that needs real checkouts.</p>
+<p><i>Next steps.</i> We plan to (i) repeat the room test with benches inside the zone; (ii) run every scenario with several tables while an observer records the truth; (iii) log frame rate, missed detections, and replay on the board; (iv) use signed NFC tags to confirm visits; and (v) ask guests whether the rules feel fair.</p>
+
+<h2>VII. Conclusion</h2>
+<p>SeatSaver shows that one small camera board can do more than report whether a seat is empty. By adding time and belongings to person detection, it gives a guest on a short break time to return before the table is released, and this decision needs no picture to leave the board. In simulation the bag cue removed wrong releases for trips within its limit, at no cost when a guest takes everything, and check-in covers guests who leave nothing behind. In one room test the away, 5-minute, and 10-second timers ran as designed; the 10-minute bag timer was not exercised, because a badly drawn zone defeated the bag cue. A scored test with several tables, and a measured miss rate on the board, come before any claim about a working café.</p>
+
+<h2>Acknowledgment</h2>
+<p>The authors thank the instructor and teaching assistants of CSC9017. AI tools (Claude, Anthropic) were used to help write and test software, draw figures, and draft and edit this text. The authors reviewed the content and are responsible for it.</p>
+<h2>Data and Code Availability</h2>
+<p>Firmware, server, app, simulation code, raw results, and test logs are available at <span style="overflow-wrap:anywhere">https://github.com/Giorno-Giovanna-Dio/SeatAndTipsSaver</span>, branch <i>final-deliverables</i>. A concept video is at https://seatsaver-live.vercel.app/video.</p>
+
+<h2>References</h2>
+<ol class="refs">
+<li>[1] P. Chaudhari, Y. Xiao, M. M.-C. Cheng, and T. Li, “Fundamentals, algorithms, and technologies of occupancy detection for smart buildings using IoT sensors,” <i>Sensors</i>, vol. 24, no. 7, Art. no. 2123, 2024, doi: 10.3390/s24072123.</li>
+<li>[2] H. H. Nguyen, N. Gulati, Y. Lee, and R. K. Balan, “Real-time detection of seat occupancy &amp; hogging,” in <i>Proc. Int. Workshop Internet Things Towards Appl.</i>, 2015, pp. 29–34, doi: 10.1145/2820975.2820981.</li>
+<li>[3] C. D. Okoronkwo, V. Ramsurrun, and A. K. Seeam, “Smart library seat, occupant and occupancy information system, using pressure and RFID sensors,” in <i>Proc. Conf. Next Gener. Comput. Appl. (NextComp)</i>, 2019, pp. 1–5, doi: 10.1109/NEXTCOMP.2019.8883610.</li>
+<li>[4] G. Yang, X. Chang, Z. Wang, M. Yang, and X. Chen, “A serial dual-channel library occupancy detection system based on Faster RCNN,” Preprints.org, 2023, doi: 10.20944/preprints202306.2050.v1.</li>
+<li>[5] M. Risaldi <i>et al.</i>, “Real-time table availability detection in dynamic dining environments using YOLOv8 and geometric overlap analysis,” <i>Proc. Eng. Technol. Innov.</i>, vol. 32, pp. 104–117, 2026, doi: 10.46604/peti.2026.15704.</li>
+<li>[6] T. Callemein, K. Van Beeck, and T. Goedemé, “Anyone here? Smart embedded low-resolution omnidirectional video sensor to measure room occupancy,” in <i>Proc. IEEE Int. Conf. Mach. Learn. Appl. (ICMLA)</i>, 2019, doi: 10.1109/ICMLA.2019.00319.</li>
+<li>[7] W. Shi, J. Cao, Q. Zhang, Y. Li, and L. Xu, “Edge computing: Vision and challenges,” <i>IEEE Internet Things J.</i>, vol. 3, no. 5, pp. 637–646, Oct. 2016, doi: 10.1109/JIOT.2016.2579198.</li>
+<li>[8] G. C. Banks, H. M. Woznyj, S. Kepes, J. H. Batchelor, and M. A. McDaniel, “A meta-analytic review of tipping compensation practices: An agency theory perspective,” <i>Pers. Psychol.</i>, vol. 71, no. 3, pp. 457–478, 2018, doi: 10.1111/peps.12261.</li>
+<li>[9] M. Lynn, M. Sturman, C. Ganley, E. Adams, M. Douglas, and J. McNeil, “Consumer racial discrimination in tipping: A replication and extension,” <i>J. Appl. Soc. Psychol.</i>, vol. 38, no. 4, pp. 1045–1060, 2008, doi: 10.1111/j.1559-1816.2008.00338.x.</li>
+<li>[10] Realtek, “AmebaPro2 (AMB82-mini).” Accessed: Dec. 19, 2026. [Online]. Available: https://www.amebaiot.com/en/amebapro2/</li>
+<li>[11] A. Bochkovskiy, C.-Y. Wang, and H.-Y. M. Liao, “YOLOv4: Optimal speed and accuracy of object detection,” 2020, <i>arXiv:2004.10934</i>.</li>
+<li>[12] C.-Y. Wang, A. Bochkovskiy, and H.-Y. M. Liao, “Scaled-YOLOv4: Scaling cross stage partial network,” in <i>Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)</i>, 2021, pp. 13024–13033, doi: 10.1109/CVPR46437.2021.01283.</li>
+<li>[13] T.-Y. Lin <i>et al.</i>, “Microsoft COCO: Common objects in context,” in <i>Proc. Eur. Conf. Comput. Vis. (ECCV)</i>, 2014, pp. 740–755, doi: 10.1007/978-3-319-10602-1_48.</li>
+<li>[14] A. Bewley, Z. Ge, L. Ott, F. Ramos, and B. Upcroft, “Simple online and realtime tracking,” in <i>Proc. IEEE Int. Conf. Image Process. (ICIP)</i>, 2016, pp. 3464–3468, doi: 10.1109/ICIP.2016.7533003.</li>
+<li>[15] Ultralytics, “YOLO11.” Accessed: Dec. 19, 2026. [Online]. Available: https://docs.ultralytics.com/models/yolo11/</li>
+<li>[16] A. E. Hoerl and R. W. Kennard, “Ridge regression: Biased estimation for nonorthogonal problems,” <i>Technometrics</i>, vol. 12, no. 1, pp. 55–67, 1970, doi: 10.1080/00401706.1970.10488634.</li>
+</ol>
+<div class="nt"><p>Team members (student ID): 楊子葶 (41447031S), 陳柔蓁 (41371125H), 鍾岳熹 (41370034H), 古立雄 (61447093S).</p></div>
+</main></body></html>

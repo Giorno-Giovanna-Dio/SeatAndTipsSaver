@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="252pt" height="164pt" viewBox="0 0 252 164" font-family="Arial, Helvetica, sans-serif" font-size="7" fill="#1E1611">
+  <title>SeatSaver seat state machine</title>
+  <defs>
+    <marker id="a" viewBox="0 0 6 6" refX="5.6" refY="3" markerWidth="5" markerHeight="5" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.4 L6 3 L0 5.6 Z" fill="#1E1611"/></marker>
+    <style>
+      .l{fill:none;stroke:#1E1611;stroke-width:.85}
+      .n{stroke-width:1}
+      .h{font-weight:bold;font-size:8px}
+      .m{text-anchor:middle}
+    </style>
+  </defs>
+  <rect width="252" height="164" fill="#FFFFFF"/>
+  <rect class="n" x="6" y="19" width="64" height="27" rx="6" fill="#CFE6D0" stroke="#24552A"/>
+  <rect class="n" x="148" y="19" width="72" height="27" rx="6" fill="#EDCDBF" stroke="#6E2F18"/>
+  <rect class="n" x="148" y="111" width="72" height="27" rx="6" fill="#F8E6BE" stroke="#7A5510"/>
+  <rect class="n" x="6" y="111" width="64" height="27" rx="6" fill="#D3C1B4" stroke="#4A2C18"/>
+  <g class="m">
+    <text class="h" x="38" y="35.3">Free</text>
+    <text class="h" x="184" y="35.3">Occupied</text>
+    <text class="h" x="184" y="127.3">Away</text>
+    <text class="h" x="38" y="123">Released</text><text x="38" y="132.3" font-size="6.5">(ABANDONED)</text>
+  </g>
+
+  <circle cx="38" cy="6" r="2.2"/>
+  <path class="l" d="M38 8V19" marker-end="url(#a)"/>
+  <path class="l" d="M70 32.5H148" marker-end="url(#a)"/>
+  <path class="l" d="M172 46V111" marker-end="url(#a)"/>
+  <path class="l" d="M206 111V46" marker-end="url(#a)"/>
+  <path class="l" d="M60 46V65H162V111" marker-end="url(#a)"/>
+  <path class="l" d="M154 111V80H47V46" marker-end="url(#a)"/>
+  <path class="l" d="M148 124.5H70" marker-end="url(#a)"/>
+  <path class="l" d="M14 111V46" marker-end="url(#a)"/>
+  <path class="l" d="M38 138V156H246V32.5H220" marker-end="url(#a)"/>
+
+  <g class="m">
+    <text x="109" y="27.5">person seen 5 s</text>
+    <text x="110" y="60">bag alone 30 s</text>
+    <text x="100" y="90">bag removed 10 s</text><text x="100" y="99">(bag-only case)</text>
+    <text x="109" y="119.5">nothing left 5 min</text><text x="109" y="134.5">with a bag 10 min</text>
+    <text x="142" y="151">person seen 5 s</text>
+  </g>
+  <text x="18.5" y="77">empty</text><text x="18.5" y="86">10 s</text>
+  <text x="176.5" y="77">nobody</text><text x="176.5" y="86">30 s</text>
+  <text x="210.5" y="72.5">person</text><text x="210.5" y="81.5">back</text><text x="210.5" y="90.5">5 s</text>
+</svg>

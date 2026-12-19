@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-19",
+  "machine": "Apple M3 laptop, server and all clients on the same machine (loopback)",
+  "tables": 4,
+  "phones": 60,
+  "customers": 20,
+  "seconds": 60,
+  "requests": {
+    "availability": {
+      "n": 954,
+      "p50_ms": 2.7,
+      "p95_ms": 9.1,
+      "max_ms": 63.3
+    },
+    "checkin": {
+      "n": 954,
+      "p50_ms": 2.2,
+      "p95_ms": 7.8,
+      "max_ms": 38.8
+    },
+    "device_state": {
+      "n": 285,
+      "p50_ms": 4.8,
+      "p95_ms": 15.5,
+      "max_ms": 50.8
+    },
+    "leave": {
+      "n": 162,
+      "p50_ms": 4.9,
+      "p95_ms": 16.3,
+      "max_ms": 45.9
+    },
+    "me": {
+      "n": 954,
+      "p50_ms": 2.1,
+      "p95_ms": 6.3,
+      "max_ms": 58.0
+    },
+    "tables": {
+      "n": 954,
+      "p50_ms": 2.9,
+      "p95_ms": 12.8,
+      "max_ms": 146.6
+    }
+  },
+  "errors": 0,
+  "error_samples": [],
+  "sse_delivery": {
+    "n": 12000,
+    "p50_ms": 4.0,
+    "p95_ms": 14.3
+  },
+  "camera_events": 285,
+  "state_changes": 200,
+  "expected_deliveries": 12000
+}

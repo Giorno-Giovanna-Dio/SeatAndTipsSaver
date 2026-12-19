@@ -423,14 +423,14 @@ export function buildSlides(cfg) {
   S.push({
     id: "roomtest", title: "Results · real room test, Nov 21", section: "Results", theme: "light", duration: 10,
     claims: ["roomtest"],
-    notes: "On November 21 we tested at an outdoor table with four people. The event log shows occupied when they sat down, away about 30 seconds after leaving, released 5 minutes later, and free 11 seconds after that. Every change reached the laptop within 2 seconds.",
+    notes: "On November 21 we tested at an outdoor table with four people. The event log shows occupied when they sat down, away about 30 seconds after leaving, released 5 minutes later, and free 11 seconds after that.",
     html: `${head("Results · real room test, Nov 21", "In the room, the timers worked as designed")}
       <div class="abs rt-frames">${[["frame-27", "13:56 · two customers, T1 occupied"], ["frame-35", "13:56 · waiter at T1 (no orange shirt)"], ["frame-47", "13:59 · they left: T1 away"]]
         .map(([f, c], k) => `<figure data-in="${0.2 + k * 0.12}"><div class="frame"><img src="assets/${f}.webp" alt="${c}"></div><figcaption class="cap" style="text-align:center">${c}</figcaption></figure>`).join("")}</div>
       <div class="card abs rt-tl" data-in="0.5">
         <div class="rt-rail"><div class="rt-fill"></div></div>
         ${TL.map(([tm, n, d, s], k) => `<div class="rt-pt" style="left:${60 + k * 480}px"><span class="rt-dot" style="background:${STATE_C[s]}"></span><b>${tm}</b><span>${n} · ${d}</span></div>`).join("")}
-        <p class="rt-meta">4 people (1 admin, 2 customers, 1 waiter) · each change reached the laptop within 2 s · both customers left a 5-star review · 6:38 of video recorded</p>
+        <p class="rt-meta">4 people (1 admin, 2 customers, 1 waiter) · both customers left a 5-star review · 6:38 of video recorded</p>
       </div>${FOOT}`,
     render(t, el) {
       const k = prog(t, 1.0, 4.2, (x) => x);
@@ -458,7 +458,7 @@ export function buildSlides(cfg) {
     html: `${head("Target market", "Built for places where people stay and work")}
       <div class="abs mk-seg">${[["image31", "Study and work cafés", "Long stays, laptops, few seats: hogging hurts most here."], ["image32", "Campus cafés and libraries", "Students need to know where a free seat is before walking over."], ["image12", "Co-working lounges", "Shared desks with drop-in users and booking."]]
         .map(([i, h, p], k) => `<div class="card mk-card" data-in="${0.2 + k * 0.12}">${ic(i, "sm")}<h4>${h}</h4><p>${p}</p></div>`).join("")}</div>
-      <div class="abs mk-val">${[["For customers", "See free seats before walking in; never lose a seat to a restroom break; fair, transparent tips."], ["For café owners", "More guests per table without policing anyone; staff see problems at a glance."], ["For waiters", "Tips that follow the work they actually did, not guesswork."]]
+      <div class="abs mk-val">${[["For customers", "See free seats before walking in; keep your seat on a short restroom break; fair, transparent tips."], ["For café owners", "More guests per table without policing anyone; staff see problems at a glance."], ["For waiters", "Tips that follow the work they actually did, not guesswork."]]
         .map(([h, p], k) => `<div class="mk-row" data-in="${0.6 + k * 0.1}"><b>${h}</b><span>${p}</span></div>`).join("")}</div>
       <div class="card esp abs mk-room" data-in="0.9"><div class="kicker" style="color:#E0A57A;font-size:18px">Per room</div><ul><li>1 camera board per table group</li><li>1 laptop or mini PC server</li><li>Printed QR cards</li><li>1 NFC sticker per table</li></ul></div>${FOOT}`,
   });
@@ -583,7 +583,7 @@ function seatLogicSlide() {
   return {
     id: "seatlogic", title: "Seat logic: try it", section: "How it works", theme: "light", duration: 15,
     claims: ["seatlogic"],
-    notes: "Four states. A person for 5 seconds makes the table occupied. Nobody for 30 seconds makes it away, not free. Only after 5 minutes with nothing left, or 10 minutes with a bag, is it released. Coming back while away restores occupied, so a restroom break never loses the seat. It plays a short story by itself; press any button to take over. Timers are sped up.",
+    notes: "Four states. A person for 5 seconds makes the table occupied. Nobody for 30 seconds makes it away, not free. Only after 5 minutes with nothing left, or 10 minutes with a bag, is it released. Coming back while away restores occupied, so a short restroom break keeps the seat. It plays a short story by itself; press any button to take over. Timers are sped up.",
     html: `${head("Seat logic", "Away is not gone: timers decide fairly")}
       <div class="card abs sl-table" data-in="0.15">
         <svg viewBox="0 0 640 520">

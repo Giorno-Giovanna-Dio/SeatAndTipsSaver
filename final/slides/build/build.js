@@ -314,10 +314,10 @@ const exists = (p) => fs.existsSync(p);
     s.addShape(pres.shapes.LINE, { x: x0, y: y + 1.05, w: 0, h: 0.5, flipV: true, line: { color: HEX.ink, width: 1.5, endArrowType: "triangle" } });
     T(s, "empty 10 s → free again", { x: (x0 + x3) / 2 - 1.5, y: y + 1.62, w: 3, h: 0.3, fontSize: 13, align: "center" });
     s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: M, y: 5.05, w: W - 2 * M, h: 1.45, rectRadius: 0.08, fill: { color: HEX.tan }, line: { color: HEX.tan } });
-    T(s, [{ text: "Comes back while Away → Occupied again, ", options: { bold: true } }, { text: "so a restroom break never loses the seat.", options: { breakLine: true } },
+    T(s, [{ text: "Comes back while Away → Occupied again, ", options: { bold: true } }, { text: "so a short restroom break keeps the seat.", options: { breakLine: true } },
       { text: "Checked-in customers keep a 10-minute grace; ", options: { bold: true } }, { text: "checking out on the phone frees the table as soon as the camera sees it empty." }],
       { x: M + 0.35, y: 5.2, w: W - 2 * M - 0.7, h: 1.15, fontSize: 16, valign: "middle", paraSpaceAfter: 6 });
-    notes(s, "Four states. A person for 5 seconds makes the table occupied. Nobody for 30 seconds makes it away, not free. Only after 5 minutes with nothing left, or 10 minutes with a bag, is it released. Coming back while away restores occupied, so a restroom break never loses the seat.");
+    notes(s, "Four states. A person for 5 seconds makes the table occupied. Nobody for 30 seconds makes it away, not free. Only after 5 minutes with nothing left, or 10 minutes with a bag, is it released. Coming back while away restores occupied, so a short restroom break keeps the seat.");
   }
 
   // ===== 11. Room setup =====
@@ -546,8 +546,8 @@ const exists = (p) => fs.existsSync(p);
       T(s, t, { x, y: 5.4, w: 2.7, h: 0.35, fontSize: 16, bold: true });
       T(s, n + " · " + d, { x, y: 5.75, w: 2.8, h: 0.35, fontSize: 14, color: HEX.muted });
     });
-    T(s, "4 people (1 admin, 2 customers, 1 waiter) · each change reached the laptop within 2 s · both customers left a 5-star review · 6:38 of video recorded", { x: M + 0.45, y: 6.13, w: W - 2 * M - 0.9, h: 0.35, fontSize: 12, italic: true, color: HEX.copper });
-    notes(s, "On November 21 we tested at an outdoor table with four people. The event log shows occupied when they sat down, away about 30 seconds after leaving, released 5 minutes later, and free 11 seconds after that. Every change reached the laptop within 2 seconds.");
+    T(s, "4 people (1 admin, 2 customers, 1 waiter) · both customers left a 5-star review · 6:38 of video recorded", { x: M + 0.45, y: 6.13, w: W - 2 * M - 0.9, h: 0.35, fontSize: 12, italic: true, color: HEX.copper });
+    notes(s, "On November 21 we tested at an outdoor table with four people. The event log shows occupied when they sat down, away about 30 seconds after leaving, released 5 minutes later, and free 11 seconds after that.");
   }
 
   // ===== 24. Lessons =====
@@ -578,7 +578,7 @@ const exists = (p) => fs.existsSync(p);
       T(s, h, { x: x + 0.3, y: 2.85, w: w - 0.5, h: 0.4, fontSize: 17, bold: true });
       T(s, b, { x: x + 0.3, y: 3.27, w: w - 0.5, h: 0.7, fontSize: 14, color: HEX.muted });
     });
-    const val = [["For customers", "See free seats before walking in; never lose a seat to a restroom break; fair, transparent tips."],
+    const val = [["For customers", "See free seats before walking in; keep your seat on a short restroom break; fair, transparent tips."],
       ["For café owners", "More guests per table without policing anyone; staff see problems at a glance."],
       ["For waiters", "Tips that follow the work they actually did, not guesswork."]];
     val.forEach(([h, b], i) => {
