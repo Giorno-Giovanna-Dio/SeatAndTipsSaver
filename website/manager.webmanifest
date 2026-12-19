@@ -1,0 +1,5 @@
+{
+  "id": "/manager.html", "name": "SeatSaver Manager", "short_name": "Manager", "start_url": "/manager.html", "display": "standalone",
+  "background_color": "#0f3d2e", "theme_color": "#0f3d2e",
+  "icons": [{ "src": "icon-manager.png", "sizes": "512x512", "type": "image/png" }]
+}

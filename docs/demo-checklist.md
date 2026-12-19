@@ -28,7 +28,7 @@ Put the normal values back afterwards.
 - Push doesn't arrive → in-page reminders still show while the site is open.
 
 ## Demo order (~5 min)
-1. Staff view on the projector: live map, camera online.
+1. Manager app on the projector (`/manager.html`): live map, camera online.
 2. Person A scans T1's QR → occupied; shows countdown on the phone.
 3. Person B drops a bag on T2 and walks off → "Away"; later "Items left" in Needs attention → staff "Mark free".
 4. A's reminder arrives → A taps Leave → +15 points, T1 free immediately.

@@ -18,6 +18,6 @@ self.addEventListener("push", (event) => {
   let data = { title: "SeatSaver", body: "" };
   try { data = event.data ? event.data.json() : data; } catch {}
   event.waitUntil(self.registration.showNotification(data.title, {
-    body: data.body, icon: "icon.svg", tag: data.tag || "seatsaver", data: { url: data.url || "/#/session" },
+    body: data.body, icon: "icon-customer.png", tag: data.tag || "seatsaver", data: { url: data.url || "/#/session" },
   }));
 });

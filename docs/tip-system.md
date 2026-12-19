@@ -51,7 +51,7 @@ Animated walkthrough: [`tip-system-walkthrough.mp4`](tip-system-walkthrough.mp4)
 
 ## Before a test
 
-1. Staff view → **Tips and waiters** → add each waiter (name + 4-6 digit PIN).
+1. Manager app → **Tips** → **Waiters** → add each waiter (name + 4-6 digit PIN).
 2. Each waiter wears an **orange** shirt or top that covers the shoulders, and logs in at `/#/waiter`.
 3. Check the camera: on `/#/tips`, **Waiter camera check** lists each person in view with their orange %.
    Stand in view in the orange shirt: you should read 60%+ and "Waiter"; others should read under 20%.

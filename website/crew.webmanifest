@@ -1,0 +1,5 @@
+{
+  "id": "/crew.html", "name": "SeatSaver Crew", "short_name": "Crew", "start_url": "/crew.html", "display": "standalone",
+  "background_color": "#17120f", "theme_color": "#17120f",
+  "icons": [{ "src": "icon-crew.png", "sizes": "512x512", "type": "image/png" }]
+}

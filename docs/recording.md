@@ -1,6 +1,6 @@
 # Recording the camera (proof of concept for the presentation)
 
-Staff view (`/#/staff`, on the laptop or a phone on the café Wi-Fi) → **Live camera** → **● Record**.
+Manager app (`/manager.html`, on the laptop or a phone on the café Wi-Fi) → **Overview** → **Live camera** → **Record**.
 Press **■ Stop recording** when done. Recordings are listed under the video: **Play**, **Download**, **Delete**.
 
 ## What the recording shows

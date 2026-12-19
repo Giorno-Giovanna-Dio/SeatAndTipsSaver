@@ -18,7 +18,7 @@ same every time, so the table QR cards are made once and keep working.
      account: open it, approve, then run `public_url.bat` again,
    - saves the address in `backend\.env` as `PUBLIC_URL`.
 3. Start SeatSaver (`scripts\start_all.bat`). It prints `Phones (any network): https://…ts.net`.
-4. Staff view → **Phone address** → **Make new QR cards** → **Open cards to print (PDF)**, and print them.
+4. Manager app → **More** → **Phone address** → **Make new QR cards** → **Open cards to print (PDF)**, and print them.
 
 After that, nothing to do: the address and the cards stay the same. Tailscale keeps running in the background.
 

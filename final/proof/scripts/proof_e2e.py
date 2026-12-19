@@ -135,7 +135,7 @@ def main() -> int:
             # --- 3. Extend +60 with a purchase
             ph.goto(URL + "/#/session"); ph.wait_for_selector("#extendBtn")
             before = int(ph.inner_text("#countdown").split()[0])
-            ph.select_option("#item", "pastry"); ph.click("#extendBtn")
+            ph.click('[data-item="pastry"]'); ph.click("#extendBtn")
             ok = wait_for(lambda: int(ph.inner_text("#countdown").split()[0]) >= before + 59, 8)
             check("+60 min extension with a purchase", ok, f"{before} min -> {ph.inner_text('#countdown')}")
             ph.screenshot(path=SHOTS / "08-extended-plus60.png")
