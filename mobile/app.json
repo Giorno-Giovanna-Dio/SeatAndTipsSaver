@@ -1,0 +1,56 @@
+{
+  "expo": {
+    "name": "SeatSaver",
+    "slug": "seatsaver",
+    "scheme": "seatsaver",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#FAF6F1",
+    "primaryColor": "#B0673A",
+    "description": "Fair seats for everyone. Live café seat map, QR check-in, booking, seat points and fair tips.",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "tw.edu.ntnu.seatsaver",
+      "infoPlist": {
+        "NSCameraUsageDescription": "SeatSaver uses the camera to scan the QR code on your table.",
+        "NSAppTransportSecurity": {
+          "NSAllowsArbitraryLoads": true
+        }
+      }
+    },
+    "android": {
+      "package": "tw.edu.ntnu.seatsaver",
+      "adaptiveIcon": {
+        "backgroundColor": "#231812",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "name": "SeatSaver",
+      "themeColor": "#231812",
+      "backgroundColor": "#FAF6F1"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "SeatSaver uses the camera to scan the QR code on your table."
+        }
+      ],
+      "expo-font"
+    ],
+    "experiments": {
+      "typedRoutes": false
+    },
+    "runtimeVersion": {
+      "policy": "sdkVersion"
+    }
+  }
+}

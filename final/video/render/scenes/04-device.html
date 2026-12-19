@@ -1,0 +1,95 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="brand.css">
+<script src="lib.js"></script>
+<style>
+  #head { left: 120px; top: 96px; }
+  #phaseA { position: absolute; inset: 0; }
+  #dev { left: 744px; top: 190px; width: 432px; height: 640px; }
+  #dev img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 36px 44px rgba(0,0,0,.5)); }
+  #glow { left: 560px; top: 110px; width: 800px; height: 800px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(176,103,58,.24), transparent 65%); }
+  #lines { left: 0; top: 0; width: 1920px; height: 1080px; }
+  .co { position: absolute; white-space: nowrap; }
+  .co .h { font-size: 38px; font-weight: 700; }
+  .co .s { font-size: 28px; color: rgba(250, 246, 241, .68); margin-top: 4px; }
+  .co.l { text-align: right; transform: translateX(-100%); }
+  #phaseB { position: absolute; inset: 0; }
+  .ph { position: absolute; top: 200px; height: 540px; border-radius: 24px; overflow: hidden; border: 2px solid rgba(250,246,241,.16);
+    box-shadow: 0 30px 60px rgba(0,0,0,.45); background: #1a120d; }
+  .ph img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+  .ph .lab { position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 24px 20px; font-size: 28px; font-weight: 600;
+    background: linear-gradient(0deg, rgba(20,12,8,.88), transparent); }
+  #setup { left: 120px; top: 776px; display: flex; align-items: center; gap: 16px; font-size: 30px; font-weight: 500;
+    padding: 12px 26px; border-radius: 999px; background: rgba(176,103,58,.18); border: 1px solid rgba(176,103,58,.6); white-space: nowrap; }
+  #setup b { color: var(--copper); font-weight: 700; }
+</style></head>
+<body><div class="stage">
+  <div id="head" class="abs"><div class="eyebrow">The device</div></div>
+  <div class="wordmark">Seat<i>Saver</i></div>
+
+  <div id="phaseA">
+    <div id="glow" class="abs"></div>
+    <div id="dev" class="abs"><img src="../../../slides/assets/image10.png"></div>
+    <svg id="lines" class="abs" viewBox="0 0 1920 1080" fill="none" stroke="#B0673A" stroke-width="2.5">
+      <g id="L0"><path d="M820,470 L700,470 L660,430"/><circle cx="820" cy="470" r="7" fill="#B0673A"/></g>
+      <g id="L1"><path d="M830,600 L660,600"/><circle cx="830" cy="600" r="7" fill="#B0673A"/></g>
+      <g id="L2"><path d="M890,286 L1150,286 L1250,250"/><circle cx="890" cy="286" r="7" fill="#B0673A"/></g>
+      <g id="L3"><path d="M1120,500 L1250,500"/><circle cx="1120" cy="500" r="7" fill="#B0673A"/></g>
+      <g id="L4"><path d="M960,790 L1180,790 L1250,740"/><circle cx="960" cy="790" r="7" fill="#B0673A"/></g>
+    </svg>
+    <div class="co l" id="C0" style="left:640px;top:370px"><div class="h">Realtek AMB82-mini</div><div class="s">the board inside</div></div>
+    <div class="co l" id="C1" style="left:640px;top:560px"><div class="h">0.4 TOPS AI chip (NPU)</div><div class="s">its own AI, on the board</div></div>
+    <div class="co" id="C2" style="left:1270px;top:205px"><div class="h">1080p, 130° wide camera</div></div>
+    <div class="co" id="C3" style="left:1270px;top:470px"><div class="h">Wi-Fi + microSD</div></div>
+    <div class="co" id="C4" style="left:1270px;top:690px"><div class="h">5 V USB</div><div class="s">phone charger or power bank</div></div>
+  </div>
+
+  <div id="phaseB">
+    <div class="ph" id="P0" style="left:120px;width:400px"><img src="../../../slides/assets/image20.jpg"><div class="lab">Taped high on a pillar</div></div>
+    <div class="ph" id="P1" style="left:550px;width:400px"><img src="../../../slides/assets/image55.jpg" style="object-position:50% 30%"><div class="lab">…or a window frame</div></div>
+    <div class="ph" id="P2" style="left:980px;width:820px"><img src="../../../slides/assets/image17.jpg"><div class="lab">Teammates mounting it in a meeting room</div></div>
+    <div id="setup" class="abs"><b>Room setup:</b> laptop finds tables in ~15 frames · no firmware upload</div>
+  </div>
+
+  <div class="caption" id="cap"></div>
+  <div class="vignette"></div>
+</div>
+<script>
+// VO (vo/04-device.wav) starts at 0.4 s. Phrase starts (+0.4): "Inside is a Realtek AMB82-mini board," 0.4
+// "with its own AI chip and a wide-angle camera." 3.07 · "Mount it high," 5.66 · "and one camera covers the whole table." 6.61
+// "No sensors on every seat." 8.75 · end 10.3
+const CO = [0.7, 3.4, 4.3, 1.5, 2.2]; // AMB82, NPU, camera, Wi-Fi, USB
+const CAPS = [[6.6, 11.5, 'One camera over the table. <b>No per-seat sensors.</b>']];
+window.SCENE = { duration: 11.5, render(t) {
+  const h = prog(t, 0, .8, ease.out); $('#head').style.opacity = h; $('#head').style.transform = `translateY(${(1 - h) * 24}px)`;
+  // phase A: device + callouts
+  const outA = prog(t, 5.7, 6.3, ease.inOut);
+  const A = $('#phaseA'); A.style.opacity = 1 - outA; A.style.transform = `scale(${1 - .06 * outA})`; A.style.transformOrigin = '960px 520px';
+  const d = prog(t, 0, 1.0, ease.out);
+  $('#dev').style.opacity = d; $('#glow').style.opacity = d;
+  $('#dev').style.transform = `translateY(${(1 - d) * 40 + Math.sin(t * 1.2) * 6}px) scale(${lerp(.92, 1, d) + .02 * prog(t, 1, 5.5, ease.linear)})`;
+  CO.forEach((a, j) => {
+    const g = $('#L' + j), p = g.querySelector('path'), len = p.getTotalLength(), k = prog(t, a, a + .5);
+    p.style.strokeDasharray = len; p.style.strokeDashoffset = len * (1 - k);
+    g.querySelector('circle').style.opacity = prog(t, a - .1, a + .1);
+    const c = $('#C' + j), ck = prog(t, a + .3, a + .75, ease.out);
+    c.style.opacity = ck;
+    c.style.transform = (c.classList.contains('l') ? 'translateX(-100%) ' : '') + `translateX(${(1 - ck) * (c.classList.contains('l') ? 20 : -20)}px)`;
+  });
+  // phase B: real mount photos with slow Ken Burns
+  const PH = [[5.95, 1.10, 1.0, '50% 20%'], [6.25, 1.0, 1.10, '50% 30%'], [6.6, 1.12, 1.02, '45% 40%']];
+  PH.forEach(([a, z0, z1, o], j) => {
+    const el = $('#P' + j), k = prog(t, a, a + .7, ease.out);
+    el.style.opacity = k; el.style.transform = `translateY(${(1 - k) * 50}px)`;
+    const img = el.querySelector('img'); img.style.transformOrigin = o;
+    img.style.transform = `scale(${lerp(z0, z1, prog(t, a, 11.5, ease.linear))})`;
+  });
+  const su = prog(t, 9.0, 9.6, ease.out); $('#setup').style.opacity = su; $('#setup').style.transform = `translateY(${(1 - su) * 18}px)`;
+  let cap = 0;
+  for (const [a, e, html] of CAPS) if (t >= a && t <= e) { $('#cap').innerHTML = html; cap = window_(t, a, e, .3); }
+  $('#cap').style.opacity = cap; $('#cap').style.transform = `translateX(-50%) translateY(${(1 - cap) * 14}px)`;
+}};
+window.SCENE.render(0);
+</script>
+</body></html>

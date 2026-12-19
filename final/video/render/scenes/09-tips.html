@@ -1,0 +1,135 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="brand.css">
+<script src="lib.js"></script>
+<style>
+  #head { left: 120px; top: 96px; }
+  #head .title { margin-top: 14px; }
+  /* part 1: citation lower third */
+  #cite { position: absolute; left: 120px; top: 470px; width: 1300px; padding: 40px 48px 40px 60px; border-radius: 24px;
+    background: rgba(250, 246, 241, .07); border: 2px solid rgba(250, 246, 241, .14); }
+  #cite::before { content: ''; position: absolute; left: 0; top: 24px; bottom: 24px; width: 8px; border-radius: 8px; background: var(--copper); }
+  #cite .q { font-family: 'SS Serif', Georgia, serif; font-size: 58px; line-height: 1.15; }
+  #cite .src { font-size: 30px; font-weight: 600; color: var(--copper); margin-top: 18px; letter-spacing: .02em; }
+  #qmark { position: absolute; left: 1470px; top: 380px; font-family: 'SS Serif', Georgia, serif; font-size: 480px; line-height: 1; color: rgba(176,103,58,.25); }
+  /* part 2: laptop with the walkthrough clip */
+  #laptop { position: absolute; left: 430px; top: 262px; width: 1060px; }
+  #lid { width: 1060px; height: 636px; border-radius: 26px; padding: 20px; background: #15100c;
+    box-shadow: 0 40px 90px rgba(0,0,0,.55), 0 0 0 2px rgba(250,246,241,.10), inset 0 0 0 2px #3a2c22; }
+  #lid canvas { width: 1020px; height: 574px; border-radius: 8px; display: block; background: #fff; }
+  #base { width: 1180px; height: 26px; margin-left: -60px; border-radius: 0 0 26px 26px; background: linear-gradient(#5a4536, #2e221a); }
+  #walktag { position: absolute; right: 36px; top: 36px; font-size: 28px; font-weight: 600; padding: 6px 16px; border-radius: 12px;
+    background: rgba(35,24,18,.85); color: var(--cream); }
+  /* part 3: keypad */
+  #pad { position: absolute; left: 120px; top: 296px; display: grid; grid-template-columns: repeat(3, 252px); gap: 18px; }
+  .key { height: 132px; border-radius: 22px; background: rgba(250, 246, 241, .06); border: 2px solid rgba(250, 246, 241, .16);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+  .key b { font-size: 56px; font-weight: 700; line-height: 1; }
+  .key span { font-size: 28px; font-weight: 500; color: rgba(250,246,241,.75); white-space: nowrap; }
+  /* formula */
+  #formula { position: absolute; left: 1020px; top: 300px; width: 800px; }
+  .fl { display: flex; align-items: baseline; gap: 26px; padding: 18px 0; border-bottom: 2px solid rgba(250,246,241,.10); }
+  .fl .v { font-size: 60px; font-weight: 700; width: 170px; text-align: right; font-variant-numeric: tabular-nums; color: var(--copper); flex: none; }
+  .fl .d { font-size: 34px; font-weight: 600; }
+  .fl .d small { display: block; font-size: 28px; font-weight: 500; color: var(--muted); margin-top: 2px; }
+  #total { display: flex; align-items: baseline; gap: 26px; padding-top: 20px; }
+  #total .v { font-family: 'SS Serif', Georgia, serif; font-size: 150px; line-height: 1; width: 330px; font-variant-numeric: tabular-nums; }
+  #total .d { font-size: 34px; font-weight: 600; }
+  #total .d small { display: block; font-size: 28px; font-weight: 500; color: var(--muted); margin-top: 6px; }
+  /* part 4: checkout phone */
+  #phone { position: absolute; left: 300px; top: 252px; width: 412px; height: 679px; border-radius: 58px; padding: 16px; background: #15100c;
+    box-shadow: 0 40px 90px rgba(0,0,0,.55), 0 0 0 2px rgba(250,246,241,.10), inset 0 0 0 2px #3a2c22; }
+  #screen { position: relative; width: 380px; height: 647px; border-radius: 44px; overflow: hidden; background: #FAF6F1; }
+  #screen img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: top; }
+  .ring { position: absolute; border: 5px solid var(--copper); border-radius: 14px; box-shadow: 0 0 18px rgba(176,103,58,.8); }
+  #optional { position: absolute; left: 760px; top: 560px; font-size: 30px; font-weight: 600; color: var(--cream); }
+  #pre { display: none; }
+</style></head>
+<body><div class="stage">
+  <div id="head" class="abs">
+    <div class="eyebrow">Tip Recommendation System</div>
+    <div class="title">One more thing: tips.</div>
+  </div>
+  <div class="wordmark">Seat<i>Saver</i></div>
+
+
+  <div id="cite"><div class="q">Service quality only weakly predicts tip size.</div>
+    <div class="src">Lynn &amp; McCall, 2000 · meta-analysis</div></div>
+
+  <div id="laptop"><div id="lid" style="position:relative"><canvas id="walk" width="1280" height="720"></canvas><div id="walktag">Tip system walkthrough</div></div><div id="base"></div></div>
+
+  <div id="pad"></div>
+  <div id="formula">
+    <div class="fl" id="f0"><span class="v">10%</span><span class="d">Base tip</span></div>
+    <div class="fl" id="f1"><span class="v">+1%</span><span class="d">One refill (duty 4)<small>+1% per refill, special request or fix · max +5%</small></span></div>
+    <div class="fl" id="f2"><span class="v">+2%</span><span class="d">First visit within 3 min<small>here: after 1 min</small></span></div>
+    <div id="total"><span class="v" id="tv">13%</span><span class="d">Suggested tip<small>Kept between 5–20%</small></span></div>
+  </div>
+
+  <div id="phone"><div id="screen"><img src="../../../slides/assets/image44.png">
+    <div class="ring" id="r44" style="left:29%;top:76.5%;width:20.5%;height:10.5%"></div></div></div>
+
+  <div id="pre"></div>
+  <div class="caption" id="cap"></div>
+  <div class="vignette"></div>
+</div>
+<script>
+// beats from the measured pauses in vo/09-tips.wav (VO starts at 0.4 s):
+// "tips." 1.9 | research 2.1-5.6 | system logs real work 5.8-8.7 | taps duty numbers 9.0-10.55 | "one to nine" 10.77-11.54
+// water 11.77 · order 12.35 · food 12.94 · one refill 13.53 | first visit after one minute 14.4-16.15 | 13% 16.4-18.5 | optional 18.7-20.1
+const DUTIES = ['Serve water', 'Take order', 'Serve food/drinks', 'Refill drink', 'Clear plates', 'Clean/reset table', 'Bring bill', 'Special request', 'Fix a problem'];
+const LIGHT = [11.77, 12.35, 12.94, 13.53];   // keys 1-4 light up as the VO names them
+const CAPS = [[5.7, 8.8, 'Reuses the same camera to log real effort'],
+  [9.0, 11.6, 'Waiter taps duty numbers <b>1–9</b>'],
+  [11.7, 16.2, 'Water · order · food · one refill · first visit after 1 min'],
+  [16.3, 18.6, '<b>10% + 1% + 2% = 13%</b> · kept between 5–20%'],
+  [18.7, 21.0, 'Tipping is <b>always optional</b>']];
+const pad = $('#pad');
+DUTIES.forEach((d, i) => { const k = document.createElement('div'); k.className = 'key'; k.id = 'k' + i; k.innerHTML = `<b>${i + 1}</b><span>${d}</span>`; pad.appendChild(k); });
+// walkthrough clip frames (Waiter phone tab, from docs/tip-system-walkthrough.mp4 at 1:40.5)
+const WN = 102, PRE = [];
+for (let i = 1; i <= WN; i++) { const im = document.createElement('img'); im.src = `../../out/clips/tipwalk/f${String(i).padStart(3, '0')}.jpg`; $('#pre').appendChild(im); PRE.push(im); }
+const show = (el, v, dx = 0, dy = 0) => { el.style.opacity = v; el.style.transform = `translate(${dx}px, ${dy}px)`; };
+
+window.SCENE = { duration: 21, render(t) {
+  const h = prog(t, 0, .8, ease.out); $('#head').style.opacity = h; $('#head').style.transform = `translateY(${(1 - h) * 24}px)`;
+  // part 1: citation
+  const c = window_(t, 2.0, 5.6, .5), ci = prog(t, 2.0, 2.7, ease.out);
+  show($('#cite'), c, 0, (1 - ci) * 40);
+
+  // part 2: laptop with the walkthrough clip
+  const l = window_(t, 5.6, 9.0, .45), li = prog(t, 5.6, 6.2, ease.out);
+  $('#laptop').style.opacity = l; $('#laptop').style.transform = `translateY(${(1 - li) * 60}px) scale(${.96 + .04 * li})`;
+  if (l > 0) { const f = clamp(Math.floor((t - 5.6) * 30), 0, WN - 1); $('#walk').getContext('2d').drawImage(PRE[f], 0, 0, 1280, 720); }
+  // part 3: keypad
+  const padOut = prog(t, 17.0, 17.6);
+  for (let i = 0; i < 9; i++) {
+    const k = $('#k' + i), a = prog(t, 8.9 + i * .06, 9.4 + i * .06, ease.back);
+    const flash = window_(t, 10.8 + i * .08, 11.05 + i * .08, .08);   // "one to nine" run
+    const lit = i < 4 ? prog(t, LIGHT[i], LIGHT[i] + .25, ease.out) : 0;
+    const on = Math.max(flash * .7, lit);
+    k.style.opacity = a * (1 - padOut);
+    k.style.transform = `translateX(${-padOut * 80}px) scale(${(.85 + .15 * a) * (1 + .06 * window_(t, LIGHT[i] ?? 99, (LIGHT[i] ?? 99) + .5, .2))})`;
+    k.style.background = on > .01 ? hexMix('#2f221a', '#B0673A', on) : '';
+    k.style.borderColor = on > .01 ? hexMix('#4a3a30', '#D08A5C', on) : '';
+    k.querySelector('span').style.color = on > .5 ? '#fff' : '';
+  }
+  // formula builds
+  const fo = 1 - prog(t, 20.6, 21.0);
+  [[11.9, 'f0'], [13.6, 'f1'], [14.9, 'f2']].forEach(([a, id]) => { const k = prog(t, a, a + .5, ease.out); show($('#' + id), k * fo, (1 - k) * 40); });
+  const tk = prog(t, 16.5, 17.6, ease.out);
+  show($('#total'), prog(t, 16.4, 16.8, ease.out) * fo, 0, (1 - prog(t, 16.4, 16.9, ease.out)) * 20);
+  $('#tv').textContent = Math.round(lerp(10, 13, tk)) + '%';
+  $('#tv').style.color = tk >= 1 ? '#FAF6F1' : '#D08A5C';
+  $('#total small').style.opacity = prog(t, 17.8, 18.2);
+  // part 4: checkout phone
+  const p = prog(t, 17.3, 18.0, ease.out);
+  $('#phone').style.opacity = p; $('#phone').style.transform = `translateY(${(1 - p) * 80 + Math.sin(t * 1.1) * 4}px)`;
+  const r = window_(t, 18.0, 21.2, .3); $('#r44').style.opacity = r; $('#r44').style.transform = `scale(${1 + .06 * (1 - r)})`;
+  let cap = 0;
+  for (const [a, b, html] of CAPS) if (t >= a && t <= b) { $('#cap').innerHTML = html; cap = window_(t, a, b, .3); }
+  $('#cap').style.opacity = cap; $('#cap').style.transform = `translateX(-50%) translateY(${(1 - cap) * 14}px)`;
+}};
+window.SCENE.render(0);
+</script>
+</body></html>

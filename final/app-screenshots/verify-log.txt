@@ -1,0 +1,10 @@
+PASS seat states change live: {'T1': ('free', 'away')}; app now shows T1 = 'Window 1 T1 Away · items Free ~12:24' (T1 before: 'Window 1 T1 Free 2 seats')
+PASS signed up as amy1797653658@example.test
+PASS deep link /table/T1 opened My table with the code filled in
+PASS checked in at T1; time left shows '120 min'
+PASS extended: time left now '180 min'
+PASS booked a table (held 10 min)
+PASS checkout shows served by Mia; Suggested tip: 13%
+PASS checkout sent: Mia gets your tip of NT$42 (13%).
+PASS left T3; Points screen shows 20 seat points (server: 20), streak 2
+PASS demo mode shows the 'Demo mode · sample data, not live' banner and DEMO DATA pill

@@ -1,0 +1,107 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="brand.css">
+<script src="lib.js"></script>
+<style>
+  #head { left: 120px; top: 96px; }
+  #head .title { margin-top: 14px; font-size: 74px; }
+  #head .w2 { color: var(--copper); }
+  .card { position: absolute; top: 360px; width: 520px; height: 480px; border-radius: 28px; padding: 44px 40px;
+    background: rgba(250, 246, 241, .06); border: 2px solid rgba(250, 246, 241, .14); transform-origin: 50% 60%; }
+  .card .num { font-weight: 600; font-size: 24px; letter-spacing: .28em; color: var(--copper); }
+  .card svg { display: block; margin: 22px 0 26px; }
+  .card h3 { font-family: 'SS Serif', Georgia, serif; font-weight: 500; font-size: 54px; line-height: 1.05; }
+  .card p { font-size: 30px; line-height: 1.32; color: rgba(250, 246, 241, .78); margin-top: 16px; }
+</style></head>
+<body><div class="stage">
+  <div id="head" class="abs">
+    <div class="eyebrow">The problem</div>
+    <div class="title"><span class="w1">Café seats are shared,</span> <span class="w2">but nobody can see them.</span></div>
+  </div>
+  <div class="wordmark">Seat<i>Saver</i></div>
+
+  <!-- card 1: seat hogging -->
+  <div class="card" id="c0" style="left:120px">
+    <div class="num">01</div>
+    <svg width="200" height="120" viewBox="0 0 200 120">
+      <rect x="10" y="74" width="150" height="30" rx="8" fill="#5A3A26"/>
+      <g transform="translate(60,62)"><rect x="-32" y="-26" width="64" height="52" rx="12" fill="#3B5168"/><rect x="-32" y="-26" width="64" height="20" rx="10" fill="#2E4054"/>
+        <path d="M-14,-26 q14,-16 28,0" stroke="#2E4054" stroke-width="5" fill="none"/></g>
+      <g transform="translate(160,40)"><circle r="34" fill="#FAF6F1"/><circle r="34" fill="none" stroke="#B0673A" stroke-width="6"/>
+        <line id="cm" y2="-22" stroke="#231812" stroke-width="5" stroke-linecap="round"/><line id="ch" y2="-13" stroke="#B0673A" stroke-width="6" stroke-linecap="round"/><circle r="4" fill="#231812"/></g>
+    </svg>
+    <h3>Seat hogging</h3>
+    <p>A bag or laptop keeps a seat for hours while its owner is away.</p>
+  </div>
+  <!-- card 2: away or gone -->
+  <div class="card" id="c1" style="left:700px">
+    <div class="num">02</div>
+    <svg width="300" height="120" viewBox="0 0 300 120">
+      <!-- restroom: door with WC -->
+      <g transform="translate(55,60)"><rect x="-38" y="-52" width="76" height="104" rx="8" fill="none" stroke="#FAF6F1" stroke-width="5"/>
+        <text x="0" y="10" text-anchor="middle" font-size="30" font-weight="700" fill="#FAF6F1" font-family="Avenir Next">WC</text></g>
+      <text id="eq" x="150" y="76" text-anchor="middle" font-size="58" font-weight="700" fill="#D49A2A" font-family="Avenir Next">=</text>
+      <!-- leaving: exit door + arrow -->
+      <g transform="translate(245,60)"><rect x="-38" y="-52" width="76" height="104" rx="8" fill="none" stroke="#FAF6F1" stroke-width="5"/>
+        <path d="M-18,0 L22,0 M10,-12 L22,0 L10,12" stroke="#FAF6F1" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+    </svg>
+    <h3>Away or gone?</h3>
+    <p>A restroom break looks the same as leaving. Too early is unfair; too late wastes seats.</p>
+  </div>
+  <!-- card 3: no live info -->
+  <div class="card" id="c2" style="left:1280px">
+    <div class="num">03</div>
+    <svg width="260" height="120" viewBox="0 0 260 120">
+      <g id="tiles">
+        <rect x="6" y="10" width="72" height="44" rx="10"/><rect x="94" y="10" width="72" height="44" rx="10"/><rect x="182" y="10" width="72" height="44" rx="10"/>
+        <rect x="6" y="68" width="72" height="44" rx="10"/><rect x="94" y="68" width="72" height="44" rx="10"/><rect x="182" y="68" width="72" height="44" rx="10"/>
+      </g>
+      <g font-size="32" font-weight="700" fill="#FAF6F1" font-family="Avenir Next" text-anchor="middle">
+        <text x="42" y="44">?</text><text x="130" y="44">?</text><text x="218" y="44">?</text>
+        <text x="42" y="102">?</text><text x="130" y="102">?</text><text x="218" y="102">?</text></g>
+    </svg>
+    <h3>No live info</h3>
+    <p>You walk in not knowing which tables are free, held, or about to free up.</p>
+  </div>
+
+  <div class="caption" id="cap"></div>
+  <div class="vignette"></div>
+</div>
+<script>
+// VO (vo/02-problem.wav) starts at 0.4 s. Phrase starts (+0.4): "Café seats are shared," 0.4 · "but nobody can see them." 1.88
+// "A bag can hold a seat for hours." 3.41 · "A restroom break looks just like leaving." 5.39 · "And you walk in with no idea…" 7.70 · end 10.3
+const CARDS = [3.35, 5.35, 7.65];
+const CAPS = [[3.45, 5.3, 'A bag can hold a seat for <b>hours</b>.'], [5.45, 7.6, 'A restroom break looks just like <b>leaving</b>.'],
+  [7.75, 11.5, 'No idea which tables are <b>free</b>.']];
+window.SCENE = { duration: 11.5, render(t) {
+  const h = prog(t, 0, .8, ease.out); $('#head').style.opacity = h; $('#head').style.transform = `translateY(${(1 - h) * 24}px)`;
+  const w1 = prog(t, .35, 1.0, ease.out), w2 = prog(t, 1.85, 2.5, ease.out);
+  $('#head .w1').style.opacity = w1; $('#head .w2').style.opacity = w2;
+  // which card is being talked about
+  let active = -1; CARDS.forEach((a, j) => { if (t >= a) active = j; });
+  CARDS.forEach((a, j) => {
+    const c = $('#c' + j), k = prog(t, a, a + .6, ease.back);
+    const on = j === active ? prog(t, a, a + .4) : (j === active - 1 ? 1 - prog(t, CARDS[active], CARDS[active] + .4) : 0);
+    const all = prog(t, 10.2, 10.9);
+    c.style.opacity = clamp(k * 1.3) * (.55 + .45 * Math.max(on, all));
+    c.style.transform = `translateY(${(1 - k) * 60}px) scale(${(.92 + .08 * k) * (1 + .03 * on)})`;
+    c.style.borderColor = on > .01 ? hexMix('#4a3a30', '#B0673A', on) : 'rgba(250,246,241,.14)';
+    c.style.boxShadow = `0 24px ${70 * on}px rgba(176,103,58,${.35 * on})`;
+  });
+  // card 1: clock runs for "hours"
+  const sp = Math.max(0, t - 3.35) * 540;
+  $('#cm').setAttribute('transform', `rotate(${sp})`); $('#ch').setAttribute('transform', `rotate(${sp / 12})`);
+  // card 2: "=" pulses
+  $('#eq').setAttribute('opacity', .5 + .5 * Math.abs(Math.sin((t - 5.35) * 3)));
+  // card 3: tiles flicker between unknown shades
+  [...document.querySelectorAll('#tiles rect')].forEach((r, i) => {
+    const v = .10 + .10 * Math.abs(Math.sin(t * 2.2 + i * 1.7));
+    r.setAttribute('fill', `rgba(250,246,241,${v.toFixed(3)})`);
+  });
+  let cap = 0;
+  for (const [a, e, html] of CAPS) if (t >= a && t <= e) { $('#cap').innerHTML = html; cap = window_(t, a, e, .3); }
+  $('#cap').style.opacity = cap; $('#cap').style.transform = `translateX(-50%) translateY(${(1 - cap) * 14}px)`;
+}};
+window.SCENE.render(0);
+</script>
+</body></html>

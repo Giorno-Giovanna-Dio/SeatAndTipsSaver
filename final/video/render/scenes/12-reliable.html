@@ -1,0 +1,153 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="brand.css">
+<script src="lib.js"></script>
+<style>
+  .head { left: 120px; top: 96px; }
+  .head .title { margin-top: 14px; }
+  #net { left: 0; top: 0; width: 1920px; height: 1080px; }
+  .lab { position: absolute; font-size: 30px; font-weight: 600; color: var(--cream); white-space: nowrap; transform: translateX(-50%); }
+  .lab small { display: block; text-align: center; font-size: 28px; font-weight: 500; color: var(--muted); }
+  .ev { position: absolute; left: 0; top: 0; width: 300px; height: 64px; margin: -32px 0 0 -150px; border-radius: 16px; display: flex; align-items: center; gap: 14px;
+    padding: 0 20px; font-size: 30px; font-weight: 600; background: #3a2b21; border: 2px solid rgba(250,246,241,.18); box-shadow: 0 10px 24px rgba(0,0,0,.35); white-space: nowrap; }
+  .ev .dot { width: 20px; height: 20px; border-radius: 50%; flex: none; }
+  .ev .ok { margin-left: auto; color: #6cc070; font-weight: 700; }
+  #wifilab { position: absolute; left: 960px; top: 352px; transform: translateX(-50%); font-size: 30px; font-weight: 700; padding: 6px 18px; border-radius: 999px; white-space: nowrap; }
+  #count { position: absolute; left: 1600px; top: 800px; transform: translateX(-50%); font-size: 30px; font-weight: 600; white-space: nowrap; }
+  #proof { position: absolute; left: 960px; top: 812px; transform: translateX(-50%); display: flex; align-items: center; gap: 16px; font-size: 30px; font-weight: 600;
+    padding: 16px 28px; border-radius: 18px; background: rgba(250,246,241,.07); border: 2px solid rgba(176,103,58,.7); white-space: nowrap; }
+  #proof b { color: var(--copper); }
+  /* part 2: privacy */
+  #shield { left: 170px; top: 300px; width: 440px; height: 520px; }
+  .pl { position: absolute; left: 720px; width: 1100px; display: flex; align-items: center; gap: 28px; font-size: 44px; font-weight: 600;
+    padding: 26px 34px; border-radius: 24px; background: rgba(250,246,241,.06); border: 2px solid rgba(250,246,241,.14); }
+  .pl .ic { width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center; background: rgba(176,103,58,.25); flex: none; }
+</style></head>
+<body><div class="stage">
+  <div id="h1" class="abs head"><div class="eyebrow">Reliability</div><div class="title">Keeps working when the network doesn't.</div></div>
+  <div id="h2" class="abs head"><div class="eyebrow">Privacy</div><div class="title">Privacy comes first.</div></div>
+  <div class="wordmark">Seat<i>Saver</i></div>
+
+  <!-- part 1: board -> Wi-Fi -> laptop, microSD buffer -->
+  <div id="p1">
+    <svg id="net" class="abs" viewBox="0 0 1920 1080">
+      <line id="link" x1="420" y1="560" x2="1480" y2="560" stroke-width="5" stroke-linecap="round"/>
+      <!-- board (same drawing as S06) -->
+      <g transform="translate(320,560) scale(2.2)">
+        <rect x="-46" y="-22" width="92" height="44" rx="12" fill="#FAF6F1"/>
+        <rect x="18" y="-22" width="28" height="44" rx="6" fill="#B0673A"/>
+        <circle cx="-8" cy="0" r="14" fill="#231812"/><circle cx="-8" cy="0" r="5" fill="#4A6FA5"/>
+      </g>
+      <!-- microSD under the board -->
+      <g id="sd" transform="translate(320,720)">
+        <path d="M-48,-58 L28,-58 L48,-38 L48,58 L-48,58 Z" fill="#2b2b2e" stroke="#B0673A" stroke-width="4" stroke-linejoin="round"/>
+        <rect x="-36" y="-52" width="8" height="22" fill="#D49A2A"/><rect x="-22" y="-52" width="8" height="22" fill="#D49A2A"/><rect x="-8" y="-52" width="8" height="22" fill="#D49A2A"/><rect x="6" y="-52" width="8" height="22" fill="#D49A2A"/>
+      </g>
+      <!-- laptop -->
+      <g transform="translate(1600,560)">
+        <rect x="-110" y="-78" width="220" height="140" rx="12" fill="#15100c" stroke="#FAF6F1" stroke-opacity=".6" stroke-width="4"/>
+        <rect x="-96" y="-64" width="192" height="112" rx="4" fill="#2f241c"/>
+        <path d="M-140,62 L140,62 L124,84 L-124,84 Z" fill="#FAF6F1" fill-opacity=".6"/>
+      </g>
+      <!-- Wi-Fi symbol -->
+      <g id="wifi" transform="translate(960,520)" fill="none" stroke-width="12" stroke-linecap="round">
+        <path d="M-90,-40 A130,130 0 0 1 90,-40"/><path d="M-58,-6 A84,84 0 0 1 58,-6"/><path d="M-26,28 A38,38 0 0 1 26,28"/>
+        <circle cx="0" cy="56" r="10" stroke="none" id="wdot"/>
+        <line id="slash" x1="-90" y1="-90" x2="90" y2="90" stroke="#B5532F" stroke-width="14"/>
+      </g>
+    </svg>
+    <div class="lab" style="left:320px;top:620px">Camera board</div>
+    <div class="lab" style="left:320px;top:792px">microSD</div>
+    <div class="lab" style="left:1600px;top:660px">Laptop server</div>
+    <div id="wifilab"></div>
+    <div class="ev" id="e0"><span class="dot" style="background:var(--occupied)"></span>T1 · Occupied<span class="ok">✓</span></div>
+    <div class="ev" id="e1"><span class="dot" style="background:var(--away)"></span>T1 · Away<span class="ok">✓</span></div>
+    <div class="ev" id="e2"><span class="dot" style="background:var(--released)"></span>T1 · Released<span class="ok">✓</span></div>
+    <div id="proof"><b>Proven Oct 19:</b> 3 events kept through a restart</div>
+  </div>
+
+  <!-- part 2: privacy -->
+  <div id="p2">
+    <svg id="shield" class="abs" viewBox="0 0 440 520">
+      <path id="sh" d="M220,20 L400,90 L400,250 C400,370 320,450 220,500 C120,450 40,370 40,250 L40,90 Z" fill="rgba(176,103,58,.14)" stroke="#B0673A" stroke-width="10" stroke-linejoin="round"/>
+      <rect x="160" y="230" width="120" height="96" rx="16" fill="#FAF6F1"/>
+      <path d="M180,232 L180,196 A40,40 0 0 1 260,196 L260,232" fill="none" stroke="#FAF6F1" stroke-width="16"/>
+      <circle cx="220" cy="270" r="12" fill="#231812"/><rect x="214" y="270" width="12" height="30" rx="4" fill="#231812"/>
+    </svg>
+    <div class="pl" id="l0" style="top:330px"><span class="ic"><svg width="36" height="36" viewBox="0 0 36 36"><circle cx="18" cy="12" r="8" fill="#FAF6F1"/><path d="M3,34 C3,24 33,24 33,34 Z" fill="#FAF6F1"/></svg></span>IDs are anonymous and stay on the board</div>
+    <div class="pl" id="l1" style="top:490px"><span class="ic"><svg width="36" height="36" viewBox="0 0 36 36"><rect x="4" y="4" width="28" height="28" rx="5" fill="none" stroke="#FAF6F1" stroke-width="4"/><path d="M4,14 H32 M14,14 V32" stroke="#FAF6F1" stroke-width="4"/></svg></span>Only table states, counts and times are stored</div>
+    <div class="pl" id="l2" style="top:650px"><span class="ic"><svg width="36" height="36" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="#FAF6F1" stroke-width="4"/><circle cx="18" cy="18" r="8" fill="#B5532F"/></svg></span>Video only when staff press Record</div>
+  </div>
+
+  <div class="caption" id="cap"></div>
+  <div class="vignette"></div>
+</div>
+<script>
+// beats from the measured pauses in vo/12-reliable.wav (VO starts at 0.4 s):
+// "If Wi-Fi drops," 0.4-1.6 | "seat events wait on a memory card and replay later," 1.8-4.3 | "with no duplicates." 4.55-5.65
+// "And privacy comes first:" 5.9-7.27 | "IDs stay on the board," 7.5-8.7 | "only table states and times are stored," 8.9-11.0 | "video ... press Record." 11.2-13.93
+const CAPS = [[0.4, 3.9, 'Wi-Fi drops → seat events wait on the <b>microSD</b> card'],
+  [4.0, 5.7, 'Replays later, <b>no duplicates</b>'],
+  [5.95, 7.4, 'Privacy comes first'],
+  [12.4, 15.0, 'No camera images are stored otherwise']];
+const DOWN = [1.0, 3.5];              // Wi-Fi down window
+const BOARD = [470, 470], SD = [320, 720], LAP = [1600, 560];
+// each event: appears next to the board, drops into the SD card, later flies to the laptop list
+const EV = [[1.8, 3.95], [2.3, 4.25], [2.8, 4.55]];
+const SLOT = i => [470 + 0, 420 - 0 + i * 0];   // unused placeholder
+const LIST = i => [1600, 330 + i * 76 - 60];
+
+window.SCENE = { duration: 15, render(t) {
+  const sw = prog(t, 5.6, 6.2);        // part 1 -> part 2
+  const h1 = prog(t, 0, .8, ease.out) * (1 - sw), h2 = prog(t, 5.9, 6.5, ease.out);
+  $('#h1').style.opacity = h1; $('#h1').style.transform = `translateY(${(1 - prog(t, 0, .8, ease.out)) * 24 - sw * 20}px)`;
+  $('#h2').style.opacity = h2; $('#h2').style.transform = `translateY(${(1 - h2) * 24}px)`;
+  $('#p1').style.opacity = prog(t, .2, .8, ease.out) * (1 - sw); $('#p1').style.transform = `translateY(${-sw * 40}px)`;
+  // Wi-Fi state
+  const down = window_(t, DOWN[0], DOWN[1], .3);
+  const wcol = hexMix('#FAF6F1', '#6b4a3a', down);
+  $('#wifi').setAttribute('stroke', wcol); $('#wdot').setAttribute('fill', wcol);
+  $('#wifi').style.opacity = 1;
+  const sl = $('#slash'); sl.style.strokeDasharray = 255; sl.style.strokeDashoffset = 255 * (1 - prog(t, DOWN[0], DOWN[0] + .3, ease.out)); sl.style.opacity = 1 - prog(t, DOWN[1] - .3, DOWN[1]);
+  const link = $('#link'); link.setAttribute('stroke', down > .5 ? '#6b4a3a' : 'rgba(250,246,241,.35)'); link.setAttribute('stroke-dasharray', down > .5 ? '6 18' : '0');
+  const wl = $('#wifilab');
+  wl.textContent = t < DOWN[1] ? 'Wi-Fi down' : 'Wi-Fi back';
+  wl.style.background = t < DOWN[1] ? 'rgba(181,83,47,.9)' : 'rgba(62,142,65,.9)';
+  wl.style.opacity = t < DOWN[1] ? prog(t, DOWN[0], DOWN[0] + .3) : window_(t, DOWN[1], 4.05, .2);
+  // events
+  EV.forEach(([a, fly], i) => {
+    const e = $('#e' + i);
+    const appear = prog(t, a, a + .3, ease.out);
+    const drop = prog(t, a, a + .6, ease.out);
+    const go = prog(t, fly, fly + .7, ease.inOut);
+    // from the board, down into the queue beside the microSD card, then (Wi-Fi back) over to the laptop list
+    const q = [600, 650 + i * 72], dst = [1600, 272 + i * 68];
+    let x = lerp(470, q[0], drop), y = lerp(560, q[1], drop);
+    x = lerp(x, dst[0], go); y = lerp(y, dst[1], go) - Math.sin(Math.PI * go) * 40;
+    e.style.transform = `translate(${x}px, ${y}px) scale(${.6 + .4 * appear})`;
+    e.style.opacity = appear;
+    e.querySelector('.ok').style.opacity = prog(t, fly + .7, fly + .9);
+  });
+  // SD card glow while it holds events
+  const held = EV.filter(([a, fly]) => t > a + .8 && t < fly).length;
+  $('#sd').style.filter = held ? `drop-shadow(0 0 ${10 + held * 6}px rgba(176,103,58,.9))` : 'none';
+  const pr = prog(t, 4.7, 5.1, ease.back); $('#proof').style.opacity = prog(t, 4.7, 5.0); $('#proof').style.transform = `translateX(-50%) scale(${.85 + .15 * pr})`;
+  // part 2: privacy
+  const shp = prog(t, 6.0, 6.8, ease.back);
+  $('#shield').style.opacity = prog(t, 6.0, 6.4); $('#shield').style.transform = `scale(${.7 + .3 * shp})`;
+  const sh = $('#sh'), L = sh.getTotalLength(); sh.style.strokeDasharray = L; sh.style.strokeDashoffset = L * (1 - prog(t, 6.0, 7.0));
+  [[7.5, 'l0'], [8.9, 'l1'], [11.2, 'l2']].forEach(([a, id], j, arr) => {
+    const k = prog(t, a, a + .5, ease.back), on = t >= a && (j === arr.length - 1 || t < arr[j + 1][0]) ? window_(t, a, j === arr.length - 1 ? 16 : arr[j + 1][0], .3) : 0;
+    const el = $('#' + id);
+    el.style.opacity = prog(t, a, a + .3) * (.6 + .4 * on);
+    el.style.transform = `translateX(${(1 - k) * 50}px) scale(${1 + .02 * on})`;
+    el.style.borderColor = on > .01 ? hexMix('#4a3a30', '#B0673A', on) : 'rgba(250,246,241,.14)';
+    el.style.boxShadow = `0 0 ${46 * on}px rgba(176,103,58,${.35 * on})`;
+  });
+  let cap = 0;
+  for (const [a, b, html] of CAPS) if (t >= a && t <= b) { $('#cap').innerHTML = html; cap = window_(t, a, b, .3); }
+  $('#cap').style.opacity = cap; $('#cap').style.transform = `translateX(-50%) translateY(${(1 - cap) * 14}px)`;
+}};
+window.SCENE.render(0);
+</script>
+</body></html>

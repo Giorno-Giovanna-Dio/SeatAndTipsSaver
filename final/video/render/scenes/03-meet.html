@@ -1,0 +1,108 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="brand.css">
+<script src="lib.js"></script>
+<style>
+  #logo { left: 0; top: 0; transform-origin: 0 0; white-space: nowrap; }
+  #logo .eyebrow { margin-bottom: 18px; }
+  #logo .name { font-family: 'SS Serif', Georgia, serif; font-weight: 500; font-size: 168px; letter-spacing: -.02em; line-height: 1; }
+  #logo .name i { font-style: normal; color: var(--copper); }
+  #logo .sub { font-size: 44px; font-weight: 500; margin-top: 22px; color: rgba(250, 246, 241, .86); }
+  #dev { left: 1290px; top: 110px; width: 500px; height: 740px; perspective: 1400px; }
+  #dev img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 40px 50px rgba(0,0,0,.5)); }
+  #shadow { left: 1330px; top: 800px; width: 420px; height: 60px; border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(0,0,0,.55), transparent 70%); }
+  #glow { left: 1140px; top: 120px; width: 800px; height: 800px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(176,103,58,.28), transparent 65%); }
+  #chain { left: 120px; top: 590px; width: 1100px; }
+  .step { position: absolute; display: flex; align-items: center; height: 76px; padding: 0 28px; border-radius: 999px;
+    font-size: 34px; font-weight: 600; background: rgba(250, 246, 241, .07); border: 2px solid rgba(250, 246, 241, .16); white-space: nowrap; }
+  .step .ic { width: 40px; height: 40px; border-radius: 50%; background: var(--copper); display: grid; place-items: center;
+    font-size: 22px; font-weight: 700; color: #231812; }
+  .arrow { position: absolute; height: 4px; background: rgba(250, 246, 241, .35); transform-origin: 0 50%; }
+  .arrow::after { content: ''; position: absolute; right: -2px; top: -7px; border: 9px solid transparent; border-left: 12px solid rgba(250,246,241,.35); border-right: 0; }
+  #chainlab { left: 120px; top: 535px; }
+  #tag { left: 120px; top: 760px; font-family: 'SS Serif', Georgia, serif; font-size: 72px; }
+  #tag i { font-style: normal; color: var(--copper); }
+</style></head>
+<body><div class="stage">
+  <div class="wordmark" id="wm">Seat<i>Saver</i></div>
+  <div id="glow" class="abs"></div>
+  <div id="shadow" class="abs"></div>
+  <div id="dev" class="abs"><img id="devimg" src="../../../slides/assets/image10.png"></div>
+
+  <div id="logo" class="abs">
+    <div class="eyebrow">Meet</div>
+    <div class="name">Seat<i>Saver</i></div>
+    <div class="sub">Human-Centered Smart Seating for Cafés</div>
+  </div>
+
+  <div id="chainlab" class="abs eyebrow">How it works</div>
+  <div id="chain" class="abs">
+    <div class="step" id="s0">Sense</div>
+    <div class="step" id="s1">Understand</div>
+    <div class="step" id="s2">Show</div>
+    <div class="step" id="s3">Act</div>
+    <div class="step" id="s4">Reward</div>
+    <div class="arrow" id="a0"></div><div class="arrow" id="a1"></div><div class="arrow" id="a2"></div><div class="arrow" id="a3"></div>
+  </div>
+  <div id="tag" class="abs">Fair seats for <i>everyone.</i></div>
+
+  <div class="caption" id="cap"></div>
+  <div class="vignette"></div>
+</div>
+<script>
+// VO (vo/03-meet.wav) starts at 0.4 s. Phrase starts (+0.4): "Meet SeatSaver:" 0.4 · "human-centered smart seating for cafés." 1.48
+// "One small AI camera," 3.97 · "a live seat map on every phone," 5.55 · "and one goal." 7.45 · "Fair seats for everyone," 8.38 · "with no nagging." 9.89 · end 10.8
+const CAPS = [[4.0, 5.5, 'One small <b>AI camera</b>'], [5.6, 8.2, 'A live <b>seat map</b> on every phone'],
+  [7.5, 12, 'One goal, with <b>no nagging</b>.']];
+const STEPS = [5.4, 5.75, 6.1, 6.45, 6.8];
+// lay the five steps out in one row, 50 px apart
+{ let x = 0; for (let j = 0; j < 5; j++) { const e = document.getElementById('s' + j); e.style.left = x + 'px'; e.style.top = '0px'; x += e.offsetWidth + 50; } }
+window.SCENE = { duration: 12, render(t) {
+  // logo: centered big, then moves to top-left at ~3.6 s to make room for the device
+  const li = prog(t, .3, 1.1, ease.out), sub = prog(t, 1.45, 2.1, ease.out), mv = prog(t, 3.5, 4.4, ease.inOut);
+  const L = $('#logo');
+  const w0 = L.offsetWidth, sc = lerp(1, .7, mv);
+  const x = lerp((1920 - w0) / 2, 120, mv), y = lerp(330, 130, mv);
+  L.style.transform = `translate(${x}px, ${y + (1 - li) * 30}px) scale(${sc})`;
+  L.style.opacity = li; L.querySelector('.eyebrow').style.opacity = 1 - mv;
+  L.querySelector('.name').style.letterSpacing = `${lerp(.06, -.02, li)}em`;
+  L.querySelector('.sub').style.opacity = sub; L.querySelector('.sub').style.transform = `translateY(${(1 - sub) * 16}px)`;
+  $('#wm').style.opacity = mv;
+  // device slides in with a slight 3D tilt and a soft float
+  const d = prog(t, 3.85, 5.0, ease.out);
+  const ry = lerp(-38, -10, d) + 4 * Math.sin(t * .9), rx = 3 * Math.sin(t * .7 + 1);
+  const fl = Math.sin(t * 1.3) * 8;
+  $('#dev').style.opacity = d; $('#glow').style.opacity = d;
+  $('#devimg').style.transform = `translateX(${(1 - d) * 340}px) translateY(${fl}px) rotateY(${ry}deg) rotateX(${rx}deg)`;
+  $('#shadow').style.opacity = d * (.8 - fl / 60); $('#shadow').style.transform = `translateX(${(1 - d) * 340}px) scaleX(${1 - fl / 120})`;
+  // chain draws left to right (two rows)
+  $('#chainlab').style.opacity = prog(t, 5.2, 5.7, ease.out);
+  STEPS.forEach((a, j) => {
+    const k = prog(t, a, a + .5, ease.back), s = $('#s' + j);
+    s.style.opacity = clamp(k * 1.3); s.style.transform = `translateX(${(1 - k) * -30}px) scale(${.85 + .15 * k})`;
+    const hl = window_(t, a, a + .9, .3); s.style.borderColor = hl > .01 ? hexMix('#4a3a30', '#B0673A', hl) : '';
+  });
+  // arrows: measured from step boxes
+  const box = j => { const e = $('#s' + j); return { l: e.offsetLeft, t: e.offsetTop, w: e.offsetWidth, h: e.offsetHeight }; };
+  const AR = [[0, 1], [1, 2], [2, 3], [3, 4]];
+  AR.forEach(([p, q], j) => {
+    const A = box(p), B = box(q), a = $('#a' + j);
+    let x1, y1, x2, y2;
+    if (A.t === B.t) { x1 = A.l + A.w + 10; y1 = A.t + A.h / 2; x2 = B.l - 14; y2 = y1; }
+    else { x1 = A.l + A.w * .3; y1 = A.t + A.h + 6; x2 = B.l + B.w * .75; y2 = B.t - 10; }
+    const len = Math.hypot(x2 - x1, y2 - y1), ang = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+    const k = prog(t, STEPS[q] - .3, STEPS[q] + .05);
+    a.style.left = x1 + 'px'; a.style.top = (y1 - 2) + 'px'; a.style.width = (len * k) + 'px';
+    a.style.transform = `rotate(${ang}deg)`; a.style.opacity = k > 0 ? 1 : 0;
+  });
+  // tagline
+  const tg = prog(t, 8.35, 9.0, ease.out); $('#tag').style.opacity = tg; $('#tag').style.transform = `translateY(${(1 - tg) * 24}px)`;
+  let cap = 0;
+  for (const [a, e, html] of CAPS) if (t >= a && t <= e) { $('#cap').innerHTML = html; cap = window_(t, a, e, .3); }
+  $('#cap').style.opacity = cap; $('#cap').style.transform = `translateX(-50%) translateY(${(1 - cap) * 14}px)`;
+}};
+window.SCENE.render(0);
+</script>
+</body></html>

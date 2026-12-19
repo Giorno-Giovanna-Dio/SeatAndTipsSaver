@@ -1,0 +1,150 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="brand.css">
+<script src="lib.js"></script>
+<style>
+  .eyebrow { font-size: 28px; }
+  .wordmark { font-size: 28px; }
+  #head { left: 120px; top: 84px; }
+  #head .title { margin-top: 14px; }
+  /* part 1: real frames + timeline */
+  #p1 { position: absolute; inset: 0; }
+  #frame { position: absolute; left: 120px; top: 280px; width: 1000px; height: 563px; border-radius: 22px; overflow: hidden;
+    background: #0d0806; padding: 14px; border: 2px solid rgba(250, 246, 241, .16); box-shadow: 0 30px 80px rgba(0, 0, 0, .5); }
+  #frame .in { position: absolute; inset: 14px; border-radius: 10px; overflow: hidden; background: #000; }
+  #frame img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; transform-origin: 50% 100%; }
+  #clip img { display: none; }
+  #ftag { position: absolute; left: 150px; top: 310px; z-index: 3; font-size: 28px; font-weight: 600; padding: 8px 20px; border-radius: 12px;
+    background: rgba(35, 24, 18, .82); color: var(--cream); }
+  #ftag i { font-style: normal; color: #E0473A; margin-right: 8px; }
+  #tl { position: absolute; left: 1180px; top: 290px; width: 640px; height: 600px; }
+  #rail { position: absolute; left: 21px; top: 26px; width: 4px; height: 0; background: rgba(250, 246, 241, .18); border-radius: 2px; }
+  #railfill { position: absolute; left: 21px; top: 26px; width: 4px; height: 0; border-radius: 2px; background: var(--cream); }
+  .row { position: absolute; left: 0; height: 120px; width: 640px; }
+  .row .dot { position: absolute; left: 0; top: 4px; width: 46px; height: 46px; border-radius: 50%;
+    border: 4px solid rgba(250, 246, 241, .25); background: var(--espresso); }
+  .row .time { position: absolute; left: 76px; top: -6px; font-size: 44px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+  .row .state { position: absolute; left: 300px; top: -2px; font-size: 32px; font-weight: 700; padding: 6px 22px; border-radius: 999px; color: #fff; }
+  .row .note { position: absolute; left: 76px; top: 58px; font-size: 28px; color: var(--muted); white-space: nowrap; }
+  .row .ok { position: absolute; right: 0; top: 2px; font-size: 28px; font-weight: 700; color: var(--free); padding: 4px 14px; border-radius: 10px;
+    background: rgba(62, 142, 65, .16); border: 1px solid rgba(62, 142, 65, .5); }
+  /* part 2: simulation */
+  #p2 { position: absolute; inset: 0; }
+  #runs { position: absolute; left: 120px; top: 300px; width: 640px; }
+  #runs .big { font-family: 'SS Serif', Georgia, serif; font-size: 210px; line-height: 1; font-variant-numeric: tabular-nums; }
+  #runs .lab { font-size: 36px; font-weight: 600; margin-top: 8px; color: var(--cream); }
+  #runs .sub { font-size: 28px; color: var(--muted); margin-top: 6px; }
+  #zero { position: absolute; left: 120px; top: 640px; display: flex; align-items: center; gap: 24px; padding: 22px 36px; border-radius: 26px;
+    background: rgba(62, 142, 65, .16); border: 2px solid var(--free); box-shadow: 0 0 60px rgba(62, 142, 65, .35); }
+  #zero .n { font-family: 'SS Serif', Georgia, serif; font-size: 110px; line-height: 1; color: #7BC47F; }
+  #zero .t { font-size: 44px; font-weight: 700; }
+  #bars { position: absolute; left: 900px; top: 286px; width: 900px; }
+  #bars .bh { font-size: 28px; font-weight: 600; color: var(--muted); margin-bottom: 18px; letter-spacing: .02em; }
+  .bar { position: relative; height: 66px; display: flex; align-items: center; }
+  .bar .name { width: 330px; font-size: 30px; font-weight: 600; white-space: nowrap; }
+  .bar .track { position: relative; width: 420px; height: 22px; border-radius: 11px; background: rgba(250, 246, 241, .08); overflow: hidden; }
+  .bar .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 11px; background: linear-gradient(90deg, #8a4f2c, var(--copper)); }
+  .bar .val { width: 150px; text-align: right; font-size: 32px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  #honest { position: absolute; left: 900px; top: 836px; font-size: 28px; color: var(--muted); font-style: italic; }
+</style></head>
+<body><div class="stage">
+  <div id="head" class="abs">
+    <div class="eyebrow" id="eb">Results · Real room test</div>
+    <div class="title">Does it work?</div>
+  </div>
+  <div class="wordmark">Seat<i>Saver</i></div>
+
+  <div id="p1">
+    <div id="frame">
+      <div class="in"><div id="clip"></div><img id="f47" src="../../../slides/assets/image47.png"></div>
+    </div>
+    <div id="ftag"><i>●</i><span id="ftxt">Real recording · Nov 21</span></div>
+    <div id="tl">
+      <div id="rail"></div><div id="railfill"></div>
+      <div class="row" id="r0" style="top:0"><div class="dot"></div><div class="time">13:55:51</div><div class="state" style="background:var(--occupied)">Occupied</div><div class="note">they sat down</div><div class="ok">✓ &lt; 2 s</div></div>
+      <div class="row" id="r1" style="top:150px"><div class="dot"></div><div class="time">13:57:27</div><div class="state" style="background:var(--away)">Away</div><div class="note">~30 s after leaving</div><div class="ok">✓ &lt; 2 s</div></div>
+      <div class="row" id="r2" style="top:300px"><div class="dot"></div><div class="time">14:02:27</div><div class="state" style="background:var(--released)">Released</div><div class="note">5 min later</div><div class="ok">✓ &lt; 2 s</div></div>
+      <div class="row" id="r3" style="top:450px"><div class="dot"></div><div class="time">14:02:38</div><div class="state" style="background:var(--free)">Free</div><div class="note">11 s later</div><div class="ok">✓ &lt; 2 s</div></div>
+    </div>
+  </div>
+
+  <div id="p2">
+    <div id="runs"><div class="big" id="cnt">0</div><div class="lab">noisy simulation runs</div><div class="sub">100 runs × 7 scenarios</div></div>
+    <div id="zero"><div class="n">0</div><div class="t">wrong releases</div></div>
+    <div id="bars"><div class="bh">State accuracy per scenario</div></div>
+    <div id="honest">Booking, points and tips: tested in simulation and rehearsal</div>
+  </div>
+
+  <div class="caption" id="cap"></div>
+  <div class="vignette"></div>
+</div>
+<script>
+// VO (scene time): "Does it work?" .4 · "On November 21st…" 1.3 · "They sat down: Occupied." 5.7/6.6 · "They left: Away" 7.6/8.3
+// "Five minutes on: Released." 10.3/11.5 · "Eleven seconds later: Free." 12.3/13.7 · "Every change… 2 s" 14.2 · "700 runs" 17.1 · "not one…" 19.8
+const C = { occupied: '#B5532F', away: '#D49A2A', released: '#7A4A2A', free: '#3E8E41' };
+const ROWS = [[6.6, 'occupied'], [8.3, 'away'], [11.5, 'released'], [13.7, 'free']];
+const SIM = [['Normal stay', 100.0], ['Restroom break', 99.9], ['Bag left', 99.9], ['Bag-only “saved” seat', 98.5],
+  ['Group of 3', 100.0], ['Lights dimmed', 99.9], ['Noisy detections', 98.3]];
+// Real board recording (footage/IoT-class-v1-test-vid.mp4, 30 fps), frames pre-extracted to out/clips/v1/f_<n>.jpg (n = src s × 30).
+// Cuts: [scene from, scene to, src offset]. A: waiter visit, 4 people (src 50.4–55.1) · B: T1 flips to Occupied on the board (src ~13.5, shown at scene ~6.1)
+// · C: T1 flips to Away (src ~110.5). Then the 13:59 still (image47) for Released / Free, dimmed. Timeline times are the event-log times.
+const CUTS = [[0, 5.6, 49.5], [5.6, 8.0, 7.4], [8.0, 11.5, 102.1]];
+const STILL_AT = 11.2;
+const clipEl = $('#clip'), FRAMES = {};
+CUTS.forEach(([a, b, off]) => { for (let n = Math.round((a + off) * 30); n <= Math.round((b + off) * 30); n++) {
+  const im = document.createElement('img'); im.decoding = 'sync'; im.src = `../../out/clips/v1/f_${String(n).padStart(5, '0')}.jpg`;
+  clipEl.appendChild(im); FRAMES[n] = im; } });
+let curFrame = null;
+const CAPS = [[1.2, 6.2, 'Room test · Nov 21, 2026 · outdoor table T1 · 4 people'],
+  [6.3, 14.0, 'Real timeline from the room test'],
+  [14.1, 16.6, 'Every change reached the laptop <b>within 2 s</b>'],
+  [17.2, 22.8, '700 noisy simulation runs · <b>0 wrong releases</b>']];
+const SPLIT = 16.6;
+const bars = $('#bars');
+SIM.forEach(([n, v], i) => { const d = document.createElement('div'); d.className = 'bar'; d.id = 'b' + i;
+  d.innerHTML = `<div class="name">${n}</div><div class="track"><div class="fill"></div></div><div class="val">${v.toFixed(1)}%</div>`; bars.appendChild(d); });
+
+window.SCENE = { duration: 23, render(t) {
+  const h = prog(t, 0, .8, ease.out); $('#head').style.opacity = h; $('#head').style.transform = `translateY(${(1 - h) * 24}px)`;
+  $('#eb').textContent = t < SPLIT + .3 ? 'Results · Real room test' : 'Results · Simulation';
+  // part 1 in/out
+  const p1in = prog(t, .7, 1.5, ease.out), p1out = prog(t, SPLIT - .5, SPLIT + .1, ease.inOut);
+  const p1 = $('#p1'); p1.style.opacity = p1in * (1 - p1out); p1.style.transform = `translateY(${(1 - p1in) * 30 - p1out * 40}px)`;
+  // frames crossfade + slow push-in
+  let fi = null; for (const [a, b, off] of CUTS) if (t >= a && t < b) fi = Math.round((t + off) * 30);
+  if (fi === null) fi = Math.round((11.5 - 1 / 30 + 102.1) * 30);
+  const fr = FRAMES[fi]; if (curFrame && curFrame !== fr) curFrame.style.display = 'none'; if (fr) { fr.style.display = 'block'; curFrame = fr; }
+  const st = prog(t, STILL_AT, STILL_AT + .5); $('#f47').style.opacity = st; $('#f47').style.transform = `scale(${1 + .04 * clamp((t - STILL_AT) / 10)})`;
+  $('#ftxt').textContent = t < STILL_AT + .25 ? 'Real recording · Nov 21' : 'Real camera still · Nov 21, 13:59';
+  // during Released / Free the camera frame is the last one (13:59) — dim it so the timeline leads
+  const dim = prog(t, 11.3, 11.9); $('#frame').style.filter = `saturate(${1 - .5 * dim}) brightness(${1 - .25 * dim})`;
+  // timeline
+  const railH = 450, fillTo = (() => { let y = 0; ROWS.forEach(([a], i) => { y = Math.max(y, prog(t, a - .5, a, ease.inOut) * i * 150); }); return y; })();
+  $('#rail').style.height = railH * prog(t, 1.0, 2.2) + 'px';
+  $('#railfill').style.height = fillTo + 'px';
+  ROWS.forEach(([a, s], i) => {
+    const r = $('#r' + i), on = prog(t, a, a + .35, ease.out), pop = Math.sin(Math.PI * clamp((t - a) / .45));
+    r.style.opacity = .3 + .7 * on;
+    const dot = r.querySelector('.dot'); dot.style.background = on > .01 ? hexMix('#231812', C[s], on) : '#231812';
+    dot.style.borderColor = on > .01 ? hexMix('#4a3a30', '#FAF6F1', on) : 'rgba(250,246,241,.25)';
+    dot.style.transform = `scale(${1 + .25 * pop})`; dot.style.boxShadow = `0 0 ${36 * on}px ${C[s]}aa`;
+    const st = r.querySelector('.state'); st.style.opacity = on; st.style.transform = `translateX(${(1 - on) * 18}px) scale(${1 + .08 * pop})`;
+    const ok = r.querySelector('.ok'), ko = prog(t, 14.25 + i * .12, 14.6 + i * .12, ease.back); ok.style.opacity = clamp(ko); ok.style.transform = `scale(${.6 + .4 * ko})`;
+  });
+  // part 2
+  const p2in = prog(t, SPLIT, SPLIT + .7, ease.out), p2 = $('#p2');
+  p2.style.opacity = p2in; p2.style.transform = `translateY(${(1 - p2in) * 30}px)`;
+  const n = Math.round(700 * prog(t, 17.0, 18.8, ease.out)); $('#cnt').textContent = n;
+  const z = prog(t, 19.7, 20.2, ease.back); $('#zero').style.opacity = clamp(z); $('#zero').style.transform = `scale(${.85 + .15 * z})`;
+  $('#bars .bh').style.opacity = prog(t, 17.3, 17.8);
+  SIM.forEach(([, v], i) => { const b = $('#b' + i), a = 17.5 + i * .2, k = prog(t, a, a + .9, ease.out);
+    b.style.opacity = prog(t, a - .1, a + .3, ease.out); b.querySelector('.fill').style.width = (v * k) + '%'; });
+  $('#honest').style.opacity = prog(t, 20.6, 21.2);
+  // caption
+  let cap = 0;
+  for (const [a, b, html] of CAPS) if (t >= a && t <= b) { $('#cap').innerHTML = html; cap = window_(t, a, b, .3); }
+  $('#cap').style.opacity = cap; $('#cap').style.transform = `translateX(-50%) translateY(${(1 - cap) * 14}px)`;
+}};
+window.SCENE.render(0);
+</script>
+</body></html>

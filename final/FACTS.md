@@ -79,6 +79,9 @@ Mount camera high → laptop runs **YOLO11n on ~15 frames** to find table + benc
 - Built and tested in a real room: camera detection, seat timers, website, staff view, offline buffer.
 - Built, tested only in simulation / rehearsal scripts: booking, points, tip system (orange-shirt retest not yet done in a room).
 - New for the final: Expo mobile app, landing page, polished concept video.
+- Expo app (mobile/, Expo SDK 58): Seats (live, polls every 3 s), My table (check in 120 min, +60), Book (hold 10 min), Points, Checkout + tip, Settings, demo mode with clear banner, deep link seatsaver://table/T1.
+  Verified: mobile/scripts/verify_web.py 10/10 PASS on the web build against the live FastAPI server + fake camera (checkout showed "Suggested tip: 13%"). Not yet run on a physical phone.
+- Backend tests on Mac: pytest 107 passed, 5 skipped (need OpenCV).
 - Built and tested for real (small): NFC sticker tap opens the waiter page with the table filled in (iPhone).
 - Not done: multi-table room test, scored scenario runs in a real room, NFC wired into the server's tip matching.
 

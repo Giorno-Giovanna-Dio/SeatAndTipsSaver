@@ -1,0 +1,131 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="brand.css">
+<script src="lib.js"></script>
+<style>
+  #cafe { left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 960px 560px; }
+  .tag { position: absolute; font-weight: 700; font-size: 30px; padding: 6px 18px; border-radius: 10px; color: #231812; white-space: nowrap; }
+  #photo { position: absolute; inset: 0; overflow: hidden; }
+  #photo img { position: absolute; left: 50%; top: 50%; width: 1980px; height: auto; transform-origin: 60% 45%; }
+  #photo .shade { position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(35,24,18,.95) 0%, rgba(35,24,18,.85) 40%, rgba(35,24,18,.15) 72%, rgba(35,24,18,.25) 100%),
+                linear-gradient(0deg, rgba(35,24,18,.75) 0%, transparent 35%); }
+  #q { left: 120px; top: 560px; }
+  #q .title { font-size: 96px; text-shadow: 0 4px 36px rgba(20,12,8,.85), 0 2px 8px rgba(20,12,8,.6); }
+  .wordmark { z-index: 5; text-shadow: 0 2px 12px rgba(20,12,8,.8); }
+  #q .l2 { color: var(--copper); }
+  #camchip { left: 120px; top: 120px; display: flex; align-items: center; gap: 16px; font-size: 30px; font-weight: 600;
+    padding: 12px 26px; border-radius: 999px; background: rgba(35,24,18,.7); border: 1px solid rgba(250,246,241,.18); }
+  #camchip .dot { width: 16px; height: 16px; border-radius: 50%; background: var(--away); }
+</style></head>
+<body><div class="stage">
+  <svg id="cafe" class="abs" viewBox="0 0 1920 1080">
+    <defs>
+      <pattern id="planks" width="480" height="40" patternUnits="userSpaceOnUse">
+        <rect width="480" height="40" fill="#8A4F2C"/><rect y="38" width="480" height="2" fill="#6E3D21"/>
+      </pattern>
+      <g id="pers"><rect x="-50" y="-44" width="18" height="44" rx="9" fill="#C9B29A"/><rect x="32" y="-44" width="18" height="44" rx="9" fill="#C9B29A"/>
+        <ellipse rx="54" ry="24" fill="#D9C7B2"/><circle cy="-4" r="21" fill="#2B1D14"/></g>
+      <g id="tbl">
+        <rect x="-230" y="-185" width="460" height="46" rx="10" fill="#5A3A26"/>
+        <rect x="-240" y="-120" width="480" height="230" rx="12" fill="url(#planks)"/>
+        <rect x="-230" y="128" width="460" height="46" rx="10" fill="#5A3A26"/>
+      </g>
+    </defs>
+    <!-- busy neighbours (dimmed) -->
+    <g id="left" opacity=".42" transform="translate(250,560) scale(.85)">
+      <use href="#tbl"/>
+      <use href="#pers" transform="translate(-110,-150) rotate(180)"/><use href="#pers" transform="translate(110,-150) rotate(180)"/>
+      <use href="#pers" transform="translate(-110,160)"/><use href="#pers" transform="translate(110,160)"/>
+    </g>
+    <g id="right" opacity=".42" transform="translate(1670,560) scale(.85)">
+      <use href="#tbl"/>
+      <use href="#pers" transform="translate(-110,-150) rotate(180)"/><use href="#pers" transform="translate(110,-150) rotate(180)"/>
+      <use href="#pers" transform="translate(110,160)"/><use href="#pers" transform="translate(-110,160)"/>
+    </g>
+    <!-- hero table -->
+    <g transform="translate(960,560) scale(1.25)">
+      <use href="#tbl"/>
+      <use href="#pers" transform="translate(110,-150) rotate(180)"/>
+      <use href="#pers" transform="translate(-110,-150) rotate(180)"/>
+      <use href="#pers" transform="translate(110,160)"/>
+      <!-- empty seat marker -->
+      <g id="seat" transform="translate(-110,151)"><circle r="62" fill="none" stroke="#FAF6F1" stroke-width="3" stroke-dasharray="8 10"/></g>
+      <!-- bag on the empty seat -->
+      <g id="bag" transform="translate(-110,151)"><rect x="-32" y="-26" width="64" height="52" rx="12" fill="#3B5168"/><rect x="-32" y="-26" width="64" height="20" rx="10" fill="#2E4054"/>
+        <path d="M-14,-26 q14,-16 28,0" stroke="#2E4054" stroke-width="5" fill="none"/></g>
+      <!-- laptop on the table in front of it -->
+      <g id="laptop" transform="translate(-110,50)"><rect x="-58" y="-38" width="116" height="76" rx="8" fill="#B9B4AE"/><rect x="-50" y="-30" width="100" height="60" rx="4" fill="#3A3633"/>
+        <rect x="-58" y="38" width="116" height="10" rx="4" fill="#8F8A84"/></g>
+      <!-- clock -->
+      <g id="clock" transform="translate(-110,151)"><circle r="40" fill="#FAF6F1"/><circle r="40" fill="none" stroke="#B0673A" stroke-width="6"/>
+        <line id="hm" x1="0" y1="0" x2="0" y2="-26" stroke="#231812" stroke-width="6" stroke-linecap="round"/>
+        <line id="hh" x1="0" y1="0" x2="0" y2="-16" stroke="#B0673A" stroke-width="7" stroke-linecap="round"/><circle r="5" fill="#231812"/></g>
+    </g>
+  </svg>
+  <div class="tag" id="tbag" style="background:#D49A2A">bag</div>
+  <div class="tag" id="tlap" style="background:#FAF6F1">laptop</div>
+  <div class="tag" id="tnob" style="background:#B5532F;color:#fff">nobody there</div>
+
+  <div id="photo"><img src="../../../slides/assets/image47.png"><div class="shade"></div></div>
+  <div id="camchip" class="abs"><span class="dot"></span>Real camera · Table T1 · 13:59 · Away</div>
+  <div id="q" class="abs">
+    <div class="title l1">Coming back in a minute…</div>
+    <div class="title l2">or gone for an hour?</div>
+  </div>
+  <div class="wordmark">Seat<i>Saver</i></div>
+  <div class="caption" id="cap"></div>
+  <div class="vignette"></div>
+</div>
+<script>
+// VO (vo/01-hook.wav) starts at 0.4 s. Phrase starts (from silence detection, + 0.4):
+// "You finally find a seat…" 0.4 · "But there's a bag on it," 3.0 · "a laptop," 4.25 · "and nobody there." 5.15
+// "Are they coming back in a minute," 6.16 · "or gone for an hour?" 7.77 · VO ends 8.8
+const CAPS = [[0.5, 2.8, 'You finally find a seat in a busy café.'], [3.0, 5.9, 'A bag. A laptop. <b>Nobody there.</b>']];
+// hero table is scaled 1.25 around (960,560); seat at (-110,151) -> screen (822.5, 748.75)
+const SEATX = 960 - 110 * 1.25, SEATY = 560 + 151 * 1.25;
+const pop = (t, a) => prog(t, a, a + .45, ease.back);
+window.SCENE = { duration: 10, render(t) {
+  // café push-in
+  const z = lerp(1, 1.12, prog(t, 0, 6.4, ease.inOut));
+  $('#cafe').style.transform = `scale(${z})`;
+  $('#cafe').style.opacity = prog(t, 0, .6, ease.out);
+  const S = (x, y) => [960 + (x - 960) * z, 560 + (y - 560) * z];
+  // seat ring appears early and breathes
+  const ring = $('#seat'); ring.style.opacity = prog(t, .8, 1.4) * (.55 + .45 * Math.sin(t * 4) ** 2);
+  // bag, laptop drop in
+  const b = pop(t, 2.95), l = pop(t, 4.2);
+  $('#bag').setAttribute('transform', `translate(-110,${151 - (1 - b) * 40}) scale(${.6 + .4 * b})`); $('#bag').style.opacity = clamp(b * 1.5);
+  $('#laptop').setAttribute('transform', `translate(-110,${50 - (1 - l) * 40}) scale(${.6 + .4 * l})`); $('#laptop').style.opacity = clamp(l * 1.5);
+  // clock spins once nobody is there (moves above the bag)
+  const c = pop(t, 5.1);
+  $('#clock').setAttribute('transform', `translate(40,${50}) scale(${c * 1.1})`); $('#clock').style.opacity = clamp(c * 1.4);
+  const spin = Math.max(0, t - 5.1) * 720; // minute hand: 2 turns / s
+  $('#hm').setAttribute('transform', `rotate(${spin})`); $('#hh').setAttribute('transform', `rotate(${spin / 12})`);
+  // tags (screen space, follow the push-in)
+  const tags = [['#tbag', 2.95, -110 - 32 - 105, 151 - 22], ['#tlap', 4.2, -110 - 58, 50 - 38 - 54], ['#tnob', 5.1, -110 - 98, 151 + 72]];
+  for (const [id, a, x, y] of tags) {
+    const [sx, sy] = S(960 + x * 1.25, 560 + y * 1.25), k = pop(t, a), el = $(id);
+    el.style.left = sx + 'px'; el.style.top = sy + 'px';
+    el.style.opacity = clamp(k * 1.4) * (1 - prog(t, 5.8, 6.3));
+    el.style.transform = `scale(${.7 + .3 * k})`;
+  }
+  // cut to real camera frame with slow push-in
+  const ph = prog(t, 5.9, 6.5, ease.inOut);
+  $('#photo').style.opacity = ph;
+  const pz = lerp(1.0, 1.14, prog(t, 5.9, 10, ease.linear));
+  $('#photo img').style.transform = `translate(-44%,-50%) scale(${pz})`;
+  const cc = prog(t, 6.3, 6.9, ease.out); $('#camchip').style.opacity = cc; $('#camchip').style.transform = `translateY(${(1 - cc) * -16}px)`;
+  // the question, line by line with the VO
+  const q1 = prog(t, 6.15, 6.85, ease.out), q2 = prog(t, 7.75, 8.45, ease.out);
+  const l1 = document.querySelector('#q .l1'), l2 = document.querySelector('#q .l2');
+  l1.style.opacity = q1; l1.style.transform = `translateY(${(1 - q1) * 30}px)`;
+  l2.style.opacity = q2; l2.style.transform = `translateY(${(1 - q2) * 30}px)`;
+  // captions
+  let cap = 0;
+  for (const [a, e, html] of CAPS) if (t >= a && t <= e) { $('#cap').innerHTML = html; cap = window_(t, a, e, .3); }
+  $('#cap').style.opacity = cap; $('#cap').style.transform = `translateX(-50%) translateY(${(1 - cap) * 14}px)`;
+}};
+window.SCENE.render(0);
+</script>
+</body></html>

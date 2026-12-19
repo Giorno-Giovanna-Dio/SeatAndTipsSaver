@@ -1,0 +1,136 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="brand.css">
+<script src="lib.js"></script>
+<style>
+  #head { left: 120px; top: 96px; z-index: 5; }
+  #head .title { margin-top: 14px; font-size: 76px; }
+  /* right half: real NFC clip with blurred, copper-tinted fill */
+  #panel { position: absolute; left: 960px; top: 0; width: 960px; height: 1080px; overflow: hidden; }
+  #bg { position: absolute; left: -60px; top: -60px; width: 1080px; height: 1200px; filter: blur(26px) brightness(.5) saturate(.7); }
+  #tint { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(35,24,18,1) 0%, rgba(35,24,18,.35) 22%, rgba(35,24,18,.15) 60%, rgba(35,24,18,.35) 100%),
+    rgba(176,103,58,.22); mix-blend-mode: normal; }
+  #phone { position: absolute; left: 1212px; top: 120px; width: 456px; height: 788px; border-radius: 60px; padding: 14px; background: #15100c;
+    box-shadow: 0 40px 100px rgba(0,0,0,.6), 0 0 0 2px rgba(250,246,241,.12), inset 0 0 0 2px #3a2c22; }
+  #clip { width: 428px; height: 760px; border-radius: 46px; display: block; background: #000; }
+  #ripple { position: absolute; width: 0; height: 0; }
+  #ripple i { position: absolute; left: 0; top: 0; border-radius: 50%; border: 5px solid #FAF6F1; transform: translate(-50%, -50%); }
+  #v2pill { position: absolute; left: 1212px; top: 120px; }
+  #realtag { position: absolute; left: 1240px; top: 140px; font-size: 28px; font-weight: 600; padding: 6px 16px; border-radius: 12px;
+    background: rgba(35,24,18,.85); color: var(--cream); white-space: nowrap; }
+  /* left: v1 block */
+  #v1 { position: absolute; left: 120px; top: 290px; width: 760px; transform-origin: 0 0; }
+  .pill { display: inline-flex; align-items: center; gap: 14px; font-size: 30px; font-weight: 700; }
+  .pill b { padding: 4px 16px; border-radius: 999px; background: var(--copper); color: #fff; font-size: 28px; }
+  .pill.v1 b { background: #6b5547; }
+  #v1 .imgwrap { position: relative; margin-top: 18px; width: 760px; height: 462px; border-radius: 18px; overflow: hidden;
+    box-shadow: 0 30px 70px rgba(0,0,0,.5); border: 2px solid rgba(250,246,241,.14); }
+  #v1 .imgwrap img { width: 100%; height: 100%; display: block; }
+  #cross { position: absolute; inset: 0; }
+  #v1 .rule { font-size: 30px; font-weight: 500; color: rgba(250,246,241,.8); margin-top: 18px; }
+  #fail { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); white-space: nowrap; font-size: 34px; font-weight: 700;
+    padding: 12px 26px; border-radius: 14px; background: rgba(35,24,18,.9); border: 2px solid var(--occupied); color: var(--cream); }
+  /* left: v2 block */
+  #v2 { position: absolute; left: 120px; top: 520px; width: 800px; }
+  #v2 .h { font-family: 'SS Serif', Georgia, serif; font-size: 58px; margin-top: 14px; }
+  .stp { display: flex; align-items: center; gap: 18px; font-size: 32px; font-weight: 600; margin-top: 12px; }
+  .stp .n { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-size: 26px; font-weight: 700; background: rgba(250,246,241,.12); flex: none; }
+  #honest { font-size: 28px; font-weight: 500; color: var(--muted); margin-top: 22px; }
+  #pre { display: none; }
+</style></head>
+<body><div class="stage">
+  <div id="panel"><canvas id="bg" width="96" height="108"></canvas><div id="tint"></div></div>
+
+  <div id="head" class="abs">
+    <div class="eyebrow">Turning point</div>
+    <div class="title">Orange shirt → NFC tap</div>
+  </div>
+  <div class="wordmark">Seat<i>Saver</i></div>
+
+  <div id="v1">
+    <div class="pill v1"><b>v1</b>Camera looks for an orange shirt</div>
+    <div class="imgwrap"><img src="../../../slides/assets/image35.png">
+      <svg id="cross" viewBox="0 0 760 462"><path id="x1" d="M250 101 L510 361" stroke="#B0673A" stroke-width="22" stroke-linecap="round" fill="none"/>
+        <path id="x2" d="M510 101 L250 361" stroke="#B0673A" stroke-width="22" stroke-linecap="round" fill="none"/></svg>
+      <div id="fail">Room test: no orange shirt</div></div>
+    <div class="rule" id="v1rule">At the table ≥10 s · ≥40% orange on the shoulders</div>
+  </div>
+
+  <div id="v2">
+    <div class="pill"><b>v2</b>NFC sticker on the table</div>
+    <div class="h">Tap, and the page opens.</div>
+    <div class="stp" id="s0"><span class="n">1</span>Waiter taps phone on the sticker</div>
+    <div class="stp" id="s1"><span class="n">2</span>The phone pops up the link</div>
+    <div class="stp" id="s2"><span class="n">3</span>Waiter page opens with T1 filled in</div>
+    <div id="honest">Real sticker, real iPhone · not yet linked to tip matching</div>
+  </div>
+
+  <div id="phone"><canvas id="clip" width="540" height="960"></canvas></div>
+  <div id="realtag">Real footage</div>
+  <div id="ripple"><i></i><i></i></div>
+
+  <div id="pre"></div>
+  <div class="caption" id="cap"></div>
+  <div class="vignette"></div>
+</div>
+<script>
+// beats from the measured pauses in vo/10-nfc.wav (VO starts at 0.4 s):
+// v1 idea 0.4-3.75 | "In the room test," 4.0-4.9 | "no orange shirt," 5.1-6.7 | "nothing was confirmed." 6.9-8.24
+// "So we built version two:" 8.48-9.8 | "an NFC sticker on the table." 10.0-11.74 | "Tap a phone," 11.98-12.7 | "...page opens with the table already filled in." 12.9-15.86
+const CAPS = [[0.4, 3.9, 'v1: camera looks for an orange shirt (≥10 s, ≥40% orange)'],
+  [4.0, 8.25, 'Room test: no orange shirt → <b>nothing confirmed</b>'],
+  [8.45, 11.85, 'v2: <b>NFC sticker</b> on the table'],
+  [11.95, 17.0, 'Tap → waiter page opens with <b>T1</b> filled in']];
+const CLIP0 = 8.5;                 // scene time when the real clip starts playing (clip frame 0 shown before)
+const TAP = CLIP0 + 2.1;           // phone touches the sticker ~2.1 s into the clip
+const TAPXY = [.47, .50];          // where, as a fraction of the clip frame
+const N = 261, PRE = [];
+for (let i = 1; i <= N; i++) { const im = document.createElement('img'); im.src = `../../out/clips/nfc/f${String(i).padStart(3, '0')}.jpg`; $('#pre').appendChild(im); PRE.push(im); }
+const clipCtx = $('#clip').getContext('2d'), bgCtx = $('#bg').getContext('2d');
+
+window.SCENE = { duration: 17, render(t) {
+  const h = prog(t, 0, .8, ease.out); $('#head').style.opacity = h; $('#head').style.transform = `translateY(${(1 - h) * 24}px)`;
+  // clip frame for time t
+  const f = clamp(Math.floor((t - CLIP0) * 30), 0, N - 1), im = PRE[f];
+  clipCtx.drawImage(im, 0, 0, 540, 960);
+  bgCtx.drawImage(im, 0, 176, 540, 608, 0, 0, 96, 108);
+  const live = prog(t, 8.2, 8.9);                          // v2 takes over
+  $('#panel').style.opacity = .55 + .45 * live;
+  const pin = prog(t, .2, 1.0, ease.out);
+  $('#phone').style.opacity = pin * (.45 + .55 * live);
+  $('#phone').style.filter = `grayscale(${.7 * (1 - live)})`;
+  $('#phone').style.transform = `translateY(${(1 - pin) * 60}px) scale(${.94 + .06 * live})`;
+  $('#realtag').style.opacity = prog(t, 8.6, 9.0) ;
+  $('#realtag').style.transform = `scale(${.94 + .06 * live})`;
+  // ripple at the tap point
+  const px = 1226 + TAPXY[0] * 428, py = 134 + TAPXY[1] * 760;
+  $('#ripple').style.left = px + 'px'; $('#ripple').style.top = py + 'px';
+  [...document.querySelectorAll('#ripple i')].forEach((r, j) => {
+    const k = prog(t, TAP + j * .25, TAP + .9 + j * .25, ease.out), d = 30 + 190 * k;
+    r.style.width = r.style.height = d + 'px'; r.style.opacity = t < TAP + j * .25 ? 0 : (1 - k) * .9;
+  });
+  // v1 block: big, then shrinks to a small card
+  const v1in = prog(t, .3, 1.0, ease.out), sh = prog(t, 8.2, 9.0);
+  $('#v1').style.opacity = v1in * (1 - .45 * sh);
+  $('#v1').style.transform = `translateY(${(1 - v1in) * 30}px) scale(${1 - .6 * sh})`;
+  $('#v1rule').style.opacity = 1 - sh;
+  for (const [id, a] of [['#x1', 5.6], ['#x2', 5.85]]) { const p = $(id), L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L * (1 - prog(t, a, a + .35, ease.out)); }
+  const fl = prog(t, 4.2, 4.6, ease.back); $('#fail').style.opacity = prog(t, 4.2, 4.5) * (1 - sh);
+  $('#fail').style.transform = `translate(-50%, -50%) scale(${.8 + .2 * fl})`;
+  $('#fail').style.top = (50 + 30 * prog(t, 5.4, 5.9)) + '%';
+  $('#fail').textContent = t < 6.9 ? 'Room test: no orange shirt' : 'Nothing confirmed';
+  // v2 block
+  const v2 = prog(t, 8.6, 9.3, ease.out); $('#v2').style.opacity = v2; $('#v2').style.transform = `translateY(${(1 - v2) * 30}px)`;
+  [[10.4, 's0'], [12.4, 's1'], [13.6, 's2']].forEach(([a, id], j, arr) => {
+    const k = prog(t, a, a + .4, ease.out), on = t >= a && (j === arr.length - 1 || t < arr[j + 1][0]);
+    const el = $('#' + id); el.style.opacity = .35 + .65 * k; el.style.transform = `translateX(${(1 - k) * 20}px)`;
+    el.querySelector('.n').style.background = k > .5 ? (on ? '#B0673A' : 'rgba(176,103,58,.4)') : '';
+  });
+  $('#honest').style.opacity = prog(t, 14.4, 15.0);
+  let cap = 0;
+  for (const [a, b, html] of CAPS) if (t >= a && t <= b) { $('#cap').innerHTML = html; cap = window_(t, a, b, .3); }
+  $('#cap').style.opacity = cap; $('#cap').style.transform = `translateX(-50%) translateY(${(1 - cap) * 14}px)`;
+}};
+window.SCENE.render(0);
+</script>
+</body></html>

@@ -397,15 +397,15 @@ const exists = (p) => fs.existsSync(p);
   // ===== 16. Expo app =====
   {
     const s = slide("CONTENT", "New for the final", "SeatSaver in your pocket: the Expo app", "The product");
-    const shots = [["01-seats.png", "Seats"], ["02-my-table.png", "My table"], ["05-checkout.png", "Checkout and tip"]];
+    const shots = [["01-seats.png", "Seats, live"], ["05-my-table.png", "My table"], ["09-checkout.png", "Checkout and tip"]];
     let x = M + 0.1;
     for (const [f, cap] of shots) {
-      const found = exists(path.join(ROOT, "final/app-screenshots")) ? fs.readdirSync(path.join(ROOT, "final/app-screenshots")).find((n) => n.startsWith(f.slice(0, 3))) : null;
+      const found = exists(APP(f)) ? f : null;
       const w = found ? phone(s, APP(found), x, 1.85, 4.3, cap, "SeatSaver app: " + cap) : pendingPhone(s, x, 1.85, 4.3, cap + "\n(screenshot)");
       x += w + 0.45;
     }
     iconRows(s, [["image12.png", "Same server, same data", "Talks to the FastAPI backend: live seats, check-in, booking, points, tips."],
-      ["image16.png", "iOS and Android", "Built with Expo (React Native); opens from a QR code in Expo Go."],
+      ["image16.png", "iOS and Android", "Expo SDK 58 builds for iOS, Android and web; 10/10 end-to-end checks passed (web build, live server)."],
       ["image52.png", "Tap or scan to open", "A table QR code or NFC sticker can open the app at that table."],
       ["image45.png", "Works for demos anywhere", "If the café server is out of reach, it shows clearly labelled demo data."]], 7.9, 1.85, W - M - 7.9, 1.15);
     notes(s, "New since checkpoint 2: a native mobile app built with Expo. It uses the same API as the website, so a customer can use either. It is published through Expo, so anyone can open it by scanning a QR code.");

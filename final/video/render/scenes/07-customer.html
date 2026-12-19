@@ -1,0 +1,183 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="brand.css">
+<script src="lib.js"></script>
+<style>
+  #head { left: 120px; top: 96px; }
+  #head .title { margin-top: 14px; }
+  /* step list (left), styled like the S06 state nodes */
+  .step { position: absolute; left: 120px; width: 760px; height: 82px; margin-top: -41px; border-radius: 20px;
+    display: flex; align-items: center; gap: 22px; padding: 0 28px; font-size: 34px; font-weight: 600;
+    background: rgba(250, 246, 241, .06); border: 2px solid rgba(250, 246, 241, .14); transform-origin: 0 50%; }
+  .step .num { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 26px; font-weight: 700;
+    background: rgba(250, 246, 241, .12); color: var(--cream); flex: none; }
+  .step .hint { margin-left: auto; font-size: 28px; font-weight: 600; color: var(--copper); font-variant-numeric: tabular-nums; }
+  /* phone */
+  #phone { position: absolute; left: 1170px; top: 66px; width: 502px; height: 832px; border-radius: 64px; padding: 16px;
+    background: #15100c; box-shadow: 0 40px 90px rgba(0,0,0,.55), 0 0 0 2px rgba(250,246,241,.10), inset 0 0 0 2px #3a2c22; }
+  #screen { position: relative; width: 470px; height: 800px; border-radius: 48px; overflow: hidden; background: #FAF6F1; }
+  .scr { position: absolute; inset: 0; overflow: hidden; background: #FAF6F1; }
+  .scr img.shot { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; transform-origin: 50% 0; }
+  .scr .dim { position: absolute; inset: 0; background: #000; opacity: 0; }
+  .ring { position: absolute; border: 4px solid var(--copper); border-radius: 14px; box-shadow: 0 0 0 9999px rgba(35,24,18,0); }
+  .pop { position: absolute; font-weight: 700; font-size: 30px; padding: 8px 20px; border-radius: 999px; color: #fff; background: var(--copper);
+    white-space: nowrap; box-shadow: 0 10px 24px rgba(0,0,0,.35); }
+  #island { position: absolute; left: 50%; top: 28px; width: 110px; height: 30px; margin-left: -55px; border-radius: 20px; background: #15100c; z-index: 50; }
+  /* QR scan screen */
+  #s1 { background: #1b1410; }
+  #qrcard { position: absolute; left: 50%; top: 250px; width: 290px; margin-left: -145px; background: #fff; border-radius: 22px; padding: 26px 26px 18px;
+    text-align: center; color: var(--ink); box-shadow: 0 20px 40px rgba(0,0,0,.4); }
+  #qrcard img { width: 238px; height: 238px; display: block; }
+  #qrcard .lab { font-size: 30px; font-weight: 700; margin-top: 10px; }
+  .br { position: absolute; width: 56px; height: 56px; border-color: var(--copper); border-style: solid; border-width: 0; }
+  #scanline { position: absolute; left: 50px; right: 50px; height: 4px; border-radius: 4px; background: var(--copper);
+    box-shadow: 0 0 24px 6px rgba(176,103,58,.7); }
+  #scanlab { position: absolute; left: 0; right: 0; top: 660px; text-align: center; font-size: 28px; font-weight: 600; color: rgba(250,246,241,.8); }
+  #check { position: absolute; left: 50%; top: 322px; width: 150px; height: 150px; margin-left: -75px; border-radius: 50%; background: var(--free);
+    display: grid; place-items: center; box-shadow: 0 0 0 14px rgba(62,142,65,.25); }
+  /* "No fines, ever." stamp */
+  #scrim { position: absolute; inset: 0; background: rgba(20, 13, 9, .8); opacity: 0; backdrop-filter: blur(10px); }
+  #stamp { position: absolute; left: 960px; top: 470px; transform: translate(-50%, -50%); text-align: center; white-space: nowrap; opacity: 0; }
+  #stamp .big { font-family: 'SS Serif', Georgia, serif; font-size: 150px; font-weight: 500; letter-spacing: -.01em; }
+  #stamp .big i { font-style: normal; color: var(--copper); }
+  #stamp .rule { width: 520px; height: 4px; background: var(--copper); margin: 26px auto 0; border-radius: 4px; transform-origin: 50% 50%; }
+  /* camera confirm badge next to phone */
+  #cam { position: absolute; left: 1640px; top: 0; display: flex; flex-direction: column; gap: 14px; }
+  .badge { display: flex; align-items: center; gap: 14px; font-size: 30px; font-weight: 600; padding: 14px 22px; border-radius: 18px;
+    background: rgba(250, 246, 241, .08); border: 2px solid rgba(250, 246, 241, .16); white-space: nowrap; }
+  .badge .dot { width: 22px; height: 22px; border-radius: 50%; flex: none; }
+</style></head>
+<body><div class="stage">
+  <div id="head" class="abs">
+    <div class="eyebrow">For customers</div>
+    <div class="title">Your seat, on your phone.</div>
+  </div>
+  <div class="wordmark">Seat<i>Saver</i></div>
+
+  <div class="step" id="st0" style="top:340px"><span class="num">1</span>Live seat map</div>
+  <div class="step" id="st1" style="top:438px"><span class="num">2</span>Scan QR to check in<span class="hint">120 min</span></div>
+  <div class="step" id="st2" style="top:536px"><span class="num">3</span>Buy something<span class="hint">+60 min</span></div>
+  <div class="step" id="st3" style="top:634px"><span class="num">4</span>Friendly reminder</div>
+  <div class="step" id="st4" style="top:732px"><span class="num">5</span>Seat points<span class="hint">+10 · +5</span></div>
+  <div class="step" id="st5" style="top:830px"><span class="num">6</span>Book ahead<span class="hint">held 10 min</span></div>
+
+  <div id="phone"><div id="screen">
+    <div id="island"></div>
+    <!-- 0: live seat map -->
+    <div class="scr" id="s0"><img class="shot" src="../../../slides/assets/image28.png">
+      <div class="ring" id="r0" style="left:29%;top:31%;width:42%;height:15%"></div><div class="dim"></div></div>
+    <!-- 1: scanning the table QR card -->
+    <div class="scr" id="s1">
+      <div id="qrcard"><img src="../../../../test-room/qr/T1.png"><div class="lab">Table 1</div></div>
+      <div class="br" style="left:50px;top:205px;border-top-width:6px;border-left-width:6px;border-top-left-radius:18px"></div>
+      <div class="br" style="right:50px;top:205px;border-top-width:6px;border-right-width:6px;border-top-right-radius:18px"></div>
+      <div class="br" style="left:50px;top:625px;border-bottom-width:6px;border-left-width:6px;border-bottom-left-radius:18px;margin-top:-56px"></div>
+      <div class="br" style="right:50px;top:625px;border-bottom-width:6px;border-right-width:6px;border-bottom-right-radius:18px;margin-top:-56px"></div>
+      <div id="scanline"></div>
+      <div id="check"><svg width="84" height="84" viewBox="0 0 84 84"><path id="tick" d="M18 44 L35 60 L66 26" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div id="scanlab">Scanning table QR…</div>
+      <div class="dim"></div></div>
+    <!-- 2: my table, 120 min, buy and extend -->
+    <div class="scr" id="s2"><img class="shot" src="../../../slides/assets/image18.png">
+      <div class="ring" id="r2a" style="left:6%;top:24%;width:60%;height:10%"></div>
+      <div class="ring" id="r2b" style="left:6%;top:63.5%;width:88%;height:8.5%"></div>
+      <div class="pop" id="p2" style="left:56%;top:52%">+60 min</div><div class="dim"></div></div>
+    <!-- 3: friendly reminder -->
+    <div class="scr" id="s3"><img class="shot" src="../../../../docs/screenshots/customer/05-iphone-reminder.png">
+      <div class="ring" id="r3" style="left:2.5%;top:8.3%;width:95%;height:13.8%"></div><div class="dim"></div></div>
+    <!-- 4: points (+15 = +10 on time, +5 after reminder) -->
+    <div class="scr" id="s4"><img class="shot" src="../../../../docs/screenshots/customer/07-iphone-points.png">
+      <div class="pop" id="p4" style="left:8%;top:60%;background:var(--free)">+10 for leaving on time</div><div class="pop" id="p4b" style="left:8%;top:68%;background:var(--free)">+5 after a reminder</div><div class="dim"></div></div>
+    <!-- 5: book ahead, table reserved -->
+    <div class="scr" id="s5"><img class="shot" src="../../../../docs/screenshots/customer/09-iphone-map-reserved.png">
+      <div class="ring" id="r5" style="left:9%;top:24%;width:41%;height:15%;border-color:var(--reserved)"></div><div class="pop" id="b0" style="left:8%;top:43%;background:var(--reserved)">Held 10 min</div><div class="pop" id="b1" style="left:8%;top:51%;background:var(--free)">Camera: you arrived ✓</div><div class="dim"></div></div>
+  </div></div>
+
+
+  <div id="scrim"></div>
+  <div id="stamp"><div class="big">No fines, <i>ever.</i></div><div class="rule"></div></div>
+
+  <div class="caption" id="cap"></div>
+  <div class="vignette"></div>
+</div>
+<script>
+// beats (scene seconds), from the measured pauses in vo/07-customer.wav (VO starts at 0.4 s)
+const SCR = [0, 2.75, 4.9, 7.55, 10.15, 13.75];           // phone screen changes
+const STEPS = [0.4, 2.75, 5.85, 7.55, 10.15, 13.75];       // step list highlight
+const CAPS = [[0.4, 2.65, 'Live seat map'],
+  [2.75, 5.75, 'Scan QR → check in <b>120 min</b>'],
+  [5.85, 7.45, 'Buy something → <b>+60 min</b>'],
+  [7.55, 10.05, 'Friendly reminder'],
+  [10.15, 12.15, '<b>+10 points</b> for leaving on time, <b>+5</b> after a reminder'],
+  [13.85, 19.0, 'Book ahead: table held <b>10 min</b>, camera confirms you arrived']];
+const STAMP = [12.2, 13.75];
+const ringOn = (id, a, b) => { const r = $(id), k = window_(t_, a, b, .3); r.style.opacity = k; r.style.transform = `scale(${1 + .04 * (1 - k)})`; return k; };
+let t_ = 0;
+
+window.SCENE = { duration: 19, render(t) {
+  t_ = t;
+  const h = prog(t, 0, .8, ease.out); $('#head').style.opacity = h; $('#head').style.transform = `translateY(${(1 - h) * 24}px)`;
+  // phone entrance + gentle float
+  const ph = prog(t, .1, .9, ease.out);
+  $('#phone').style.opacity = ph;
+  $('#phone').style.transform = `translateY(${(1 - ph) * 60 + Math.sin(t * 1.1) * 5}px) rotate(${(1 - ph) * 3}deg)`;
+  // screens slide like a story
+  SCR.forEach((s, i) => {
+    const el = $('#s' + i);
+    const enter = i === 0 ? 1 : prog(t, s, s + .55);
+    const leave = i < SCR.length - 1 ? prog(t, SCR[i + 1], SCR[i + 1] + .55) : 0;
+    el.style.visibility = (t >= s - .01 || i === 0) && leave < 1 ? 'visible' : 'hidden';
+    el.style.zIndex = i + 1;
+    el.style.transform = `translateX(${(1 - enter) * 100 - leave * 30}%)`;
+    el.querySelector('.dim').style.opacity = leave * .5;
+    const img = el.querySelector('img.shot');
+    if (img) { const life = prog(t, s, s + 4, ease.linear); img.style.transform = `scale(${(i === 4 ? 1.12 : 1) + .03 * life})`; }
+  });
+  // step list
+  let cur = 0; STEPS.forEach((s, j) => { if (t >= s) cur = j; });
+  const kk = prog(t, STEPS[cur], STEPS[cur] + .35);
+  for (let j = 0; j < 6; j++) {
+    const n = $('#st' + j), appear = prog(t, .3 + j * .12, .8 + j * .12, ease.back);
+    const on = j === cur ? kk : (j === cur - 1 ? 1 - kk : 0);
+    const done = j < cur ? 1 : 0;
+    n.style.opacity = appear * (.42 + .58 * Math.max(on, 0) + .08 * done);
+    n.style.transform = `translateX(${(1 - appear) * -40}px) scale(${1 + .04 * on})`;
+    n.style.borderColor = on > .01 ? hexMix('#4a3a30', '#B0673A', on) : 'rgba(250,246,241,.14)';
+    n.style.boxShadow = `0 0 ${46 * on}px rgba(176,103,58,${.4 * on})`;
+    n.querySelector('.num').style.background = on > .5 ? '#B0673A' : (done ? 'rgba(176,103,58,.35)' : '');
+  }
+  // screen details
+  ringOn('#r0', 1.0, 2.7);
+  // QR scan
+  const sweep = (t - 3.1) / 1.2; const sl = $('#scanline');
+  sl.style.top = (215 + 400 * (0.5 - 0.5 * Math.cos(Math.PI * 2 * clamp(sweep, 0, 1.5) / 1.5 * 0.75))) + 'px';
+  sl.style.opacity = window_(t, 3.0, 4.45, .2);
+  const ck = prog(t, 4.35, 4.75, ease.back); $('#check').style.opacity = ck; $('#check').style.transform = `scale(${.4 + .6 * ck})`;
+  $('#qrcard').style.opacity = 1 - .7 * prog(t, 4.3, 4.6);
+  $('#scanlab').textContent = t < 4.35 ? 'Scanning table QR…' : 'Checked in · Table 1';
+  ringOn('#r2a', 5.3, 6.0);
+  ringOn('#r2b', 6.0, 7.6);
+  const p2 = window_(t, 6.4, 7.6, .3); $('#p2').style.opacity = p2; $('#p2').style.transform = `translateY(${(1 - p2) * 20 - prog(t, 6.4, 7.6, ease.out) * 20}px) scale(${.8 + .2 * prog(t, 6.4, 6.8, ease.back)})`;
+  ringOn('#r3', 8.0, 10.1);
+  const p4 = window_(t, 10.8, 13.8, .3); $('#p4').style.opacity = p4; $('#p4').style.transform = `scale(${.7 + .3 * prog(t, 10.8, 11.2, ease.back)})`;
+  const p4b = window_(t, 11.3, 13.8, .3); $('#p4b').style.opacity = p4b; $('#p4b').style.transform = `scale(${.7 + .3 * prog(t, 11.3, 11.7, ease.back)})`;
+  ringOn('#r5', 14.4, 19.2);
+  // held 10 min + camera confirms arrival
+  const b0 = window_(t, 14.6, 19.2, .3), b1 = window_(t, 16.7, 19.2, .3);
+  $('#b0').style.opacity = b0; $('#b0').style.transform = `scale(${.7 + .3 * prog(t, 14.6, 15.0, ease.back)})`;
+  $('#b1').style.opacity = b1; $('#b1').style.transform = `scale(${.7 + .3 * prog(t, 16.7, 17.1, ease.back)})`;
+  // stamp
+  const sIn = prog(t, STAMP[0], STAMP[0] + .45, ease.back), sOut = prog(t, STAMP[1] - .35, STAMP[1], ease.inOut);
+  const sv = Math.min(prog(t, STAMP[0], STAMP[0] + .3, ease.out), 1 - sOut);
+  $('#scrim').style.opacity = sv;
+  $('#stamp').style.opacity = sv;
+  $('#stamp').style.transform = `translate(-50%, -50%) scale(${1.25 - .25 * sIn})`;
+  $('.rule').style.transform = `scaleX(${prog(t, STAMP[0] + .2, STAMP[0] + .7, ease.out)})`;
+  // caption
+  let cap = 0;
+  for (const [a, b, html] of CAPS) if (t >= a && t <= b) { $('#cap').innerHTML = html; cap = window_(t, a, b, .3); }
+  $('#cap').style.opacity = cap; $('#cap').style.transform = `translateX(-50%) translateY(${(1 - cap) * 14}px)`;
+}};
+window.SCENE.render(0);
+</script>
+</body></html>

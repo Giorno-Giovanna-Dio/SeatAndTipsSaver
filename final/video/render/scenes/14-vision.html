@@ -1,0 +1,109 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="brand.css">
+<script src="lib.js"></script>
+<style>
+  .eyebrow { font-size: 28px; }
+  .wordmark { font-size: 28px; }
+  #head { left: 120px; top: 84px; }
+  #head .title { margin-top: 14px; }
+  #room { left: 100px; top: 250px; width: 860px; height: 660px; }
+  #road { position: absolute; left: 1070px; top: 300px; width: 760px; height: 600px; }
+  #rail { position: absolute; left: 31px; top: 30px; width: 6px; height: 480px; border-radius: 3px;
+    background: repeating-linear-gradient(180deg, rgba(250,246,241,.22) 0 18px, transparent 18px 32px); }
+  #railfill { position: absolute; left: 31px; top: 30px; width: 6px; height: 0; border-radius: 3px; background: var(--copper); }
+  .ms { position: absolute; left: 0; width: 760px; }
+  .ms .pin { position: absolute; left: 0; top: 0; width: 68px; height: 68px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 30px; font-weight: 700; background: var(--espresso); border: 4px solid rgba(250,246,241,.25); color: var(--muted); }
+  .ms .chip { position: absolute; left: 100px; top: -4px; width: 640px; padding: 16px 28px; border-radius: 22px; font-size: 34px; font-weight: 600; line-height: 1.25;
+    background: rgba(250,246,241,.06); border: 2px solid rgba(250,246,241,.14); }
+  .ms .chip small { display: block; text-wrap: balance; font-size: 28px; font-weight: 500; color: var(--muted); margin-top: 4px; }
+</style></head>
+<body><div class="stage">
+  <div id="head" class="abs">
+    <div class="eyebrow">What's next</div>
+    <div class="title">Next steps, honestly.</div>
+  </div>
+  <div class="wordmark">Seat<i>Saver</i></div>
+
+  <!-- left: one tested table grows into a room of four (top view, same style as S06) -->
+  <svg id="room" class="abs" viewBox="0 0 860 660">
+    <defs>
+      <pattern id="planks" width="300" height="26" patternUnits="userSpaceOnUse">
+        <rect width="300" height="26" fill="#8A4F2C"/><rect y="24" width="300" height="2" fill="#6E3D21"/></pattern>
+      <g id="tbl">
+        <rect x="-150" y="-120" width="300" height="240" rx="20" fill="none" stroke-width="3" class="zone"/>
+        <rect x="-125" y="-95" width="250" height="30" rx="8" fill="#5A3A26"/>
+        <rect x="-132" y="-55" width="264" height="110" rx="10" fill="url(#planks)"/>
+        <rect x="-125" y="65" width="250" height="30" rx="8" fill="#5A3A26"/>
+      </g>
+    </defs>
+    <polygon id="cone" points="430,40 40,640 820,640" fill="rgba(250,246,241,.035)" stroke="rgba(250,246,241,.18)" stroke-dasharray="6 10" stroke-width="2"/>
+    <g transform="translate(430,30)">
+      <rect x="-46" y="-22" width="92" height="44" rx="12" fill="#FAF6F1"/>
+      <rect x="18" y="-22" width="28" height="44" rx="6" fill="#B0673A"/>
+      <circle cx="-8" cy="0" r="14" fill="#231812"/><circle cx="-8" cy="0" r="5" fill="#4A6FA5"/>
+    </g>
+    <g id="t0"><use href="#tbl"/><text x="-136" y="-128" font-size="28" font-weight="700" fill="#FAF6F1" font-family="Avenir Next">T1 · tested</text></g>
+    <g id="t1"><use href="#tbl"/><text x="-136" y="-128" font-size="28" font-weight="700" fill="rgba(250,246,241,.7)" font-family="Avenir Next">T2</text></g>
+    <g id="t2"><use href="#tbl"/><text x="-136" y="-128" font-size="28" font-weight="700" fill="rgba(250,246,241,.7)" font-family="Avenir Next">T3</text></g>
+    <g id="t3"><use href="#tbl"/><text x="-136" y="-128" font-size="28" font-weight="700" fill="rgba(250,246,241,.7)" font-family="Avenir Next">T4</text></g>
+  </svg>
+
+  <div id="road">
+    <div id="rail"></div><div id="railfill"></div>
+    <div class="ms" id="m0" style="top:0"><div class="pin">1</div><div class="chip">Multi-table room test<small>many tables, one camera</small></div></div>
+    <div class="ms" id="m1" style="top:200px"><div class="pin">2</div><div class="chip">Scored scenario runs in a real room</div></div>
+    <div class="ms" id="m2" style="top:370px"><div class="pin">3</div><div class="chip">NFC tap linked to tip matching<small>plus a signed tag link (today the link can be copied)</small></div></div>
+  </div>
+
+  <div class="caption" id="cap"></div>
+  <div class="vignette"></div>
+</div>
+<script>
+// VO (scene time): "Next," .4 · "test many tables at once" 1.1 · "run scored tests in a real room" 3.5 · "connect the NFC tap to tip suggestions" 5.3 · ends 7.9
+const MS = [1.1, 3.45, 5.3];
+const ONE = [430, 360];                       // single table, centred
+const FOUR = [[250, 215], [610, 215], [250, 520], [610, 520]];
+const CAPS = [[.6, 8.8, 'Not done yet · next on our list']];
+
+window.SCENE = { duration: 9, render(t) {
+  const h = prog(t, 0, .8, ease.out); $('#head').style.opacity = h; $('#head').style.transform = `translateY(${(1 - h) * 24}px)`;
+  // room: T1 alone, then splits into four at milestone 1
+  const roomIn = prog(t, .3, 1.0, ease.out); $('#room').style.opacity = roomIn;
+  const g = prog(t, MS[0], MS[0] + 1.1, ease.inOut);
+  for (let i = 0; i < 4; i++) {
+    const el = $('#t' + i), p = FOUR[i];
+    const x = lerp(ONE[0], p[0], g), y = lerp(ONE[1], p[1], g), s = lerp(1.45, .92, g);
+    el.setAttribute('transform', `translate(${x},${y}) scale(${s})`);
+    el.style.opacity = i === 0 ? 1 : prog(t, MS[0] + .2 + i * .15, MS[0] + .7 + i * .15, ease.out);
+    const z = el.querySelector('use');
+    const col = i === 0 ? '#3E8E41' : hexMix('#5c4a3e', '#B0673A', prog(t, MS[0] + .8, MS[0] + 1.3));
+    el.style.stroke = col; el.style.fill = 'none';
+    z.style.stroke = col;
+  }
+  // road + milestones
+  const lit = (a) => prog(t, a, a + .4, ease.out);
+  let fill = 0; MS.forEach((a, i) => { if (i) fill = Math.max(fill, prog(t, a - .5, a, ease.inOut) * [0, 200, 370][i]); });
+  $('#railfill').style.height = fill + 'px';
+  $('#rail').style.opacity = prog(t, .4, 1.0);
+  MS.forEach((a, i) => {
+    const m = $('#m' + i), k = lit(a), appear = prog(t, .5 + i * .12, 1.0 + i * .12, ease.back);
+    m.style.opacity = appear * (.4 + .6 * k);
+    m.style.transform = `translateX(${(1 - appear) * 40}px)`;
+    const pin = m.querySelector('.pin');
+    pin.style.background = k > .01 ? hexMix('#231812', '#B0673A', k) : '#231812';
+    pin.style.borderColor = k > .01 ? hexMix('#4a3a30', '#FAF6F1', k) : 'rgba(250,246,241,.25)';
+    pin.style.color = k > .5 ? '#FAF6F1' : '';
+    pin.style.transform = `scale(${1 + .18 * Math.sin(Math.PI * clamp((t - a) / .45))})`;
+    const chip = m.querySelector('.chip');
+    chip.style.borderColor = k > .01 ? hexMix('#4a3a30', '#B0673A', k) : 'rgba(250,246,241,.14)';
+    chip.style.boxShadow = `0 0 ${46 * k}px rgba(176,103,58,.35)`;
+  });
+  let cap = 0;
+  for (const [a, b, html] of CAPS) if (t >= a && t <= b) { $('#cap').innerHTML = html; cap = window_(t, a, b, .3); }
+  $('#cap').style.opacity = cap; $('#cap').style.transform = `translateX(-50%) translateY(${(1 - cap) * 14}px)`;
+}};
+window.SCENE.render(0);
+</script>
+</body></html>
