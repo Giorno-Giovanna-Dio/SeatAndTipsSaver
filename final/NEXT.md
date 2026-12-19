@@ -9,6 +9,9 @@
 - Landing page: https://seatsaver-sigma.vercel.app
 - App: https://seatsaver-app.vercel.app, and Expo Go (EAS channel "preview").
 
+The slides, video and both sites show the new three-app website (`docs/three-apps.md`). To take all pictures again: `python final/proof/scripts/take_screens.py`, then rebuild the deck and `build_video.py --only 07-customer,08-staff,09-tips,13b-proof`.
+Kept on purpose: the real NFC clip, the Nov 21 room-test footage, and the Expo app pictures (the Expo app still has its first look).
+
 ## Left to do
 - 12/21: hand in `final/report/Team03_Report.pdf` (source `report.html`, rebuild with `node final/report/build.js`, charts with `figs/make_figs.py`). Read it once first. Practise the talk.
 - 12/25 23:55: PeerReview_03_41370034H.pdf and TeamEvaluation_03_41370034H.pdf.

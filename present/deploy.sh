@@ -10,7 +10,7 @@ rsync -a --exclude .deploy --exclude deploy.sh --exclude README.md --exclude .DS
 rsync -a "$ROOT/final/video/render/scenes" "$OUT/final/video/render/"
 rsync -a "$ROOT/final/video/out/clips/tipwalk" "$OUT/final/video/out/clips/"
 rsync -a --include 'f_*.jpg' --exclude '*' "$ROOT/final/video/out/clips/v1/" "$OUT/final/video/out/clips/v1/"
-cp "$ROOT"/final/slides/assets/image{10.png,18.png,28.png,44.png,47.png} "$OUT/final/slides/assets/"
+cp "$ROOT"/final/slides/assets/image{10.png,18.png,18b.png,28.png,44.png,47.png} "$OUT/final/slides/assets/"
 rsync -a "$ROOT/docs/screenshots/customer" "$OUT/docs/screenshots/"
 cp "$ROOT/test-room/qr/T1.png" "$OUT/test-room/qr/"
 cp "$ROOT/final/video/SeatSaver-concept-video.mp4" "$OUT/"

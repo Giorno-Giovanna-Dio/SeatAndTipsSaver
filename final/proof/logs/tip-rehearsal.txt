@@ -1,5 +1,5 @@
-$ python tests/rehearsal/tip_rehearsal.py http://127.0.0.1:8010
-Sat Dec 19 20:24:15 CST 2026
+$ python tests/rehearsal/tip_rehearsal.py http://127.0.0.1:8023
+Sat Dec 19 23:47:27 CST 2026
 PASS staff added waiter Mei
 PASS customer checked in at T3
 PASS waiter scanning a table QR gets the duty pad with that table
@@ -17,5 +17,5 @@ PASS admin: checkout and review listed, waiter card has tips
 PASS no page errors
 14/14 checks passed
 exit code: 0
-Sat Dec 19 20:25:41 CST 2026
-DB: /var/folders/p_/cl08gvrx7k7g9pyszsc95gy40000gn/T/tmp.CBQaGR553d/rehearsal.db
+Sat Dec 19 23:48:53 CST 2026
+DB: /var/folders/p_/cl08gvrx7k7g9pyszsc95gy40000gn/T/tmp.29tv40ncX0/rehearsal.db

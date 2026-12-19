@@ -14,11 +14,11 @@
     background: linear-gradient(#5a4536, #2e221a); box-shadow: 0 20px 40px rgba(0,0,0,.4); }
   #base::after { content: ''; display: block; width: 170px; height: 10px; margin: 0 auto; border-radius: 0 0 10px 10px; background: #1d1611; }
   .layer { position: absolute; inset: 0; transform-origin: 0 0; }
-  #A img { width: 880px; height: 591px; display: block; }
+  #A img, #C img { width: 880px; height: 591px; display: block; }
   #B { background: #fff; }
   #Bin { position: absolute; left: 55px; top: 0; width: 769px; height: 591px; }
   #Bin img { width: 100%; height: 100%; display: block; }
-  #vid { position: absolute; left: 1.9%; top: 7.3%; width: 96.1%; height: 70.4%; border: 3px solid #15100c; background: #000; }
+  #vid { position: absolute; left: 5.89%; top: 14.17%; width: 88.21%; height: 64.57%; border-radius: 16px; overflow: hidden; background: #000; }
   #vid > canvas { width: 100%; height: 100%; display: block; }
   #vtag { position: absolute; left: 14px; top: 12px; font-size: 28px; font-weight: 600; color: var(--cream); padding: 6px 16px;
     border-radius: 12px; background: rgba(35,24,18,.82); white-space: nowrap; }
@@ -39,12 +39,14 @@
   <div class="wordmark">Seat<i>Saver</i></div>
 
   <div id="laptop"><div id="lid"><div id="screen">
-    <div class="layer" id="A"><img src="../../../../docs/screenshots/customer/14-laptop-staff.png">
-      <div class="ring" id="rQR" style="left:23.5%;top:58.2%;width:30.5%;height:6.8%"></div></div>
+    <div class="layer" id="A"><img src="../../../slides/assets/manager-overview.png">
+      <div class="ring" id="rFree" style="left:48.2%;top:37.4%;width:10.6%;height:7.7%"></div></div>
+    <div class="layer" id="C"><img src="../../../slides/assets/manager-links.png">
+      <div class="ring" id="rQR" style="left:31.5%;top:37.5%;width:14%;height:20.5%"></div></div>
     <div class="layer" id="B"><div id="Bin"><img src="../../../slides/assets/image23.png">
       <div id="vid"><canvas id="vimg" width="640" height="360"></canvas><div id="vtag">Real recording · Nov 21</div>
         <div class="ring" id="rT1" style="left:1%;top:91.5%;width:45%;height:8.5%;border-color:#5fd35f;box-shadow:0 0 18px rgba(95,211,95,.8)"></div></div>
-      <div class="ring" id="rRec" style="left:0.8%;top:83.5%;width:16.5%;height:10.5%"></div></div></div>
+      <div class="ring" id="rRec" style="left:4.6%;top:86%;width:19.6%;height:13.4%"></div></div></div>
   </div></div><div id="base"></div></div>
 
   <div class="chip" id="c0" style="top:330px"><span class="ic"><svg width="32" height="26" viewBox="0 0 30 24"><rect x="1" y="4" width="28" height="19" rx="5" fill="#FAF6F1"/><rect x="9" y="0" width="12" height="6" rx="2" fill="#FAF6F1"/><circle cx="15" cy="13.5" r="5.5" fill="#231812"/></svg></span>
@@ -78,13 +80,15 @@ window.SCENE = { duration: 10, render(t) {
   const h = prog(t, 0, .8, ease.out); $('#head').style.opacity = h; $('#head').style.transform = `translateY(${(1 - h) * 24}px)`;
   const lp = prog(t, .1, .9, ease.out);
   $('#laptop').style.opacity = lp; $('#laptop').style.transform = `translateY(${(1 - lp) * 60}px)`;
-  // A: staff page; zoom into its "Live camera" panel (1.6-2.5), back to full page (5.3-6.0), slow push toward QR button
+  // A: staff page; manager app overview; zoom into its "Live camera" panel (1.6-2.5), back to full page (5.3-6.0), slow push toward QR button
   const zin = prog(t, 1.6, 2.5), zout = prog(t, 5.3, 6.1);
   const z = zin * (1 - zout);
   const qr = prog(t, 6.2, 9.6, ease.inOut);
-  const s = 1 + 2 * z + .35 * qr;
-  const fx = lerp(440, 340, qr), fy = lerp(585 * z + 295 * (1 - z), 360, qr);
-  setCam($('#A'), s, fx, fy);
+  const s = 1 + 2 * z + .12 * qr;
+  const fx = t < 6.15 ? 833 : 440, fy = t < 6.15 ? 322 : 230;   // 833,322 brings the camera panel to the middle
+  setCam($('#A'), s, fx, fy); setCam($('#C'), s, fx, fy);
+  $('#C').style.opacity = prog(t, 7.25, 7.6);
+  ring('#rFree', 6.2, 7.3);
   // B: live camera + Record, crossfades in over the zoom
   const b = prog(t, 2.1, 2.6) * (1 - prog(t, 5.3, 5.8));
   $('#B').style.opacity = b;

@@ -317,7 +317,7 @@ export function buildSlides(cfg) {
     id: "staff", title: "For staff", section: "The product", theme: "light", duration: 8,
     notes: "Staff see the live camera with the board's drawing, can record a clip, mark tables free or end sessions, and print table QR cards.",
     html: `${head("For staff", "The staff view: camera, tables and recording")}
-      <figure class="abs st-shot" data-in="0.2"><div class="frame"><img src="assets/staff-camera.webp" alt="Staff view: live camera of T1 with the board's drawing and the Record button"></div><figcaption class="cap">Staff view during the room test, Nov 21</figcaption></figure>
+      <figure class="abs st-shot" data-in="0.2"><div class="frame"><img src="assets/staff-camera.webp" alt="Manager app overview: table states, the live camera with the board's drawing, and the Record button"></div><figcaption class="cap">Manager app, playing our Nov 21 room-test recording</figcaption></figure>
       <div class="abs rows st-rows">${[["image3", "Live camera", "Café network only; never over the public address."], ["image22", "Record button", "Saves an .mp4 with table states; nothing is saved otherwise."],
         ["image37", "Table tools", "Mark a table free, end a session, see who needs attention."], ["image9", "Phone address + QR cards", "Shows the address phones use and the printable table cards."]]
         .map(([i, h, p], k) => `<div class="row" data-in="${0.4 + k * 0.12}">${ic(i, "sm")}<div><h4>${h}</h4><p>${p}</p></div></div>`).join("")}</div>${FOOT}`,

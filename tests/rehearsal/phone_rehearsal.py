@@ -24,7 +24,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = Path(__file__).resolve().parent / "out"
-PORT = 8010
+PORT = int(os.environ.get("PROOF_PORT", "8010"))
 URL = f"http://127.0.0.1:{PORT}"
 KEY = "rehearsal-device-key"
 results: list[tuple[str, bool, str]] = []
@@ -161,7 +161,7 @@ def main() -> None:
             # 5. Extend with a purchase.
             a.goto(URL + "/#/session"); a.wait_for_selector("#extendBtn")
             before = int(a.inner_text("#countdown").split()[0]) if a.inner_text("#countdown")[0].isdigit() else 0
-            a.select_option("#item", "pastry"); a.click("#extendBtn")
+            a.click('[data-item="pastry"]'); a.click("#extendBtn")
             ok = wait_for(lambda: a.inner_text("#countdown")[0].isdigit() and int(a.inner_text("#countdown").split()[0]) >= before + 55, 8, 0.5)
             check("+60 min extension with a purchase", ok, f"{before} min → {a.inner_text('#countdown')}")
             shot(a, "06-iphone-extended")

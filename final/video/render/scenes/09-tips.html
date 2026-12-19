@@ -18,8 +18,6 @@
     box-shadow: 0 40px 90px rgba(0,0,0,.55), 0 0 0 2px rgba(250,246,241,.10), inset 0 0 0 2px #3a2c22; }
   #lid canvas { width: 1020px; height: 574px; border-radius: 8px; display: block; background: #fff; }
   #base { width: 1180px; height: 26px; margin-left: -60px; border-radius: 0 0 26px 26px; background: linear-gradient(#5a4536, #2e221a); }
-  #walktag { position: absolute; right: 36px; top: 36px; font-size: 28px; font-weight: 600; padding: 6px 16px; border-radius: 12px;
-    background: rgba(35,24,18,.85); color: var(--cream); }
   /* part 3: keypad */
   #pad { position: absolute; left: 120px; top: 296px; display: grid; grid-template-columns: repeat(3, 252px); gap: 18px; }
   .key { height: 132px; border-radius: 22px; background: rgba(250, 246, 241, .06); border: 2px solid rgba(250, 246, 241, .16);
@@ -56,7 +54,7 @@
   <div id="cite"><div class="q">Service quality only weakly predicts tip size.</div>
     <div class="src">Lynn &amp; McCall, 2000 · meta-analysis</div></div>
 
-  <div id="laptop"><div id="lid" style="position:relative"><canvas id="walk" width="1280" height="720"></canvas><div id="walktag">Tip system walkthrough</div></div><div id="base"></div></div>
+  <div id="laptop"><div id="lid" style="position:relative"><canvas id="walk" width="1280" height="720"></canvas></div><div id="base"></div></div>
 
   <div id="pad"></div>
   <div id="formula">
@@ -67,7 +65,7 @@
   </div>
 
   <div id="phone"><div id="screen"><img src="../../../slides/assets/image44.png">
-    <div class="ring" id="r44" style="left:29%;top:76.5%;width:20.5%;height:10.5%"></div></div></div>
+    <div class="ring" id="r44" style="left:35.5%;top:37%;width:29%;height:13%"></div></div></div>
 
   <div id="pre"></div>
   <div class="caption" id="cap"></div>
@@ -86,7 +84,7 @@ const CAPS = [[5.7, 8.8, 'Reuses the same camera to log real effort'],
   [18.7, 21.0, 'Tipping is <b>always optional</b>']];
 const pad = $('#pad');
 DUTIES.forEach((d, i) => { const k = document.createElement('div'); k.className = 'key'; k.id = 'k' + i; k.innerHTML = `<b>${i + 1}</b><span>${d}</span>`; pad.appendChild(k); });
-// walkthrough clip frames (Waiter phone tab, from docs/tip-system-walkthrough.mp4 at 1:40.5)
+// three phones during one visit, real pages from a running server (made by final/proof/scripts/take_screens.py)
 const WN = 102, PRE = [];
 for (let i = 1; i <= WN; i++) { const im = document.createElement('img'); im.src = `../../out/clips/tipwalk/f${String(i).padStart(3, '0')}.jpg`; $('#pre').appendChild(im); PRE.push(im); }
 const show = (el, v, dx = 0, dy = 0) => { el.style.opacity = v; el.style.transform = `translate(${dx}px, ${dy}px)`; };

@@ -387,8 +387,8 @@ const exists = (p) => fs.existsSync(p);
   // ===== 15. Staff =====
   {
     const s = slide("CONTENT", "For staff", "The staff view: camera, tables and recording", "The product");
-    const r = img(s, A("image23.png"), M, 1.8, 6.6, 4.5, { align: "left", frame: HEX.esp, alt: "Staff view: live camera of T1 with the board's drawing and Record button" });
-    T(s, "Staff view during the room test, Nov 21", { x: M, y: r.y + r.h + 0.15, w: 6.6, h: 0.3, fontSize: 12, color: HEX.muted });
+    const r = img(s, A("manager-overview.png"), M, 1.8, 6.6, 4.5, { align: "left", frame: HEX.esp, alt: "Manager app overview: table states, the live camera with the board's drawing, and the Record button" });
+    T(s, "Manager app, playing our Nov 21 room-test recording", { x: M, y: r.y + r.h + 0.15, w: 6.6, h: 0.3, fontSize: 12, color: HEX.muted });
     iconRows(s, [["image3.png", "Live camera", "Café network only; never over the public address."], ["image22.png", "Record button", "Saves an .mp4 with table states; nothing is saved otherwise."],
       ["image37.png", "Table tools", "Mark a table free, end a session, see who needs attention."], ["image9.png", "Phone address + QR cards", "Shows the address phones use and the printable table cards."]], 7.75, 1.85, W - M - 7.75, 1.15);
     notes(s, "Staff see the live camera with the board's drawing, can record a clip, mark tables free or end sessions, and print table QR cards.");
@@ -503,7 +503,7 @@ const exists = (p) => fs.existsSync(p);
   // ===== 21. Three phones =====
   {
     const s = slide("CONTENT", "Tip system · screens", "Three phones, one flow", "Tip system");
-    const p = [["image42.png", "Waiter: T1, then duties 1 2"], ["image44.png", "Customer: who served, duties, 13%"], ["image43.png", "Admin: suggestion, waiter card"]];
+    const p = [["image42.png", "Waiter: T1, then duties 1 2"], ["image44.png", "Customer: bill, suggested 13%"], ["image43.png", "Admin: duties, suggested 13%"]];
     let x = 1.75;
     for (const [f, c] of p) { const w = phone(s, A(f), x, 1.8, 4.35, c, c); x += w + 1.5; }
     notes(s, "The waiter logs duties, the customer sees who served them and a 13 percent suggestion, and the admin sees each table's suggestion and a card per waiter, plus any flagged logs.");

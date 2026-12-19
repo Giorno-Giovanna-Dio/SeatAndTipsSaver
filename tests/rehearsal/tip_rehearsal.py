@@ -63,7 +63,7 @@ async def main():
         txt = await waiter.inner_text("main")
         check("camera visit confirms the log (live update)", "Camera confirmed" in txt)
         # refill + a log with no visit
-        await waiter.click('#wTables [data-t="T3"]') if not await waiter.is_visible('#wTables .chip.on') else None
+        await waiter.click('#wTables [data-t="T3"]') if not await waiter.is_visible('#wTables .wtable.on') else None
         await waiter.click('#wKeys [data-n="4"]'); await waiter.click("#wSave"); await waiter.wait_for_timeout(500)
         visit("T3"); await waiter.wait_for_timeout(800)
         await waiter.click('#wTables [data-t="T1"]'); await waiter.click('#wKeys [data-n="9"]'); await waiter.click("#wSave"); await waiter.wait_for_timeout(500)

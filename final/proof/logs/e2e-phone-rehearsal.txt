@@ -1,19 +1,17 @@
-$ python tests/rehearsal/phone_rehearsal.py   (playwright 1.62.0, headless Chromium)
-Sat Dec 19 12:21:49 CST 2026
-PASS QR link opens the check-in page — http://127.0.0.1:8010/#/checkin?table=T1
+$ python tests/rehearsal/phone_rehearsal.py   (playwright, headless Chromium)
+Sat Dec 19 23:50:11 CST 2026
+PASS QR link opens the check-in page — http://127.0.0.1:8022/#/checkin?table=T1
 PASS Check in starts a session with the timer — 3 min
-PASS Other phones see the table taken live (no refresh) — Window 1 · Occupied · Free ~12:26 PM
-PASS Away notice reaches the customer's phone — Account created. Welcome, Ann · Your table is marked as away · Come back within 10 min or tap Leave to release it and ea
+PASS Other phones see the table taken live (no refresh) — Window 1 · Occupied · Free ~11:52 PM
+PASS Away notice reaches the customer's phone — Your table is marked as away · Come back within 10 min or tap Leave to release it and earn seat points.
 PASS Time reminder is sent before the session ends — 2 minutes left
 PASS Reminder shows on the phone while the site is open — 2 minutes left · Leave on time to earn 10 seat points, or extend with a purchase.
 PASS +60 min extension with a purchase — 2 min → 62 min
 PASS Leave releases the table and gives seat points — 15 points
 PASS Released table no longer shows as in use on other phones — Window 1 · Free · 2 seats
 PASS Booking a table (hold it now) — table T1
-PASS Other phones see the booked table as Reserved — Window 1 · Reserved · Held until 12:24 PM
+PASS Other phones see the booked table as Reserved — Window 1 · Reserved · Held until 11:49 PM
 PASS No-show: booking released after the hold — within 100 s
 PASS Released booking disappears from the map live — Window 1 · Free · 2 seats
 
-13/13 checks passed. Report: /Users/davidchung/Desktop/IoT-Class-project/tests/rehearsal/out/report.md
-exit code: 0
-Sat Dec 19 12:24:06 CST 2026
+13/13 checks passed. Report: tests/rehearsal/out/report.md

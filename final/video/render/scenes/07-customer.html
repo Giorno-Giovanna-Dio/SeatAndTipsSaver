@@ -65,7 +65,7 @@
     <div id="island"></div>
     <!-- 0: live seat map -->
     <div class="scr" id="s0"><img class="shot" src="../../../slides/assets/image28.png">
-      <div class="ring" id="r0" style="left:29%;top:31%;width:42%;height:15%"></div><div class="dim"></div></div>
+      <div class="ring" id="r0" style="left:9.5%;top:68.3%;width:38.5%;height:13.8%"></div><div class="dim"></div></div>
     <!-- 1: scanning the table QR card -->
     <div class="scr" id="s1">
       <div id="qrcard"><img src="../../../../test-room/qr/T1.png"><div class="lab">Table 1</div></div>
@@ -78,19 +78,19 @@
       <div id="scanlab">Scanning table QR…</div>
       <div class="dim"></div></div>
     <!-- 2: my table, 120 min, buy and extend -->
-    <div class="scr" id="s2"><img class="shot" src="../../../slides/assets/image18.png">
-      <div class="ring" id="r2a" style="left:6%;top:24%;width:60%;height:10%"></div>
-      <div class="ring" id="r2b" style="left:6%;top:63.5%;width:88%;height:8.5%"></div>
-      <div class="pop" id="p2" style="left:56%;top:52%">+60 min</div><div class="dim"></div></div>
+    <div class="scr" id="s2"><img class="shot" src="../../../slides/assets/image18.png"><img class="shot" id="s2b" src="../../../slides/assets/image18b.png" style="opacity:0">
+      <div class="ring" id="r2a" style="left:24%;top:22.4%;width:52%;height:30.5%;border-radius:50%"></div>
+      <div class="ring" id="r2b" style="left:2.5%;top:50.2%;width:95%;height:9.4%"></div>
+      <div class="pop" id="p2" style="left:53%;top:61.5%">+60 min</div><div class="dim"></div></div>
     <!-- 3: friendly reminder -->
     <div class="scr" id="s3"><img class="shot" src="../../../../docs/screenshots/customer/05-iphone-reminder.png">
-      <div class="ring" id="r3" style="left:2.5%;top:8.3%;width:95%;height:13.8%"></div><div class="dim"></div></div>
+      <div class="ring" id="r3" style="left:3%;top:9.6%;width:94%;height:15%"></div><div class="dim"></div></div>
     <!-- 4: points (+15 = +10 on time, +5 after reminder) -->
     <div class="scr" id="s4"><img class="shot" src="../../../../docs/screenshots/customer/07-iphone-points.png">
-      <div class="pop" id="p4" style="left:8%;top:60%;background:var(--free)">+10 for leaving on time</div><div class="pop" id="p4b" style="left:8%;top:68%;background:var(--free)">+5 after a reminder</div><div class="dim"></div></div>
+      <div class="pop" id="p4" style="left:8%;top:70%;background:var(--free)">+10 for leaving on time</div><div class="pop" id="p4b" style="left:8%;top:78%;background:var(--free)">+5 after a reminder</div><div class="dim"></div></div>
     <!-- 5: book ahead, table reserved -->
     <div class="scr" id="s5"><img class="shot" src="../../../../docs/screenshots/customer/09-iphone-map-reserved.png">
-      <div class="ring" id="r5" style="left:9%;top:24%;width:41%;height:15%;border-color:var(--reserved)"></div><div class="pop" id="b0" style="left:8%;top:43%;background:var(--reserved)">Held 10 min</div><div class="pop" id="b1" style="left:8%;top:51%;background:var(--free)">Camera: you arrived ✓</div><div class="dim"></div></div>
+      <div class="ring" id="r5" style="left:9.5%;top:54.2%;width:38.5%;height:14.2%;border-color:var(--reserved)"></div><div class="pop" id="b0" style="left:9.5%;top:69.5%;background:var(--reserved)">Held 10 min</div><div class="pop" id="b1" style="left:9.5%;top:78%;background:var(--free)">Camera: you arrived ✓</div><div class="dim"></div></div>
   </div></div>
 
 
@@ -130,8 +130,7 @@ window.SCENE = { duration: 19, render(t) {
     el.style.zIndex = i + 1;
     el.style.transform = `translateX(${(1 - enter) * 100 - leave * 30}%)`;
     el.querySelector('.dim').style.opacity = leave * .5;
-    const img = el.querySelector('img.shot');
-    if (img) { const life = prog(t, s, s + 4, ease.linear); img.style.transform = `scale(${(i === 4 ? 1.12 : 1) + .03 * life})`; }
+    for (const img of el.querySelectorAll('img.shot')) { const life = prog(t, s, s + 4, ease.linear); img.style.transform = `scale(${1 + .03 * life})`; }
   });
   // step list
   let cur = 0; STEPS.forEach((s, j) => { if (t >= s) cur = j; });
@@ -156,7 +155,8 @@ window.SCENE = { duration: 19, render(t) {
   $('#qrcard').style.opacity = 1 - .7 * prog(t, 4.3, 4.6);
   $('#scanlab').textContent = t < 4.35 ? 'Scanning table QR…' : 'Checked in · Table 1';
   ringOn('#r2a', 5.3, 6.0);
-  ringOn('#r2b', 6.0, 7.6);
+  $('#s2b').style.opacity = prog(t, 5.85, 6.15);
+  ringOn('#r2b', 6.15, 7.6);
   const p2 = window_(t, 6.4, 7.6, .3); $('#p2').style.opacity = p2; $('#p2').style.transform = `translateY(${(1 - p2) * 20 - prog(t, 6.4, 7.6, ease.out) * 20}px) scale(${.8 + .2 * prog(t, 6.4, 6.8, ease.back)})`;
   ringOn('#r3', 8.0, 10.1);
   const p4 = window_(t, 10.8, 13.8, .3); $('#p4').style.opacity = p4; $('#p4').style.transform = `scale(${.7 + .3 * prog(t, 10.8, 11.2, ease.back)})`;
