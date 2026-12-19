@@ -24,7 +24,7 @@ R = [
  ("room-test-video", "Nov 21 room test: Occupied -> Away ~30 s after leaving", 23, "PARTIAL", "final/proof/frames/room-4-away-135731.png", "Burned-in overlay: Occupied at 13:55:55, table empty by 13:57:02, Away at 13:57:31. 4 s later than FACTS times; Released/Free and the '2 s' delay are not in this 2-min clip."),
  ("room-test-lesson-zone", "Lesson: zone too small, backpack on the bench missed", 24, "PASS", "final/proof/frames/room-3-left-still-occupied.png", "13:57:02 frame: people gone, backpack still on the bench, outside the T1 box."),
  ("nfc-tap", "NFC sticker tap opens the waiter page with T1 filled in (iPhone)", 20, "PASS", "final/proof/frames/nfc-3-waiter-page-T1.png", "Frames at 1.5 s / 4.5 s / 10.5 s: phone on the sticker -> link pops up -> waiter page with T1 and duties 1-9."),
- ("expo-app", "Expo app: live seats, check-in, extend, booking, tip and points on the same server", 16, "PASS", "final/app-screenshots/05-my-table.png", "10/10 end-to-end checks on the web build against the live server. Not yet tested on a real phone."),
+ ("expo-app", "Expo app: live seats, check-in, extend, booking, tip and points on the same server", 16, "PASS", "final/app-screenshots/05-my-table.png", "10/10 end-to-end checks on the web build against the live server. It also opened on a real iPhone in Expo Go and loaded the live seats; check-in is not yet tested on the phone."),
  ("tuning-charts", "Tuning charts behind the 5 s / 5 min choice", 22, "PASS", "docs/charts/tuning-occupied.png", "Charts in the repo; numbers re-made by the fresh sweep (sim-tuning)."),
 ]
 out = [dict(id=a, claim=b, slide=c, status=d, file=e, caption=f) for a, b, c, d, e, f in R]

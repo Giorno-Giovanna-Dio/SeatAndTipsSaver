@@ -181,7 +181,7 @@
   "slide": 16,
   "status": "PASS",
   "file": "final/app-screenshots/05-my-table.png",
-  "caption": "10/10 end-to-end checks on the web build against the live server. Not yet tested on a real phone."
+  "caption": "10/10 end-to-end checks on the web build against the live server. It also opened on a real iPhone in Expo Go and loaded the live seats; check-in is not yet tested on the phone."
  },
  {
   "id": "tuning-charts",

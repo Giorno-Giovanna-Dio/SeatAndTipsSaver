@@ -200,7 +200,7 @@
   "id": "expo-app",
   "claim": "Expo app: live seats, check-in, extend, booking, tip and points on the same server",
   "status": "PASS",
-  "caption": "10/10 end-to-end checks on the web build against the live server. Not yet tested on a real phone.",
+  "caption": "10/10 end-to-end checks on the web build against the live server. It also opened on a real iPhone in Expo Go and loaded the live seats; check-in is not yet tested on the phone.",
   "slide": "app",
   "short": "Expo app: 10/10 checks",
   "image": "data/receipts/expo-app.webp"
