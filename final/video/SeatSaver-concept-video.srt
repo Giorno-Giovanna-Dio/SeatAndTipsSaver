@@ -163,12 +163,12 @@ So we built version two: an NFC sticker on the table.
 Tap a phone, and the waiter page opens with the table already filled in.
 
 42
-00:02:30,400 --> 00:02:33,747
+00:02:30,400 --> 00:02:33,562
 And now, SeatSaver is a mobile app too, built with Expo.
 
 43
-00:02:33,787 --> 00:02:37,680
-The seat map, your table, booking and points, all in your pocket.
+00:02:33,602 --> 00:02:37,680
+Guests, staff and the admin each get their own view, all in your pocket.
 
 44
 00:02:39,400 --> 00:02:44,638

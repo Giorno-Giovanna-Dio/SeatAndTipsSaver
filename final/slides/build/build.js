@@ -397,18 +397,15 @@ const exists = (p) => fs.existsSync(p);
   // ===== 16. Expo app =====
   {
     const s = slide("CONTENT", "New for the final", "SeatSaver in your pocket: the Expo app", "The product");
-    const shots = [["02-seats-changed.png", "Seats, live"], ["05-my-table.png", "My table"], ["09-checkout.png", "Checkout and tip"]];
-    let x = M + 0.1;
-    for (const [f, cap] of shots) {
-      const found = exists(APP(f)) ? f : null;
-      const w = found ? phone(s, APP(found), x, 1.85, 4.3, cap, "SeatSaver app: " + cap) : pendingPhone(s, x, 1.85, 4.3, cap + "\n(screenshot)");
-      x += w + 0.45;
-    }
-    iconRows(s, [["image12.png", "Same server, same data", "Talks to the FastAPI backend: live seats, check-in, booking, points, tips."],
-      ["image16.png", "iOS and Android", "Expo SDK 58 builds for iOS, Android and web; 10/10 end-to-end checks passed (web build, live server)."],
-      ["image52.png", "Tap or scan to open", "A table QR code or NFC sticker can open the app at that table."],
-      ["image45.png", "Works for demos anywhere", "If the café server is out of reach, it shows clearly labelled demo data."]], 7.9, 1.85, W - M - 7.9, 1.15);
-    notes(s, "New since checkpoint 2: a native mobile app built with Expo. It uses the same API as the website, so a customer can use either. It is published through Expo, so anyone can open it by scanning a QR code.");
+    const shots = [["02-seats-changed.png", "Guest: live seats"], ["05-my-table.png", "Guest: my table"], ["09-checkout.png", "Guest: checkout and tip"],
+      ["15-role-drawer.png", "Switch role"], ["18-staff-log.png", "Staff: log service"], ["20-admin-overview.png", "Admin: overview"]];
+    const pw = (3.5 * 390) / 844, step = (W - 2 * M - 0.18 - pw) / 5;
+    shots.forEach(([f, cap], i) => phone(s, APP(f), M + 0.09 + i * step, 1.85, 3.5, cap, "SeatSaver app, " + cap));
+    [["image12.png", "One app, three roles", "Guests, staff and admin all share one live server."],
+      ["image16.png", "iOS, Android and web", "Built with Expo. Web build: 23 of 23 end-to-end checks passed."],
+      ["image45.png", "Works for demos anywhere", "If the café server is out of reach, it shows clearly labelled demo data."]]
+      .forEach((r, i) => iconRows(s, [r], M + i * 4.16, 6.0, 3.8, 1.0));
+    notes(s, "New since checkpoint 2: a native mobile app built with Expo. One app has three roles. Guests find a seat, check in and tip. Staff log what they did by number. The admin sees the tables, orders and tips. Tap the name at the top left to switch. It uses the same API as the website, and a table QR code or NFC sticker can open it at that table. It opens from a QR code in Expo Go.");
   }
 
   // ===== 17. Tip why =====

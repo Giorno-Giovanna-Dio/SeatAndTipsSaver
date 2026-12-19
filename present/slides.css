@@ -147,9 +147,9 @@ html.render .d-capt { top: 896px; }
 .c-rows { left: 1250px; top: 272px; width: 574px; gap: 38px; }
 .st-shot { left: 96px; top: 244px; width: 900px; } .st-shot img { height: auto; }
 .st-rows { left: 1080px; top: 290px; width: 744px; gap: 50px; } .st-rows h4 { font-size: 32px; } .st-rows p { font-size: 26px; }
-.x-phones { left: 96px; top: 276px; display: flex; gap: 26px; }
-.x-phones figure { width: 278px; transform: translateY(var(--fy, 0)); } .x-phones figure:nth-child(even) { margin-top: 44px; }
-.x-rows { left: 1330px; top: 280px; width: 494px; gap: 36px; }
+.x-phones { left: 96px; top: 238px; width: 1728px; display: flex; justify-content: space-between; }
+.x-phones figure { width: 258px; transform: translateY(var(--fy, 0)); } .x-phones .phone-cap { white-space: nowrap; }
+.x-rows { left: 96px; top: 892px; width: 1728px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
 
 /* tip why, tip flow */
 .tw-why { left: 96px; top: 256px; width: 790px; height: 640px; padding: 48px; }

@@ -327,15 +327,14 @@ export function buildSlides(cfg) {
   S.push({
     id: "app", title: "New for the final: the Expo app", section: "The product", theme: "light", duration: 8,
     claims: ["app"],
-    notes: "New since checkpoint 2: a native mobile app built with Expo. It uses the same API as the website, so a customer can use either. It opens from a QR code in Expo Go. If the café server is out of reach it shows clearly labelled demo data.",
+    notes: "New since checkpoint 2: a native mobile app built with Expo. One app has three roles. Guests find a seat, check in and tip. Staff log what they did by number. The admin sees the tables, orders and tips. Tap the name at the top left to switch. It uses the same API as the website, and a table QR code or NFC sticker can open it at that table. If the café server is out of reach it shows clearly labelled demo data.",
     html: `${head("New for the final", "SeatSaver in your pocket: the Expo app")}
-      <div class="abs x-phones">${[["expo-seats", "Live seats"], ["expo-mytable", "My table"], ["expo-checkout", "Checkout and tip"], ["expo-points", "Seat points"]]
-        .map(([f, c], k) => `<figure data-in="${0.2 + k * 0.1}"><div class="phone"><img src="assets/${f}.webp" alt="SeatSaver app: ${c}"></div><figcaption class="phone-cap">${c}</figcaption></figure>`).join("")}</div>
-      <div class="abs rows x-rows">${[["image12", "Same server, same data", "Talks to the FastAPI backend: live seats, check-in, booking, points, tips."],
-        ["image16", "iOS and Android", "Built with Expo (React Native); opens from a QR code in Expo Go."],
-        ["image52", "Tap or scan to open", "A table QR code or NFC sticker can open the app at that table."],
+      <div class="abs x-phones">${[["expo-seats", "Guest: live seats"], ["expo-mytable", "Guest: my table"], ["expo-checkout", "Guest: checkout and tip"], ["expo-roles", "Switch role"], ["expo-staff", "Staff: log service"], ["expo-admin", "Admin: overview"]]
+        .map(([f, c], k) => `<figure data-in="${0.2 + k * 0.1}"><div class="phone"><img src="assets/${f}.webp" alt="SeatSaver app, ${c}"></div><figcaption class="phone-cap">${c}</figcaption></figure>`).join("")}</div>
+      <div class="abs rows x-rows">${[["image12", "One app, three roles", "Guests, staff and admin all share one live server."],
+        ["image16", "iOS, Android and web", "Built with Expo (React Native); opens from a QR code in Expo Go."],
         ["image45", "Works for demos anywhere", "If the café server is out of reach, it shows clearly labelled demo data."]]
-        .map(([i, h, p], k) => `<div class="row" data-in="${0.5 + k * 0.12}">${ic(i, "sm")}<div><h4>${h}</h4><p>${p}</p></div></div>`).join("")}</div>${FOOT}`,
+        .map(([i, h, p], k) => `<div class="row" data-in="${0.7 + k * 0.12}">${ic(i, "sm")}<div><h4>${h}</h4><p>${p}</p></div></div>`).join("")}</div>${FOOT}`,
     render(t, el) { el.querySelectorAll(".x-phones figure").forEach((f, k) => { f.style.setProperty("--fy", `${(Math.sin(t * 0.8 + k * 1.1) * 7).toFixed(2)}px`); }); },
   });
 
