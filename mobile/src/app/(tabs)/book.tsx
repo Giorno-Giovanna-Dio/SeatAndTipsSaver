@@ -1,7 +1,7 @@
 import { router } from "expo-router";
 import React, { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, Text, View } from "react-native";
-import { Button, Card, Chip, H2, Muted, Pill, Row, Screen } from "@/components/ui";
+import { Button, Card, Chip, Chips, H2, Label, Lines, LinkCard, Muted, Notice, Pill, Row, Screen, TableArt } from "@/components/ui";
 import { hhmm, useStore } from "@/lib/store";
 import { C } from "@/lib/theme";
 import type { Availability } from "@/lib/types";
@@ -13,7 +13,7 @@ const WHEN = [
 ];
 
 export default function Book() {
-  const { backend, token, tables, me, refresh, showToast, mode } = useStore();
+  const { backend, token, tables, me, refresh, showToast, mode, setPendingTable } = useStore();
   const [party, setParty] = useState(2);
   const [when, setWhen] = useState("now");
   const [av, setAv] = useState<Availability | null>(null);
@@ -63,63 +63,58 @@ export default function Book() {
   return (
     <Screen title="Find a table" subtitle={`We hold it for ${hold} min. The camera confirms when you arrive.`}>
       <Card>
-        <Text style={{ fontSize: 13, fontWeight: "700", color: C.ink }}>When</Text>
-        <View style={{ flexDirection: "row", gap: 8, flexWrap: "wrap" }}>
-          {WHEN.map((w) => <Chip key={w.key} label={w.label} on={when === w.key} onPress={() => setWhen(w.key)} />)}
-        </View>
-        <Text style={{ fontSize: 13, fontWeight: "700", color: C.ink }}>People</Text>
-        <View style={{ flexDirection: "row", gap: 8, flexWrap: "wrap" }}>
-          {[1, 2, 3, 4, 5, 6].map((n) => <Chip key={n} label={String(n)} on={party === n} onPress={() => setParty(n)} />)}
-        </View>
+        <Label>When</Label>
+        <Chips>{WHEN.map((w) => <Chip key={w.key} label={w.label} on={when === w.key} onPress={() => setWhen(w.key)} />)}</Chips>
+        <Label>People</Label>
+        <Chips>{[1, 2, 3, 4, 5, 6].map((n) => <Chip key={n} label={String(n)} on={party === n} onPress={() => setParty(n)} />)}</Chips>
       </Card>
 
-      {err ? <Card><Text style={{ color: C.danger }}>{err}</Text></Card> : null}
+      {err ? <Notice kind="bad">{err}</Notice> : null}
       {!av && !err ? <ActivityIndicator color={C.copper} /> : null}
 
       {me?.bookings.length ? (
-        <Card style={{ borderColor: C.reserved }}>
+        <>
           <H2>Your hold</H2>
           {me.bookings.map((b) => (
-            <Row key={b.id}>
-              <View style={{ flex: 1 }}>
-                <Text style={{ fontWeight: "800", color: C.ink, fontSize: 16 }}>{b.table_name}</Text>
-                <Muted>Check in by {hhmm(b.hold_until)} · {b.party_size} people</Muted>
-              </View>
-              <Pill label="Reserved" color={C.reserved} />
-            </Row>
+            <LinkCard key={b.id} dark icon="calendar" title={b.table_name} body={`Check in by ${hhmm(b.hold_until)} · ${b.party_size} people`}
+              onPress={() => { setPendingTable(b.table_id); router.navigate("/mytable"); }} />
           ))}
-        </Card>
+        </>
       ) : null}
 
       {av ? (
         <>
           <H2>Recommended for you</H2>
-          {recs.length ? recs.map((r) => (
-            <Card key={r.id}>
-              <Row>
-                <View style={{ flex: 1 }}>
-                  <Text style={{ fontWeight: "800", color: C.ink, fontSize: 17 }}>{r.name}</Text>
-                  <Muted>{r.reason}</Muted>
-                </View>
-                <View style={{ width: 120 }}>
-                  <Button title={when === "now" ? "Hold it" : "Book"} testID={`hold-${r.id}`} busy={busy === r.id} onPress={() => book(r.id)} />
-                </View>
-              </Row>
-            </Card>
-          )) : <Card><Muted>No tables free {when === "now" ? "now or in the next 30 min" : "at that time"}. Try another time.</Muted></Card>}
+          {recs.length ? recs.map((r) => {
+            const t = av.tables.find((x) => x.id === r.id) || tables.find((x) => x.id === r.id);
+            return (
+              <View key={r.id} style={{ marginBottom: 6 }}>
+                {t ? <TableArt table={t} style={{ height: 140, marginBottom: 10 }} /> : null}
+                <Row>
+                  <View style={{ flex: 1 }}>
+                    <Text style={{ fontWeight: "700", color: C.ink, fontSize: 18, letterSpacing: -0.2 }}>{r.name}</Text>
+                    <Muted>{r.reason}</Muted>
+                  </View>
+                  <Button small title={when === "now" ? "Hold it" : "Book"} testID={`hold-${r.id}`} busy={busy === r.id} onPress={() => book(r.id)} />
+                </Row>
+              </View>
+            );
+          }) : <Notice>No tables free {when === "now" ? "now or in the next 30 min" : "at that time"}. Try another time.</Notice>}
 
           <H2>All tables</H2>
-          <Card>
-            {av.tables.map((t, i) => (
-              <Row key={t.id} style={{ paddingVertical: 6, borderTopWidth: i ? 1 : 0, borderTopColor: C.line }}>
-                <Text style={{ fontSize: 15, color: C.ink }}>
-                  <Text style={{ fontWeight: "800" }}>{t.name}</Text> · {t.seats} seats
-                </Text>
-                <Pill label={t.label} color={t.available ? (t.reason_code === "free" || t.label.startsWith("Free now") ? C.free : C.away) : t.reason_code === "booked" ? C.reserved : C.muted} />
-              </Row>
+          <Lines>
+            {av.tables.map((t) => (
+              <View key={t.id} style={{ flexDirection: "row", alignItems: "center", gap: 14 }}>
+                <TableArt table={t} style={{ width: 92, height: 70, borderRadius: 14 }} />
+                <View style={{ flex: 1 }}>
+                  <Text style={{ fontWeight: "700", fontSize: 16, color: C.ink }}>{t.name}</Text>
+                  <Muted style={{ fontSize: 13 }}>{t.seats} seats</Muted>
+                </View>
+                <Pill label={t.label} kind={t.available ? (t.reason_code === "free" || t.label.startsWith("Free now") ? "good" : "warn") : "plain"} />
+              </View>
             ))}
-          </Card>
-          {!token ? <Muted>Log in (My table tab) to book and get recommendations from your past visits.</Muted> : null}
+          </Lines>
+          {!token ? <Muted>Log in on the My table tab to book and get recommendations from your past visits.</Muted> : null}
         </>
       ) : null}
     </Screen>

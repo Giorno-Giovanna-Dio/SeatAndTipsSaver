@@ -1,10 +1,9 @@
 // Checkout: who served you, what they did, suggested tip %, pick a tip, stars review (web app #/checkout).
-import { Ionicons } from "@expo/vector-icons";
 import { router, useLocalSearchParams } from "expo-router";
 import React, { useEffect, useState } from "react";
 import { ActivityIndicator, Pressable, Text, View } from "react-native";
 import { LoginCard } from "@/components/LoginCard";
-import { Button, Card, Chip, Field, H2, Muted, Row, Screen } from "@/components/ui";
+import { Button, Card, Chip, Chips, Field, H2, Icon, Muted, Row, Screen } from "@/components/ui";
 import { useStore } from "@/lib/store";
 import { C } from "@/lib/theme";
 import type { CheckoutBody, CheckoutResult, TipInfo } from "@/lib/types";
@@ -34,7 +33,7 @@ export default function Checkout() {
   }, [token, id, backend]);
 
   if (!token) return <Screen title="Check out" back><LoginCard /></Screen>;
-  if (err) return <Screen title="Check out" back><Card><Text style={{ color: C.danger }}>{err}</Text></Card></Screen>;
+  if (err && !t) return <Screen title="Check out" back><Card><Text style={{ color: C.danger }}>{err}</Text></Card></Screen>;
   if (!t) return <Screen title="Check out" back><ActivityIndicator color={C.copper} /></Screen>;
   if (t.checked_out && !done) {
     return <Screen title="Check out" back><Card><Text>You've already checked out this visit. Thank you!</Text></Card></Screen>;
@@ -51,8 +50,8 @@ export default function Checkout() {
     return (
       <Screen title="Thank you!" subtitle={tableName}>
         <Card style={{ alignItems: "center", paddingVertical: 28 }}>
-          <View style={{ width: 64, height: 64, borderRadius: 32, backgroundColor: C.free, alignItems: "center", justifyContent: "center" }}>
-            <Ionicons name="checkmark" size={38} color="#fff" />
+          <View style={{ width: 72, height: 72, borderRadius: 36, backgroundColor: C.free, alignItems: "center", justifyContent: "center" }}>
+            <Icon name="check" size={38} color="#fff" />
           </View>
           {c.tip_twd ? (
             <Text testID="thanks" style={{ fontSize: 17, color: C.ink, textAlign: "center" }}>
@@ -90,76 +89,80 @@ export default function Checkout() {
     }
   };
 
+  const why = team ? t.reasons.slice(1) : t.reasons;
+  const tipBox = (key: string, label: string, sub: string, on: boolean, press: () => void, suggested = false) => (
+    <Pressable key={key} accessibilityRole="button" accessibilityState={{ selected: on }} onPress={press}
+      style={{ width: "31%", flexGrow: 1, minHeight: 70, borderRadius: 18, borderWidth: 2, alignItems: "center", justifyContent: "center", borderColor: on ? C.copper : "transparent", backgroundColor: on ? C.tint : C.soft }}>
+      {suggested ? <Text style={{ position: "absolute", top: -11, fontSize: 11, fontWeight: "700", color: "#fff", backgroundColor: C.copper, borderRadius: 10, overflow: "hidden", paddingHorizontal: 8, paddingVertical: 2 }}>Suggested</Text> : null}
+      <Text style={{ fontSize: 19, fontWeight: "700", color: on ? C.copper : C.ink }}>{label}</Text>
+      {sub ? <Text style={{ fontSize: 13, color: C.muted }}>{sub}</Text> : null}
+    </Pressable>
+  );
+
   return (
-    <Screen title="Check out" subtitle={tableName} back>
+    <Screen title="Check out" subtitle={tableName} back footer={(
+      <>
+        {err ? <Text style={{ color: C.danger, fontSize: 14 }}>{err}</Text> : null}
+        <Button title="Send tip and review" testID="send-tip" busy={busy} onPress={send} />
+      </>
+    )}>
       <Card>
         {t.served ? (
           <>
-            <Row style={{ justifyContent: "flex-start" }}>
-              <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: "#F4A340", alignItems: "center", justifyContent: "center" }}>
-                <Text style={{ color: "#fff", fontWeight: "900", fontSize: 17 }}>{names[0]?.[0] || "?"}</Text>
+            <Row style={{ justifyContent: "flex-start", gap: 14 }}>
+              <View style={{ width: 50, height: 50, borderRadius: 25, backgroundColor: C.copper, alignItems: "center", justifyContent: "center" }}>
+                <Text style={{ color: "#fff", fontWeight: "800", fontSize: 21 }}>{names[0]?.[0] || "?"}</Text>
               </View>
               <View>
                 <Muted>Served by</Muted>
-                <Text testID="served-by" style={{ fontSize: 18, fontWeight: "800", color: C.copper }}>{names.join(" & ")}</Text>
+                <Text testID="served-by" style={{ fontSize: 18, fontWeight: "700", color: C.ink }}>{names.join(" & ")}</Text>
               </View>
             </Row>
-            <View style={{ gap: 6 }}>
+            <Chips>
               {t.duties.map((d) => (
-                <Row key={d.n} style={{ justifyContent: "flex-start" }}>
-                  <Ionicons name="checkmark-circle" size={18} color={C.free} />
-                  <Text style={{ fontSize: 15, color: C.ink }}>{d.words}{d.count > 1 ? `  ×${d.count}` : ""}</Text>
-                </Row>
+                <View key={d.n} style={{ backgroundColor: C.goodBg, borderRadius: 16, paddingHorizontal: 12, paddingVertical: 6 }}>
+                  <Text style={{ fontSize: 14, fontWeight: "600", color: C.good }}>{d.words}{d.count > 1 ? ` ×${d.count}` : ""}</Text>
+                </View>
               ))}
-            </View>
-            <Muted>Confirmed by the café camera (orange shirt at your table ≥10 s, within ±3 min of the log).</Muted>
+            </Chips>
           </>
-        ) : <Text style={{ fontSize: 15, color: C.ink }}>No duties were logged for your table, so the suggestion is the standard tip. It goes to the team.</Text>}
-        {!t.session.ended_at ? <Muted>Checking out also releases your table and gives you your seat points.</Muted> : null}
+        ) : <Text style={{ fontSize: 16, lineHeight: 22, color: C.ink }}>No duties were logged for your table, so the suggestion is the standard tip. It goes to the team.</Text>}
+        {!t.session.ended_at ? <Muted style={{ fontSize: 13 }}>Checking out also releases your table and gives you your seat points.</Muted> : null}
       </Card>
 
       <Card>
         <Field label="Bill (NT$)" value={bill} onChangeText={setBill} keyboardType="numeric" placeholder="Amount on your receipt" testID="bill" />
-        <Text style={{ fontSize: 22, fontWeight: "800", color: C.ink, marginTop: 4 }}>Suggested tip: {t.suggested_pct}%</Text>
-        <Muted>
-          {(team ? t.reasons.slice(1) : t.reasons).length
-            ? ["Base 10%", ...(team ? t.reasons.slice(1) : t.reasons)].join(" · ")
-            : team ? "Standard tip for the team." : "Base 10% · standard service."}
-        </Muted>
-        <View style={{ flexDirection: "row", gap: 8, flexWrap: "wrap" }}>
-          {t.options.map((p) => (
-            <Chip key={p} label={`${p}%`} on={custom == null && pct === p}
-              sub={amount(p) != null ? `NT$${amount(p)}` : p === t.suggested_pct ? "suggested" : " "}
-              onPress={() => { setCustom(null); setPct(p); }} />
-          ))}
-          <Chip label="Other" sub="NT$" on={custom != null} onPress={() => setCustom(custom ?? "")} />
-          <Chip label="No tip" sub=" " on={custom == null && pct === 0} onPress={() => { setCustom(null); setPct(0); }} />
+        <H2>Suggested tip: {t.suggested_pct}%</H2>
+        <Muted style={{ fontSize: 13 }}>{why.length ? why.join(" · ") : team ? "Standard tip for the team." : "Standard service."}</Muted>
+        <View style={{ flexDirection: "row", gap: 10, flexWrap: "wrap", marginTop: 6 }}>
+          {t.options.map((p) => tipBox(String(p), `${p}%`, amount(p) != null ? `NT$${amount(p)}` : "", custom == null && pct === p, () => { setCustom(null); setPct(p); }, p === t.suggested_pct))}
+          {tipBox("other", "Other", "NT$", custom != null, () => setCustom(custom ?? ""))}
+          {tipBox("none", "No tip", "", custom == null && pct === 0, () => { setCustom(null); setPct(0); })}
+          {t.options.length === 3 ? <View style={{ width: "31%", flexGrow: 1 }} /> : null}
         </View>
         {custom != null ? <Field label="Tip amount (NT$)" value={custom} onChangeText={setCustom} keyboardType="numeric" /> : null}
-        <Muted>Tipping is always optional. All of it goes to {team ? "the team" : names.length > 1 ? "your servers" : names[0]}.</Muted>
+        <Muted style={{ fontSize: 13 }}>Tipping is always optional. All of it goes to {team ? "the team" : names.length > 1 ? "your servers" : names[0]}.</Muted>
       </Card>
 
       <Card>
-        <H2>How was the service?</H2>
-        <View style={{ flexDirection: "row", gap: 6 }}>
+        <H2 first>How was the service?</H2>
+        <View style={{ flexDirection: "row", justifyContent: "space-between", maxWidth: 300 }}>
           {[1, 2, 3, 4, 5].map((n) => (
-            <Pressable key={n} testID={`star-${n}`} accessibilityLabel={`${n} star${n > 1 ? "s" : ""}`} onPress={() => setStars(n)} hitSlop={4}>
-              <Ionicons name={n <= stars ? "star" : "star-outline"} size={36} color={n <= stars ? "#E0A126" : "#CBBBAE"} />
+            <Pressable key={n} testID={`star-${n}`} accessibilityRole="button" accessibilityLabel={`${n} star${n > 1 ? "s" : ""}`} onPress={() => setStars(n)}
+              style={{ width: 48, height: 48, alignItems: "center", justifyContent: "center" }}>
+              <Icon name="star" size={40} color={n <= stars ? "#e09a12" : "#cfc3b8"} fill={n <= stars ? "#e09a12" : "none"} />
             </Pressable>
           ))}
         </View>
-        <View style={{ flexDirection: "row", gap: 8, flexWrap: "wrap" }}>
+        <Chips>
           {t.tags.map((g) => (
             <Chip key={g} label={g} on={tags.includes(g)}
               onPress={() => setTags(tags.includes(g) ? tags.filter((x) => x !== g) : [...tags, g])} />
           ))}
-        </View>
+        </Chips>
         <Field label="Comment (optional)" value={comment} onChangeText={setComment} maxLength={200}
           placeholder={`Anything you'd like to tell ${names[0] || "the staff"}`} />
       </Card>
-
-      {err ? <Text style={{ color: C.danger }}>{err}</Text> : null}
-      <Button title="Send tip and review" testID="send-tip" busy={busy} onPress={send} />
     </Screen>
   );
 }

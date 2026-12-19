@@ -62,8 +62,8 @@ def main() -> None:
     # Staff creates a waiter (same as the staff view does) so the checkout shows who served you.
     staff = call(api, "/api/staff/login", {"username": "admin", "password": "admin"})
     st = {"X-Staff-Token": staff["token"]}
-    call(api, "/api/staff/waiters", {"name": "Mia", "pin": "2468"}, st)
-    waiter = call(api, "/api/waiter/login", {"name": "Mia", "pin": "2468"})
+    call(api, "/api/staff/waiters", {"name": "Mei", "pin": "2468"}, st)
+    waiter = call(api, "/api/waiter/login", {"name": "Mei", "pin": "2468"})
     wt = {"X-Waiter-Token": waiter["token"]}
 
     email = f"amy{int(time.time())}@example.test"
@@ -79,7 +79,7 @@ def main() -> None:
                 pg.get_by_test_id("toast").wait_for(state="detached", timeout=6000)
             if full:   # the app scrolls inside its own view, so grow the window to fit the whole screen
                 h = pg.evaluate("() => Math.max(...[...document.querySelectorAll('div')].map(d => d.scrollHeight))")
-                pg.set_viewport_size({"width": 390, "height": min(int(h) + 80, 3000)})
+                pg.set_viewport_size({"width": 390, "height": min(int(h) + 220, 3000)})
                 pg.wait_for_timeout(500)
             pg.screenshot(path=str(OUT / name))
             if full:
@@ -93,7 +93,7 @@ def main() -> None:
 
         # 1. Seats: live map; watch states change as the fake camera posts.
         pg.goto(a.app + "/", wait_until="networkidle")
-        pg.get_by_text("Live ·").first.wait_for(timeout=15000)
+        pg.get_by_test_id("live").first.wait_for(timeout=15000)
         before = states(api)
         ui_before = pg.get_by_test_id("table-T1").inner_text().replace("\n", " ")
         shot("01-seats.png")
@@ -199,7 +199,7 @@ def main() -> None:
         try:
             vis("leave").wait_for(timeout=20000)
         except Exception:
-            pg.screenshot(path="/private/tmp/claude-501/s/113097630379/fail.png")
+            pg.screenshot(path=str(OUT / "fail.png"))
             print("DEBUG", pg.evaluate("() => [...document.querySelectorAll('[data-testid=leave],[data-testid=checkin]')].map(e => e.dataset.testid + ':' + e.offsetParent)"))
             raise
         vis("leave").click()

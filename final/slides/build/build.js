@@ -397,7 +397,7 @@ const exists = (p) => fs.existsSync(p);
   // ===== 16. Expo app =====
   {
     const s = slide("CONTENT", "New for the final", "SeatSaver in your pocket: the Expo app", "The product");
-    const shots = [["01-seats.png", "Seats, live"], ["05-my-table.png", "My table"], ["09-checkout.png", "Checkout and tip"]];
+    const shots = [["02-seats-changed.png", "Seats, live"], ["05-my-table.png", "My table"], ["09-checkout.png", "Checkout and tip"]];
     let x = M + 0.1;
     for (const [f, cap] of shots) {
       const found = exists(APP(f)) ? f : null;

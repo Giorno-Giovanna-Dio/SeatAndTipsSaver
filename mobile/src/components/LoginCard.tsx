@@ -31,7 +31,7 @@ export function LoginCard({ onDone }: { onDone?: () => void }) {
 
   return (
     <Card>
-      <H2>{signup ? "Create an account" : "Log in"}</H2>
+      <H2 first>{signup ? "Create an account" : "Log in"}</H2>
       {mode === "demo" ? <Muted>Demo mode: any email and password works.</Muted> : null}
       {signup ? <Field label="Your name" value={name} onChangeText={setName} placeholder="e.g. Amy" maxLength={30} testID="name" /> : null}
       <Field label="Email" value={email} onChangeText={setEmail} placeholder="you@example.com" autoCapitalize="none"
@@ -40,7 +40,7 @@ export function LoginCard({ onDone }: { onDone?: () => void }) {
         placeholder={signup ? "At least 6 characters" : ""} onSubmitEditing={submit} testID="password" />
       {msg ? <Text style={{ color: C.danger, fontSize: 14 }}>{msg}</Text> : null}
       <Button title={signup ? "Create account" : "Log in"} onPress={submit} busy={busy} testID="login-submit" />
-      <Pressable onPress={() => { setSignup(!signup); setMsg(""); }} style={{ alignSelf: "center", padding: 4 }}>
+      <Pressable onPress={() => { setSignup(!signup); setMsg(""); }} style={{ alignSelf: "center", minHeight: 44, justifyContent: "center" }}>
         <Text style={{ color: C.copper, fontWeight: "700" }}>
           {signup ? "Have an account? Log in" : "New here? Create an account"}
         </Text>

@@ -1,4 +1,4 @@
-# Where we are (2026-12-19, evening)
+# Where we are (2026-12-20)
 
 ## Hand in by 12/20 23:59
 1. `final/slides/Team03.pdf` (29 pages, keep this exact name).
@@ -10,12 +10,13 @@
 - App: https://seatsaver-app.vercel.app, and Expo Go (EAS channel "preview").
 
 The slides, video and both sites show the new three-app website (`docs/three-apps.md`). To take all pictures again: `python final/proof/scripts/take_screens.py`, then rebuild the deck and `build_video.py --only 07-customer,08-staff,09-tips,13b-proof`.
-Kept on purpose: the real NFC clip, the Nov 21 room-test footage, and the Expo app pictures (the Expo app still has its first look).
+Kept on purpose: the real NFC clip and the Nov 21 room-test footage.
+The Expo app has the same look as the guest website since 2026-12-20. Its pictures come from `mobile/scripts/verify_web.py` (`final/app-screenshots/`); video parts: `--only 11-app,13b-proof`.
 
 ## Left to do
 - 12/21: hand in `final/report/Team03_Report.pdf` (source `report.html`, rebuild with `node final/report/build.js`, charts with `figs/make_figs.py`). Read it once first. Practise the talk.
 - 12/25 23:55: PeerReview_03_41370034H.pdf and TeamEvaluation_03_41370034H.pdf.
-- Try the app on a real phone in Expo Go (only the web build is tested).
+- Try the app on a real phone in Expo Go (tested: web build 10/10, and Expo Go in the iPhone 17 simulator; not a real phone yet).
 - Ask David: merge `final-deliverables` into `main`?
 
 ## Weak spots a professor could ask about (final/proof/RECEIPTS.md)

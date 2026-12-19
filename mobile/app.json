@@ -7,8 +7,8 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
-    "backgroundColor": "#FAF6F1",
-    "primaryColor": "#B0673A",
+    "backgroundColor": "#ffffff",
+    "primaryColor": "#a8522a",
     "description": "Fair seats for everyone. Live café seat map, QR check-in, booking, seat points and fair tips.",
     "ios": {
       "supportsTablet": true,
@@ -23,7 +23,7 @@
     "android": {
       "package": "tw.edu.ntnu.seatsaver",
       "adaptiveIcon": {
-        "backgroundColor": "#231812",
+        "backgroundColor": "#a8522a",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -39,8 +39,8 @@
     "web": {
       "favicon": "./assets/favicon.png",
       "name": "SeatSaver",
-      "themeColor": "#231812",
-      "backgroundColor": "#FAF6F1"
+      "themeColor": "#ffffff",
+      "backgroundColor": "#ffffff"
     },
     "plugins": [
       "expo-router",

@@ -50,7 +50,7 @@ The JS tests in `backend/tests/*.test.js` belong to the unused Node backend and 
 
 ## 3. The Expo app (`mobile/`)
 
-Expo SDK 58, TypeScript, Expo Router (tabs: Seats, My table, Book, Points; plus Check out and Settings).
+Expo SDK 58, TypeScript, Expo Router (tabs: Seats, Book, My table, Points; plus Check out and Settings).
 It uses the same endpoints and login as the website (`website/app.js`): `POST /api/auth/signup|login` →
 `Authorization: Bearer <token>`, `/api/tables`, `/api/me`, `/api/checkin`, `/api/sessions/{id}/extend|leave|tip|checkout`,
 `/api/availability`, `/api/bookings`. Seats refresh every 3 s (polling; the website uses SSE, which React Native lacks).
@@ -87,7 +87,7 @@ phone-size screenshots (390x844, 2x) to `final/app-screenshots/`. It needs `pip 
 `playwright install chromium`, or pass `--chromium <path>`).
 
 ```bash
-cd mobile && npx expo export --platform web       # then serve mobile/dist on :8090 (any static server with
+cd mobile && npx expo export --platform web       # then serve mobile/dist on :8090 (start the server with CORS_ORIGINS=http://localhost:8090; any static server with
                                                   # index.html fallback), or: npx expo start --web --port 8090
 backend/.venv/bin/python mobile/scripts/verify_web.py --app http://localhost:8090
 ```
@@ -95,27 +95,27 @@ backend/.venv/bin/python mobile/scripts/verify_web.py --app http://localhost:809
 Result of the last run (fresh demo database, `final/app-screenshots/verify-log.txt`), 10/10 PASS:
 
 ```
-PASS seat states change live: {'T1': ('free', 'away')}; app now shows T1 = 'Window 1 T1 Away · items Free ~12:24' (T1 before: 'Window 1 T1 Free 2 seats')
-PASS signed up as amy1797653658@example.test
+PASS seat states change live: {'T3': ('free', 'occupied')}; app now shows T3 = 'Quiet corner Occupied Free ~01:33' (T1 before: 'Window 1 Free 2 seats')
+PASS signed up as amy1797697087@example.test
 PASS deep link /table/T1 opened My table with the code filled in
 PASS checked in at T1; time left shows '120 min'
 PASS extended: time left now '180 min'
 PASS booked a table (held 10 min)
-PASS checkout shows served by Mia; Suggested tip: 13%
-PASS checkout sent: Mia gets your tip of NT$42 (13%).
+PASS checkout shows served by Mei; Suggested tip: 13%
+PASS checkout sent: Mei gets your tip of NT$42 (13%).
 PASS left T3; Points screen shows 20 seat points (server: 20), streak 2
 PASS demo mode shows the 'Demo mode · sample data, not live' banner and DEMO DATA pill
 ```
 
-The 13% is the FACTS.md example coming out of the real tip formula: the script logs duties 1-4 as waiter "Mia"
+The 13% is the FACTS.md example coming out of the real tip formula: the script logs duties 1-4 as waiter "Mei"
 and sends a fake orange-shirt visit at the table → 10 + 1 (refill) + 2 (first visit within 3 min) = 13%.
-Note: if you run the script twice on the same database, Mia's earlier log at T1 also counts and the suggestion becomes 14%.
+Note: if you run the script twice on the same database, Mei's earlier log at T1 also counts and the suggestion becomes 14%.
 
 Screenshots (in `final/app-screenshots/`):
 01-seats, 02-seats-changed, 03-sign-up, 04-check-in, 05-my-table, 06-extended, 07-book, 08-book-held,
 09-checkout (+ 09-checkout-full), 10-checkout-filled, 11-thank-you, 12-points (+ 12-points-full), 13-settings, 14-demo-mode.
 
-## 5. Publish to Expo Go (needs your Expo account — not done yet)
+## 5. Publish to Expo Go (done: channel "preview", last update 2026-12-20)
 
 Already set up: `app.json` (name SeatSaver, slug `seatsaver`, scheme `seatsaver`, `runtimeVersion: {policy: "sdkVersion"}`
 so the update targets Expo Go's runtime `exposdk:58.0.0`, `expo-updates` installed) and `eas.json` (channels
