@@ -1,0 +1,36 @@
+# Server database after the run (/private/tmp/claude-501/s/113097630379/scratchpad/rtmp/seatsaver-proof-khvcja2m/proof.db)
+
+## events (camera states, incl. replay)
+id | table_id | prev_state | state | source | device_ts | received_at
+1 | T1 | free | occupied | device | 2026-12-19T04:27:18+00:00 | 2026-12-19T04:27:18+00:00
+2 | T1 | occupied | away | device | 2026-12-19T04:27:18+00:00 | 2026-12-19T04:27:18+00:00
+3 | T1 | away | abandoned | device | 2026-12-19T04:27:18+00:00 | 2026-12-19T04:27:18+00:00
+4 | T1 | abandoned | free | device | 2026-12-19T04:27:18+00:00 | 2026-12-19T04:27:18+00:00
+5 | T2 | free | occupied | device | 2026-12-19T04:27:19+00:00 | 2026-12-19T04:27:19+00:00
+6 | T4 | free | occupied | replay | 2026-12-19T04:25:23+00:00 | 2026-12-19T04:27:23+00:00
+7 | T4 | occupied | away | replay | 2026-12-19T04:25:53+00:00 | 2026-12-19T04:27:23+00:00
+8 | T4 | away | occupied | replay | 2026-12-19T04:26:23+00:00 | 2026-12-19T04:27:23+00:00
+
+## sessions
+id | table_id | started_at | ends_at | extended_count | ended_at | end_reason
+1 | T2 | 2026-12-19T04:27:18+00:00 | 2026-12-19T07:27:18+00:00 | 1 | 2026-12-19T04:27:22+00:00 | left
+
+## duty_logs
+id | table_id | duties | status | visit_id | logged_at
+1 | T2 | [1, 2, 3, 4] | confirmed | 1 | 2026-12-19T04:27:20+00:00
+
+## waiter_visits
+id | table_id | started_at | ended_at | source
+1 | T2 | 2026-12-19T04:26:41+00:00 | 2026-12-19T04:27:21+00:00 | fake
+
+## tip_checkouts
+session_id | suggested_pct | tip_pct | tip_twd | stars
+1 | 13 | 13.0 | 55 | 5
+
+## bookings
+id | table_id | start_at | hold_until | status
+1 | T1 | 2026-12-19T04:27:22+00:00 | 2026-12-19T04:37:22+00:00 | held
+
+## points_ledger
+customer_id | delta | reason | created_at
+1 | 10 | Left on time | 2026-12-19T04:27:22+00:00

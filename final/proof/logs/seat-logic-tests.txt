@@ -1,0 +1,16 @@
+$ clang++ -std=c++17 -O1 -I../seatsaver_cam test_seat_logic.cpp -o t && ./t
+Apple clang version 17.0.0 (clang-1700.3.19.1)
+seat_logic tests
+- point in polygon and zones
+- sit down: occupied after 5 s, stable ID while moving
+- short detection drop-outs don't change the state
+- leave with everything: away at 30 s, released after 5 min, free 10 s later
+- restroom break: bag stays, back after 4 min -> occupied, never released
+- bag left 10 min with nobody -> abandoned (items left), stays until bag removed
+- seat 'saved' with only a bag (nobody sat) -> away after 30 s, free if bag removed
+- group of 3 at one table and people at two tables get separate IDs
+- someone walks past a free table for 3 s: stays free
+- weak detections are ignored
+- table zones from the server (room setup)
+35/35 checks passed
+exit code: 0

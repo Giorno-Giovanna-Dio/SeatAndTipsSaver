@@ -1,0 +1,6 @@
+$ clang++ -std=c++17 -I../seatsaver_cam test_detlog.cpp -o d && ./d
+LOG,1100,1,T1,0.250,0.500,2
+OBJ,1100,backpack,66,T1,0.120,0.730
+OBJ,1100,laptop,51,-,0.750,0.730
+detlog: all checks passed
+exit code: 0

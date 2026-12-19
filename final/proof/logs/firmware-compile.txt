@@ -1,0 +1,11 @@
+$ arduino-cli compile --fqbn realtek:AmebaPro2:Ameba_AMB82-MINI:04_CameraOption=f37 device/seatsaver_cam
+arduino-cli  Version: 1.6.1 Commit: Homebrew Date: 2026-12-17T17:09:01Z
+Sat Dec 19 12:17:56 CST 2026
+ID                Installed Latest Name
+realtek:AmebaPro2 4.1.0     4.1.0  Realtek Ameba Boards (32-bit Arm v8M @500MHz)
+
+Sketch uses 9580544 bytes (57%) of program storage space. Maximum is 16777216 bytes.
+arduino-cli --config-file $D/cli.yaml compile --fqbn  --build-path $D/build   36.06s user 15.13s system 117% cpu 43.434 total
+exit code: 0
+89ff408f7cbccaf198e8d6844d47a04189d01409cc9a29433561e82c01ddb8ca  /private/tmp/claude-501/s/113097630379/scratchpad/arduino/build/flash_ntz.bin
+note: Realtek's ino_validation_macos tool only looks in ~/Library/Arduino15; core was installed in a scratch folder and symlinked there for this build, then the link was removed.

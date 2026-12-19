@@ -1,0 +1,11 @@
+{
+ "frames": 15,
+ "tables": [],
+ "chairs": [],
+ "notes": [
+  "No tables found. Empty the room, turn the lights on, and make sure the camera sees the tables; or draw the tables by hand."
+ ],
+ "seconds": 0.44,
+ "model": "yolo11n.onnx",
+ "video": "final/video/footage/IoT-class-v1-test-vid.mp4"
+}

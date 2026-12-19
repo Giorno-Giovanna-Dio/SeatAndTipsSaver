@@ -1,0 +1,186 @@
+[
+ {
+  "id": "seat-logic-tests",
+  "claim": "Seat timers: free -> occupied (5 s) -> away (30 s) -> released (5/10 min) -> free (10 s); restroom break keeps the seat",
+  "slide": 10,
+  "status": "PASS",
+  "file": "final/proof/cards/seat-logic-tests.png",
+  "caption": "35/35 seat-logic checks and the detection-log check pass, compiled with Apple clang on this Mac."
+ },
+ {
+  "id": "sim-700",
+  "claim": "700 noisy simulated runs, 0 wrong releases, accuracy 98.3-100% per scenario, leaving noticed ~30 s",
+  "slide": 22,
+  "status": "PASS",
+  "file": "final/proof/cards/sim-700.png",
+  "caption": "Fresh run = tests/sim_results.json exactly: 700 runs, 0 wrong releases, leave->away 29.6-29.9 s (41.3 s with false detections)."
+ },
+ {
+  "id": "sim-tuning",
+  "claim": "Occupied-after 3 s let 59% of walk-pasts mark a table; 5 s -> 3%",
+  "slide": 22,
+  "status": "PASS",
+  "file": "final/proof/cards/sim-sweep.png",
+  "caption": "Fresh sweep: 3 s -> 58.3% (repo file 58.7%), 5 s -> 3.0%. Small gap = Mac's C++ library makes slightly different random numbers."
+ },
+ {
+  "id": "backend-pytest",
+  "claim": "Server rules (check-in, extend, reminders, booking, no-show, points, tips, replay, hashed passwords) are tested",
+  "slide": 27,
+  "status": "PASS",
+  "file": "final/proof/cards/backend-pytest.png",
+  "caption": "129 passed in 24 s (Python 3.14, fresh venv)."
+ },
+ {
+  "id": "e2e-seat-map",
+  "claim": "Live seat map follows the camera: Occupied / Away / Released / Free, no reload",
+  "slide": 13,
+  "status": "PASS",
+  "file": "final/proof/screens/02-map-T1-occupied.png",
+  "caption": "Fake camera (scripts/fake_device.py) sent each state; the 390x844 phone map changed live each time (screens 01-05)."
+ },
+ {
+  "id": "e2e-checkin",
+  "claim": "Scan table QR, sign up, check in for 120 min",
+  "slide": 13,
+  "status": "PASS",
+  "file": "final/proof/screens/07-checkin-120min.png",
+  "caption": "/checkin?table=T2 -> account created -> countdown '120 min'."
+ },
+ {
+  "id": "e2e-extend",
+  "claim": "Buy something to extend +60 min",
+  "slide": 13,
+  "status": "PASS",
+  "file": "final/proof/screens/08-extended-plus60.png",
+  "caption": "Countdown 120 min -> 180 min after 'Buy and extend +60 min'."
+ },
+ {
+  "id": "e2e-reminder",
+  "claim": "Friendly reminder before time runs out",
+  "slide": 13,
+  "status": "PASS",
+  "file": "final/proof/rehearsal/phone/05-iphone-reminder.png",
+  "caption": "Short timers (3-min session): '2 minutes left' notification sent and shown on the phone."
+ },
+ {
+  "id": "e2e-leave-points",
+  "claim": "Leave on time: +10 points, +5 more after a reminder; table freed",
+  "slide": 14,
+  "status": "PASS",
+  "file": "final/proof/rehearsal/phone/07-iphone-points.png",
+  "caption": "Leave after the reminder gave 15 points (ledger: +10 'Left on time', +5 'Released after a reminder'); other phone saw T1 Free."
+ },
+ {
+  "id": "e2e-booking",
+  "claim": "Book ahead, table held 10 min, others see Reserved, no-shows released",
+  "slide": 14,
+  "status": "PASS",
+  "file": "final/proof/screens/13-booking-hold-10min.png",
+  "caption": "Normal timers: hold_until - start = 10.0 min, other phone shows Reserved. No-show release proven in the short-timer rehearsal."
+ },
+ {
+  "id": "waiter-duties",
+  "claim": "Waiter taps duty numbers 1-9; camera visit confirms the log",
+  "slide": 18,
+  "status": "PASS",
+  "file": "final/proof/screens/09-waiter-duties-1234.png",
+  "caption": "Duty pad has 9 keys; log '1 2 3 4' at T2 confirmed by a fake-camera visit."
+ },
+ {
+  "id": "tip-13",
+  "claim": "Example: water, order, food, one refill, fast first visit -> 10 + 1 + 2 = 13%",
+  "slide": 19,
+  "status": "PASS",
+  "file": "final/proof/screens/11-checkout-tip-13.png",
+  "caption": "Server suggested 13% (options 10/13/15): '+1% extra effort (1 refill)', '+2% quick first visit'."
+ },
+ {
+  "id": "tip-rehearsal",
+  "claim": "Tip workflow end to end incl. offline waiter log, flagged log, admin view",
+  "slide": 18,
+  "status": "PARTIAL",
+  "file": "final/proof/cards/tip-rehearsal.png",
+  "caption": "13/14 pass. Fail: after scanning T2's QR, every Save jumps the waiter pad back to T2, so the refill was logged at the wrong table (12% instead of 13%)."
+ },
+ {
+  "id": "staff-admin-view",
+  "claim": "Staff view (tables, camera, record) and admin tips page",
+  "slide": 15,
+  "status": "PASS",
+  "file": "final/proof/screens/16-admin-tips.png",
+  "caption": "Staff login works; admin tips page lists the checkout and waiter Mei (screens 15-16)."
+ },
+ {
+  "id": "offline-replay",
+  "claim": "microSD buffers seat events and replays them without duplicates",
+  "slide": 12,
+  "status": "PARTIAL",
+  "file": "final/proof/logs/e2e-proof.txt",
+  "caption": "Server side proven: 3 old events stored as 'replay', the same 3 resent = 3 duplicates. The board's microSD part needs the board; no Oct 19 log is in the repo."
+ },
+ {
+  "id": "firmware-compile",
+  "claim": "Firmware compiles for AMB82-mini: 9.58 MB of 16 MB",
+  "slide": 8,
+  "status": "PASS",
+  "file": "final/proof/cards/firmware-compile.png",
+  "caption": "arduino-cli 1.6.1 + AmebaPro2 4.1.0: 'Sketch uses 9580544 bytes (57%) ... Maximum is 16777216 bytes.'"
+ },
+ {
+  "id": "room-scan",
+  "claim": "Laptop runs YOLO11n on ~15 frames and finds table + benches",
+  "slide": 11,
+  "status": "PARTIAL",
+  "file": "final/proof/cards/room-scan.png",
+  "caption": "The scan code runs (15 frames, 0.44 s) but finds 0 tables on the 640x360 fisheye clip; not tested on the live 1080p stream."
+ },
+ {
+  "id": "detection-fps",
+  "claim": "YOLOv4-tiny on the NPU at 5.2 frames/s (65 ms)",
+  "slide": 9,
+  "status": "NOT_REPRODUCIBLE",
+  "file": "",
+  "caption": "Needs the AMB82-mini board; no serial log with fps=5.2 is in the repo."
+ },
+ {
+  "id": "board-detection-log",
+  "claim": "One anonymous ID per person; bags detected",
+  "slide": 9,
+  "status": "PASS",
+  "file": "tests/board-detection-log-2026-11-18.md",
+  "caption": "Real board log, Nov 18: 19 anonymous person IDs, 1 ID break, a backpack seen for 16 s."
+ },
+ {
+  "id": "room-test-video",
+  "claim": "Nov 21 room test: Occupied -> Away ~30 s after leaving",
+  "slide": 23,
+  "status": "PARTIAL",
+  "file": "final/proof/frames/room-4-away-135731.png",
+  "caption": "Burned-in overlay: Occupied at 13:55:55, table empty by 13:57:02, Away at 13:57:31. 4 s later than FACTS times; Released/Free and the '2 s' delay are not in this 2-min clip."
+ },
+ {
+  "id": "room-test-lesson-zone",
+  "claim": "Lesson: zone too small, backpack on the bench missed",
+  "slide": 24,
+  "status": "PASS",
+  "file": "final/proof/frames/room-3-left-still-occupied.png",
+  "caption": "13:57:02 frame: people gone, backpack still on the bench, outside the T1 box."
+ },
+ {
+  "id": "nfc-tap",
+  "claim": "NFC sticker tap opens the waiter page with T1 filled in (iPhone)",
+  "slide": 20,
+  "status": "PASS",
+  "file": "final/proof/frames/nfc-3-waiter-page-T1.png",
+  "caption": "Frames at 1.5 s / 4.5 s / 10.5 s: phone on the sticker -> link pops up -> waiter page with T1 and duties 1-9."
+ },
+ {
+  "id": "tuning-charts",
+  "claim": "Tuning charts behind the 5 s / 5 min choice",
+  "slide": 22,
+  "status": "PASS",
+  "file": "docs/charts/tuning-occupied.png",
+  "caption": "Charts in the repo; numbers re-made by the fresh sweep (sim-tuning)."
+ }
+]

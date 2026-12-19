@@ -1,0 +1,33 @@
+# Database excerpt from the phone rehearsal run (throw-away DB: /private/tmp/claude-501/s/113097630379/scratchpad/rtmp/seatsaver-rehearsal-4q1fv7z5/rehearsal.db)
+## events
+id  table_id  prev_state  state      people  objects  source  received_at              
+--  --------  ----------  ---------  ------  -------  ------  -------------------------
+1   T1        free        occupied   2       0        device  2026-12-19T04:21:56+00:00
+2   T1        occupied    away       0       0        device  2026-12-19T04:21:56+00:00
+3   T1        away        occupied   2       0        device  2026-12-19T04:21:56+00:00
+4   T1        occupied    away       0       0        device  2026-12-19T04:22:59+00:00
+5   T1        away        abandoned  0       0        device  2026-12-19T04:23:01+00:00
+6   T1        abandoned   free       0       0        device  2026-12-19T04:23:01+00:00
+
+## notifications
+id  kind           title                         created_at               
+--  -------------  ----------------------------  -------------------------
+1   away           Your table is marked as away  2026-12-19T04:21:56+00:00
+2   reminder_soon  2 minutes left                2026-12-19T04:22:57+00:00
+3   no_show        Booking released              2026-12-19T04:24:03+00:00
+
+## points_ledger
+id  customer_id  delta  reason                     session_id  created_at               
+--  -----------  -----  -------------------------  ----------  -------------------------
+1   1            10     Left on time               1           2026-12-19T04:22:59+00:00
+2   1            5      Released after a reminder  1           2026-12-19T04:22:59+00:00
+
+## sessions
+id  table_id  customer_id  booking_id  party_size  started_at                 ends_at                    extended_count  ended_at                   end_reason  last_reminder  reminded_at                fair
+--  --------  -----------  ----------  ----------  -------------------------  -------------------------  --------------  -------------------------  ----------  -------------  -------------------------  ----
+1   T1        1                        2           2026-12-19T04:21:56+00:00  2026-12-19T05:24:56+00:00  1               2026-12-19T04:22:59+00:00  left                       2026-12-19T04:22:57+00:00  1   
+
+## bookings
+id  table_id  start_at                   hold_until                 status 
+--  --------  -------------------------  -------------------------  -------
+1   T1        2026-12-19T04:23:01+00:00  2026-12-19T04:24:01+00:00  no_show
