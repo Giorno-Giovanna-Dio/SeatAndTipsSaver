@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SeatSaver · Live presentation · Team 03</title>
+<meta name="description" content="Interactive presentation of SeatSaver: human-centered smart seating for cafés, plus a tip recommendation system.">
+<link rel="icon" href="assets/icons/image11.webp">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="slides.css">
+<script src="config.js"></script>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+</head>
+<body>
+<div id="viewport">
+  <div id="stage" data-theme="dark">
+    <div class="bgglow"></div>
+    <canvas id="gl"></canvas>
+    <div id="slides"></div>
+  </div>
+</div>
+
+<div id="chrome">
+  <button id="receiptsBtn" title="Receipts for this slide (R)">Receipts</button>
+  <button id="replayBtn" class="has" title="Play this slide again (P)">Replay</button>
+  <button id="prevBtn" aria-label="Previous slide">←</button>
+  <span class="count"></span>
+  <button id="nextBtn" aria-label="Next slide">→</button>
+  <button id="overviewBtn" title="All slides (O)">All slides</button>
+  <button id="helpBtn" title="Keyboard shortcuts (?)">?</button>
+</div>
+<div id="notes"></div>
+<div id="overview"><h3>All slides</h3><div class="grid"></div></div>
+<div id="drawer"><button class="close">Close</button><h3>Receipts</h3><p class="rcap">Proof for this slide, from final/proof in the repo.</p><div class="list"></div></div>
+<div id="help"><div class="card">
+  <h3>Keys</h3>
+  <dl>
+    <dt>→ / Space / Page Down</dt><dd>Next slide</dd>
+    <dt>← / Page Up</dt><dd>Previous slide</dd>
+    <dt>O or Esc</dt><dd>All slides</dd>
+    <dt>R</dt><dd>Receipts for this slide</dd>
+    <dt>N</dt><dd>Speaker notes on this screen</dd>
+    <dt>S</dt><dd>Speaker window (notes, timer, next slide)</dd>
+    <dt>F</dt><dd>Full screen</dd>
+    <dt>P</dt><dd>Replay this slide</dd>
+    <dt>B</dt><dd>Black screen</dd>
+    <dt>Home / End</dt><dd>First / last slide</dd>
+  </dl>
+</div></div>
+<div id="blackout"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

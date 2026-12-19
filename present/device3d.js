@@ -32,7 +32,7 @@ export class Device3D {
     const r = (this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true, powerPreference: "high-performance" }));
     r.outputColorSpace = THREE.SRGBColorSpace;
     r.toneMapping = THREE.ACESFilmicToneMapping;
-    r.toneMappingExposure = 1.05;
+    r.toneMappingExposure = 0.78;
     r.setClearColor(0x000000, 0);
     this.scene = new THREE.Scene();
     const pmrem = new THREE.PMREMGenerator(r);
@@ -255,8 +255,8 @@ export class Device3D {
       yaw = -0.95 + (still ? 0 : 0.28 * Math.sin(t * 0.45));
       explode = opts.explode != null ? opts.explode : smooth(t, 0.5, 2.1);
     } else {
-      // gentle entrance turn, then slow constant spin
-      yaw = -0.55 + (still ? 0 : t * 0.32) - 0.6 * (1 - smooth(t, 0, 1.6));
+      // one full turn every 12 s, then a gentle sway with the face and lens towards the audience
+      yaw = -0.45 + (still ? 0 : 0.4 * Math.sin(t * 0.55) + Math.PI * 2 * (Math.floor(t / 12) + smooth(t % 12, 0, 3.2)));
     }
     this.device.rotation.y = yaw + (opts.userYaw || 0);
     this.device.position.y = still ? 0 : Math.sin(t * 0.9) * 0.03;
@@ -289,6 +289,9 @@ export class Device3D {
       b.obj.position.set(Math.cos(a) * b.rad, b.y + Math.sin(t * 0.7 + b.spin) * 0.1, Math.sin(a) * b.rad);
       b.obj.rotation.set(b.spin + t * b.spinSp, b.spin * 0.7 + t * b.spinSp * 0.6, 0);
       b.obj.visible = opts.layout !== "explode";
+      // shrink beans away before they drift over the text on the left
+      const sx = (b.obj.getWorldPosition(this._v || (this._v = new THREE.Vector3())).project(cam).x + 1) * 960;
+      b.obj.scale.setScalar(clamp((sx - 1080) / 160, 0.001, 1));
     }
     this.renderer.render(this.scene, cam);
   }

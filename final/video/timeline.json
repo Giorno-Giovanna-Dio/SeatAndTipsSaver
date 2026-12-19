@@ -4,7 +4,7 @@
   1920,
   1080
  ],
- "total": 211.5,
+ "total": 235.5,
  "scenes": [
   {
    "id": "01-hook",
@@ -49,73 +49,87 @@
    "vo_len": 13.35
   },
   {
-   "id": "07-customer",
+   "id": "06b-system",
    "start": 72.5,
-   "end": 91.5,
+   "end": 83.0,
    "vo_start": 72.9,
+   "vo_len": 8.82
+  },
+  {
+   "id": "07-customer",
+   "start": 83.0,
+   "end": 102.0,
+   "vo_start": 83.4,
    "vo_len": 17.8
   },
   {
    "id": "08-staff",
-   "start": 91.5,
-   "end": 101.5,
-   "vo_start": 91.9,
+   "start": 102.0,
+   "end": 112.0,
+   "vo_start": 102.4,
    "vo_len": 8.63
   },
   {
    "id": "09-tips",
-   "start": 101.5,
-   "end": 122.5,
-   "vo_start": 101.9,
+   "start": 112.0,
+   "end": 133.0,
+   "vo_start": 112.4,
    "vo_len": 19.72
   },
   {
    "id": "10-nfc",
-   "start": 122.5,
-   "end": 139.5,
-   "vo_start": 122.9,
+   "start": 133.0,
+   "end": 150.0,
+   "vo_start": 133.4,
    "vo_len": 15.46
   },
   {
    "id": "11-app",
-   "start": 139.5,
-   "end": 148.5,
-   "vo_start": 139.9,
+   "start": 150.0,
+   "end": 159.0,
+   "vo_start": 150.4,
    "vo_len": 7.32
   },
   {
    "id": "12-reliable",
-   "start": 148.5,
-   "end": 163.5,
-   "vo_start": 148.9,
+   "start": 159.0,
+   "end": 174.0,
+   "vo_start": 159.4,
    "vo_len": 13.53
   },
   {
    "id": "13-results",
-   "start": 163.5,
-   "end": 186.5,
-   "vo_start": 163.9,
+   "start": 174.0,
+   "end": 197.0,
+   "vo_start": 174.4,
    "vo_len": 21.45
   },
   {
+   "id": "13b-proof",
+   "start": 197.0,
+   "end": 210.5,
+   "vo_start": 197.4,
+   "vo_len": 12.16
+  },
+  {
    "id": "14-vision",
-   "start": 186.5,
-   "end": 195.5,
-   "vo_start": 186.9,
+   "start": 210.5,
+   "end": 219.5,
+   "vo_start": 210.9,
    "vo_len": 7.5
   },
   {
    "id": "15-team",
-   "start": 195.5,
-   "end": 202.0,
-   "vo_start": 195.9,
+   "start": 219.5,
+   "end": 226.0,
+   "vo_start": 219.9,
    "vo_len": 5.26
   },
   {
    "id": "16-cta",
-   "start": 202.0,
-   "end": 211.5,
-   "vo_start": 202.4,
+   "start": 226.0,
+   "end": 235.5,
+   "vo_start": 226.4,
    "vo_len": 6.17
   }
  ]

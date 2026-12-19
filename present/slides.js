@@ -10,7 +10,7 @@ const prog = (t, a, b, e = easeInOut) => e(clamp((t - a) / (b - a)));
 const ic = (n, cls = "") => `<div class="ic ${cls}"><img src="assets/icons/${n}.webp" alt=""></div>`;
 const STATE_C = { free: "#3E8E41", occupied: "#B5532F", away: "#D49A2A", released: "#7A4A2A", reserved: "#4A6FA5" };
 const FOOT = `<div class="foot">SeatSaver · Team 03 · CSC9017 IoT Applications and Practice</div>`;
-const TEAM = [["楊子葶", "41447031S"], ["陳柔蓁", "41371125H"], ["鍾岳熹", "41370034H"], ["古立雄", "61447093S"]];
+const TEAM = [["楊子葶"], ["陳柔蓁"], ["鍾岳熹"], ["古立雄"]];
 const head = (k, t) => `<div class="kicker" data-in="0">${k}</div><h2 class="title" data-in="0.08">${t}</h2>`;
 const fmtSim = (s) => { s = Math.floor(s); return s >= 60 ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}` : `${s} s`; };
 
@@ -23,13 +23,13 @@ export function buildSlides(cfg) {
     notes: "SeatSaver is our smart seating system for cafés. One AI camera sees which tables are really in use, and a phone website and app show customers and staff live seats, check-in, booking and rewards. On top of that we built a tip recommendation system based on the service actually given. Today: the problem, how it works, the product, the tip system, our results, and what is next.",
     html: `
       <div class="abs t-copy">
-        <div class="kicker" data-in="0.1">CSC9017 IoT Applications and Practice · Final project · Team 03</div>
+        <div class="kicker" data-in="0.1">CSC9017 IoT Applications and Practice · Team 03</div>
         <h1 class="t-name" data-in="0.25">SeatSaver</h1>
         <p class="t-sub" data-in="0.45">Human-Centered Smart Seating for Cafés, plus a Tip Recommendation System</p>
         <p class="t-tag" data-in="0.6">Fair seats for everyone.</p>
         <div class="card t-team" data-in="0.8">
           <div class="kicker" style="font-size:17px">Team members</div>
-          <div class="t-grid">${TEAM.map(([n, id]) => `<div><span class="zh">${n}</span><i>${id}</i></div>`).join("")}</div>
+          <div class="t-grid">${TEAM.map(([n]) => `<div><span class="zh">${n}</span></div>`).join("")}</div>
         </div>
       </div>
       <div class="drag-zone abs" style="left:1000px;top:80px;width:880px;height:920px"></div>
@@ -329,7 +329,7 @@ export function buildSlides(cfg) {
     claims: ["app"],
     notes: "New since checkpoint 2: a native mobile app built with Expo. It uses the same API as the website, so a customer can use either. It opens from a QR code in Expo Go. If the café server is out of reach it shows clearly labelled demo data.",
     html: `${head("New for the final", "SeatSaver in your pocket: the Expo app")}
-      <div class="abs x-phones">${[["app-seatmap", "Seats"], ["app-mytable", "My table"], ["app-checkout", "Checkout and tip"], ["app-points", "Seat points"]]
+      <div class="abs x-phones">${[["expo-seats", "Live seats"], ["expo-mytable", "My table"], ["expo-checkout", "Checkout and tip"], ["expo-points", "Seat points"]]
         .map(([f, c], k) => `<figure data-in="${0.2 + k * 0.1}"><div class="phone"><img src="assets/${f}.webp" alt="SeatSaver app: ${c}"></div><figcaption class="phone-cap">${c}</figcaption></figure>`).join("")}</div>
       <div class="abs rows x-rows">${[["image12", "Same server, same data", "Talks to the FastAPI backend: live seats, check-in, booking, points, tips."],
         ["image16", "iOS and Android", "Built with Expo (React Native); opens from a QR code in Expo Go."],
@@ -429,12 +429,12 @@ export function buildSlides(cfg) {
         .map(([f, c], k) => `<figure data-in="${0.2 + k * 0.12}"><div class="frame"><img src="assets/${f}.webp" alt="${c}"></div><figcaption class="cap" style="text-align:center">${c}</figcaption></figure>`).join("")}</div>
       <div class="card abs rt-tl" data-in="0.5">
         <div class="rt-rail"><div class="rt-fill"></div></div>
-        ${TL.map(([tm, n, d, s], k) => `<div class="rt-pt" style="left:${60 + k * 520}px"><span class="rt-dot" style="background:${STATE_C[s]}"></span><b>${tm}</b><span>${n} · ${d}</span></div>`).join("")}
+        ${TL.map(([tm, n, d, s], k) => `<div class="rt-pt" style="left:${60 + k * 480}px"><span class="rt-dot" style="background:${STATE_C[s]}"></span><b>${tm}</b><span>${n} · ${d}</span></div>`).join("")}
         <p class="rt-meta">4 people (1 admin, 2 customers, 1 waiter) · each change reached the laptop within 2 s · both customers left a 5-star review · 6:38 of video recorded</p>
       </div>${FOOT}`,
     render(t, el) {
       const k = prog(t, 1.0, 4.2, (x) => x);
-      el.querySelector(".rt-fill").style.width = `${k * 1560}px`;
+      el.querySelector(".rt-fill").style.width = `${k * 1440}px`;
       el.querySelectorAll(".rt-pt").forEach((p, i) => { const on = k * 3 >= i - 0.001; p.classList.toggle("on", on); });
     },
   });
@@ -497,8 +497,8 @@ export function buildSlides(cfg) {
   // 26 --------------------------------------------------------------- receipts wall
   S.push({
     id: "receipts", title: "Receipts wall", section: "Market, status, next", theme: "dark", duration: 9,
-    notes: "Every claim in this talk has a receipt: a screenshot, a log excerpt or a test count, collected in final/proof. Click any card to open it.",
-    html: `${head("Receipts", "Every claim, with proof")}<div class="abs rw-grid"></div><p class="abs rw-empty muted"></p>`,
+    notes: "We ran our own claims again on one laptop. Green means proven, yellow means partly proven, grey needs the camera board. The re-run even found a bug in the waiter page, which we fixed. Click any card to open it.",
+    html: `${head("Receipts", "Every claim, checked for real")}<div class="abs rw-grid"></div><p class="abs rw-empty muted"></p>`,
     mount(el, ctx) { ctx.fillReceiptsWall(el); },
     render(t, el) { el.querySelectorAll(".rw-card").forEach((c, i) => { const k = prog(t, 0.3 + i * 0.05, 0.8 + i * 0.05, easeOut); c.style.opacity = k; c.style.transform = `translateY(${(1 - k) * 16}px)`; }); },
   });
@@ -610,7 +610,7 @@ function seatLogicSlide() {
             <path class="sl-e" data-e="3" d="M150,330 V 128"/><path class="sl-e" data-e="4" d="M640,330 C 720,280 720,180 640,130"/><path class="sl-e" data-e="5" d="M210,330 L 520,128"/>
           </g>
           <text x="375" y="62" class="sl-el" text-anchor="middle">person 5 s</text><text x="586" y="234" class="sl-el" text-anchor="end">nobody 30 s</text>
-          <text x="375" y="420" class="sl-el" text-anchor="middle">5 min, or 10 min with a bag</text><text x="164" y="234" class="sl-el">empty 10 s</text>
+          <text x="375" y="456" class="sl-el" text-anchor="middle">5 min, or 10 min with a bag</text><text x="164" y="234" class="sl-el">empty 10 s</text>
           <text x="726" y="236" class="sl-el" text-anchor="middle" transform="rotate(90 726 236)">comes back</text>
           ${[["free", "Free", 150, 80], ["occupied", "Occupied", 600, 80], ["away", "Away", 600, 380], ["released", "Released", 150, 380]]
             .map(([k, n, x, y]) => `<g class="sl-n" data-s="${k}" transform="translate(${x},${y})"><rect x="-100" y="-46" width="200" height="92" rx="22"/><circle cx="-64" cy="0" r="10" fill="${STATE_C[k]}"/><text x="-44" y="9">${n}</text></g>`).join("")}
@@ -767,7 +767,7 @@ function liveSlide(cfg) {
     _showOffline(el, why) {
       el.querySelector(".lv-status").className = "abs lv-status off";
       el.querySelector(".lv-text").textContent = "Offline · showing the recorded Nov 21 replay (sped up)";
-      el.querySelector(".lv-src").textContent = `Server not reachable (${why}). Set BACKEND_URL in present/config.js, or open with ?backend=http://host:8000. The server needs CORS_ORIGINS to include this page's address.`;
+      el.querySelector(".lv-src").textContent = "To go live, start the SeatSaver server on this laptop (steps in present/README.md).";
     },
     _drawLive(el, j, url) {
       el.querySelector(".lv-status").className = "abs lv-status on";

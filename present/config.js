@@ -25,28 +25,13 @@ window.PRESENT_CONFIG = {
     { id: "results-film",  scene: "13-results.html",  after: "roomtest",   title: "Does it work? (animation)",    duration: 23 },
   ],
 
-  // Receipts: present/data/receipts.json is a list of {id, claim, file, caption, slide?}.
-  // A slide shows a "Receipts" button when a receipt's `slide` equals the slide id, or the receipt id
-  // starts with one of the prefixes below. Refresh from final/proof with:  node present/tools/sync-receipts.mjs
-  RECEIPT_MATCH: {
-    hardware:    ["firmware", "hardware", "device"],
-    detection:   ["detect", "room-1", "room-2", "fps", "yolo"],
-    seatlogic:   ["seat-logic", "seatlogic", "timer", "state"],
-    reliability: ["offline", "buffer", "sd", "reliab"],
-    customers:   ["e2e", "phone", "customer", "booking", "points"],
-    app:         ["expo", "app"],
-    formula:     ["tip", "formula"],
-    nfc:         ["nfc"],
-    simresults:  ["sim", "tuning"],
-    roomtest:    ["room", "detlog"],
-    status:      ["backend", "pytest", "test"],
-  },
+  // Receipts: present/data/receipts.json, made by  python final/proof/scripts/publish_receipts.py
 
   // Links on the last slide ("" shows "link coming").
   LINKS: {
     github: "github.com/Giorno-Giovanna-Dio/SeatAndTipsSaver",
-    site: "",
-    app: "",
-    video: "",
+    site: "seatsaver-sigma.vercel.app",
+    app: "seatsaver-app.vercel.app",
+    video: "seatsaver-live.vercel.app/video",
   },
 };

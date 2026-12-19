@@ -1,19 +1,22 @@
-# Where we stopped (2026-12-19, paused when David had to leave)
+# Where we are (2026-12-19, evening)
 
-## Done and live
-- Slides: final/slides/Team03.pdf (submit this, due 12/20 23:59). Only "Concept video (link coming)" left on the last slide.
-- Landing page: https://seatsaver-sigma.vercel.app (Vercel project "seatsaver", deploy from landing/).
-- App (web): https://seatsaver-app.vercel.app (Vercel project "seatsaver-app", deploy from mobile/dist-web/).
-- App (Expo Go): EAS update on channel "preview" — https://expo.dev/accounts/david-the-creator/projects/seatsaver/updates/81b0255e-7758-4a16-adc3-fd7d62c4f45a
-- Video scenes rendered: S01–S05, S07–S10, S12–S16 in final/video/out/scenes/ (not in git; re-render with render/render.js). S06 = final/video/sample-scene.mp4.
-- Branch final-deliverables pushed to the fork (main not merged yet — ask David).
+## Hand in by 12/20 23:59
+1. `final/slides/Team03.pdf` (29 pages, keep this exact name).
+2. Concept video link: https://seatsaver-live.vercel.app/video  (file: `final/video/SeatSaver-concept-video.mp4`, subtitles: the `.srt` next to it).
 
-## Unfinished (helpers stopped mid-way)
-1. Presentation website present/ — stopped before index.html existed. Has config.js, device3d.js (three.js device), slides.js, styles.css, vendor/, media/. Next: finish index.html + slide engine, window.PRESENT render API, screenshots, then deploy to Vercel.
-2. Proof run final/proof/ — receipts.json has 23 receipts (17 PASS, 5 PARTIAL, 1 NOT_REPRODUCIBLE: detection fps needs the board). Missing: RECEIPTS.md table and terminal "cards" PNGs. Then add receipts to slides + presentation.
-3. Video: S11 (app scene, use final/app-screenshots/), then render the final video FROM the presentation site (David's choice: presentation is the backbone), mix vo/ + music, upload, put link in slides + landing.
+## Live
+- Presentation: https://seatsaver-live.vercel.app (arrow keys, S = speaker notes, ? = all keys). How to run offline: `present/README.md`.
+- Landing page: https://seatsaver-sigma.vercel.app
+- App: https://seatsaver-app.vercel.app, and Expo Go (EAS channel "preview").
 
-## Decisions David made
-- Presentation = arrow-key slides; video rendered from it; 3D device built in three.js (no model file).
-- Proof = live run on this Mac.
-- Leaked vapid key / db in repo: keep as is (class demo).
+## Left to do
+- 12/21: report written as a paper; practise the talk.
+- 12/25 23:55: PeerReview_03_41370034H.pdf and TeamEvaluation_03_41370034H.pdf.
+- Try the app on a real phone in Expo Go (only the web build is tested).
+- Ask David: merge `final-deliverables` into `main`?
+
+## Weak spots a professor could ask about (final/proof/RECEIPTS.md)
+- 5.2 frames/s: needs the board to show again; no saved log has this number.
+- Offline buffer on Oct 19: the server half is proven again; there is no saved log of the board half.
+- Room scan: the code runs, but found 0 tables in our small 640x360 clip.
+- Room-test video shows Away at 13:57:31 on screen; our slides use the event-log time 13:57:27.

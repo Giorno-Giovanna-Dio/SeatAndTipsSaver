@@ -91,3 +91,9 @@ Mount camera high → laptop runs **YOLO11n on ~15 frames** to find table + benc
 - Expo app (web, demo mode online): https://seatsaver-app.vercel.app
 - Expo Go update (scan QR in Expo Go): https://expo.dev/accounts/david-the-creator/projects/seatsaver/updates/81b0255e-7758-4a16-adc3-fd7d62c4f45a
 - Concept video: TBD
+
+## Added Dec 19 (evening)
+- Live presentation: https://seatsaver-live.vercel.app (32 slides, 13/13 automatic checks). Concept video: https://seatsaver-live.vercel.app/video (3:55).
+- Server tests now: 129 passed, 0 skipped (with OpenCV installed). Tip rehearsal 14/14 after fixing the waiter-pad table bug in website/app.js.
+- Proof re-run: 20 proven, 3 partly proven, 1 needs the board (final/proof/RECEIPTS.md).
+- Student IDs are only in the PDF slides and repo notes, not on the public websites or in the video.

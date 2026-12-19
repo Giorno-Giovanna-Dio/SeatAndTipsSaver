@@ -4,6 +4,7 @@
 04-device|Inside is a Realtek AMB82-mini board, with its own AI chip and a wide-angle camera. Mount it high, and one camera covers the whole table. No sensors on every seat.
 05-detect|The board finds people, bags and laptops on its own, about five times a second. You only count as seated after five seconds, so people walking past don't take a table.
 06-timers|Then simple timers keep it fair. If nobody is there for thirty seconds, the seat turns Away, not gone. Come back from the restroom, and it's still yours. Only after five minutes, or ten if you left a bag, is the table released.
+06b-system|Everything talks to one small server. The board finds it on the Wi-Fi by itself. The phone website, the mobile app and the staff view all read the same live seats.
 07-customer|Customers see a live map of every table. Scan the table's QR code to check in for two hours, and buy something to add an hour. A friendly reminder comes before time is up. Leave on time and earn seat points. No fines, ever. Book ahead, and we hold your table for ten minutes, until the camera sees you arrive.
 08-staff|Staff get their own view: the live camera, every table's state, and a Record button. They can free a table, end a session, or print QR cards.
 09-tips|One more thing: tips. Research shows service quality only weakly predicts tip size. So our Tip Recommendation System logs the real work. The waiter taps duty numbers, one to nine. Water, order, food, one refill, and a first visit after one minute? The formula suggests thirteen percent. Tipping is always optional.
@@ -11,6 +12,7 @@
 11-app|And now, SeatSaver is a mobile app too, built with Expo. The seat map, your table, booking and points, all in your pocket.
 12-reliable|If Wi-Fi drops, seat events wait on a memory card and replay later, with no duplicates. And privacy comes first: IDs stay on the board, only table states and times are stored, and video is saved only when staff press Record.
 13-results|Does it work? On November twenty-first, we tested a real outdoor table with four people. They sat down: Occupied. They left: Away, thirty seconds later. Five minutes on: Released. Eleven seconds later: Free. Every change reached the laptop within two seconds. And in seven hundred noisy simulation runs, not one seat was released by mistake.
+13b-proof|And we checked ourselves. We ran our claims again on one laptop: the seat logic, the simulations, one hundred and twenty-nine server tests, and a full customer visit. It even caught a bug, and we fixed it.
 14-vision|Next, we want to test many tables at once, run scored tests in a real room, and connect the NFC tap to tip suggestions.
 15-team|SeatSaver was built by Team 03, for IoT Applications and Practice at N T N U.
 16-cta|Try the app, visit our page, and explore the code on GitHub. SeatSaver. Fair seats for everyone.

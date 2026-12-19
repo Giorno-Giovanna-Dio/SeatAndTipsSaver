@@ -1,5 +1,5 @@
 $ python -m pytest -q   (in backend/, Python Python 3.14.7)
-Sat Dec 19 12:18:51 CST 2026
+Sat Dec 19 20:24:14 CST 2026
 ........................................................................ [ 55%]
 .........................................................                [100%]
 =============================== warnings summary ===============================
@@ -8,5 +8,5 @@ tests/test_accounts.py::test_create_account_then_log_in
     from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-129 passed, 1 warning in 24.20s
+129 passed, 1 warning in 13.31s
 exit code: 0

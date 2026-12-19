@@ -1,0 +1,31 @@
+# Receipts: what we claimed, and the proof
+
+Everything here was run again on one Mac on 2026-12-19. **20 proven, 3 partly proven, 1 needs the camera board.**
+"Slide" is the page number in `final/slides/Team03.pdf`. Raw output is in `logs/`, the scripts are in `scripts/`.
+
+| Slide | Claim | Result | What we saw | Proof |
+|---|---|---|---|---|
+| 10 | Seat timers: free -> occupied (5 s) -> away (30 s) -> released (5/10 min) -> free (10 s); restroom break keeps the seat | **Proven** | 35/35 seat-logic checks and the detection-log check pass, compiled with Apple clang on this Mac. | [open](../../final/proof/cards/seat-logic-tests.png) |
+| 22 | 700 noisy simulated runs, 0 wrong releases, accuracy 98.3-100% per scenario, leaving noticed ~30 s | **Proven** | Fresh run = tests/sim_results.json exactly: 700 runs, 0 wrong releases, leave->away 29.6-29.9 s (41.3 s with false detections). | [open](../../final/proof/cards/sim-700.png) |
+| 22 | Occupied-after 3 s let 59% of walk-pasts mark a table; 5 s -> 3% | **Proven** | Fresh sweep: 3 s -> 58.3% (repo file 58.7%), 5 s -> 3.0%. Small gap = Mac's C++ library makes slightly different random numbers. | [open](../../final/proof/cards/sim-sweep.png) |
+| 27 | Server rules (check-in, extend, reminders, booking, no-show, points, tips, replay, hashed passwords) are tested | **Proven** | 129 passed in 13 s (Python 3.14, fresh venv). | [open](../../final/proof/cards/backend-pytest.png) |
+| 13 | Live seat map follows the camera: Occupied / Away / Released / Free, no reload | **Proven** | Fake camera (scripts/fake_device.py) sent each state; the 390x844 phone map changed live each time (screens 01-05). | [open](../../final/proof/screens/02-map-T1-occupied.png) |
+| 13 | Scan table QR, sign up, check in for 120 min | **Proven** | /checkin?table=T2 -> account created -> countdown '120 min'. | [open](../../final/proof/screens/07-checkin-120min.png) |
+| 13 | Buy something to extend +60 min | **Proven** | Countdown 120 min -> 180 min after 'Buy and extend +60 min'. | [open](../../final/proof/screens/08-extended-plus60.png) |
+| 13 | Friendly reminder before time runs out | **Proven** | Short timers (3-min session): '2 minutes left' notification sent and shown on the phone. | [open](../../final/proof/rehearsal/phone/05-iphone-reminder.png) |
+| 14 | Leave on time: +10 points, +5 more after a reminder; table freed | **Proven** | Leave after the reminder gave 15 points (ledger: +10 'Left on time', +5 'Released after a reminder'); other phone saw T1 Free. | [open](../../final/proof/rehearsal/phone/07-iphone-points.png) |
+| 14 | Book ahead, table held 10 min, others see Reserved, no-shows released | **Proven** | Normal timers: hold_until - start = 10.0 min, other phone shows Reserved. No-show release proven in the short-timer rehearsal. | [open](../../final/proof/screens/13-booking-hold-10min.png) |
+| 18 | Waiter taps duty numbers 1-9; camera visit confirms the log | **Proven** | Duty pad has 9 keys; log '1 2 3 4' at T2 confirmed by a fake-camera visit. | [open](../../final/proof/screens/09-waiter-duties-1234.png) |
+| 19 | Example: water, order, food, one refill, fast first visit -> 10 + 1 + 2 = 13% | **Proven** | Server suggested 13% (options 10/13/15): '+1% extra effort (1 refill)', '+2% quick first visit'. | [open](../../final/proof/screens/11-checkout-tip-13.png) |
+| 18 | Tip workflow end to end incl. offline waiter log, flagged log, admin view | **Proven** | 14/14 pass. The first run found a real bug (after a QR scan, Save jumped the waiter pad back to the scanned table); we fixed it in website/app.js and ran it again. | [open](../../final/proof/cards/tip-rehearsal.png) |
+| 15 | Staff view (tables, camera, record) and admin tips page | **Proven** | Staff login works; admin tips page lists the checkout and waiter Mei (screens 15-16). | [open](../../final/proof/screens/16-admin-tips.png) |
+| 12 | microSD buffers seat events and replays them without duplicates | **Partly proven** | Server side proven: 3 old events stored as 'replay', the same 3 resent = 3 duplicates. The board's microSD part needs the board; no Oct 19 log is in the repo. | [open](../../final/proof/logs/e2e-proof.txt) |
+| 8 | Firmware compiles for AMB82-mini: 9.58 MB of 16 MB | **Proven** | arduino-cli 1.6.1 + AmebaPro2 4.1.0: 'Sketch uses 9580544 bytes (57%) ... Maximum is 16777216 bytes.' | [open](../../final/proof/cards/firmware-compile.png) |
+| 11 | Laptop runs YOLO11n on ~15 frames and finds table + benches | **Partly proven** | The scan code runs (15 frames, 0.44 s) but finds 0 tables on the 640x360 fisheye clip; not tested on the live 1080p stream. | [open](../../final/proof/cards/room-scan.png) |
+| 9 | YOLOv4-tiny on the NPU at 5.2 frames/s (65 ms) | **Needs the board** | Needs the AMB82-mini board; no serial log with fps=5.2 is in the repo. | none |
+| 9 | One anonymous ID per person; bags detected | **Proven** | Real board log, Nov 18: 19 anonymous person IDs, 1 ID break, a backpack seen for 16 s. | [open](../../tests/board-detection-log-2026-11-18.md) |
+| 23 | Nov 21 room test: Occupied -> Away ~30 s after leaving | **Partly proven** | Burned-in overlay: Occupied at 13:55:55, table empty by 13:57:02, Away at 13:57:31. 4 s later than FACTS times; Released/Free and the '2 s' delay are not in this 2-min clip. | [open](../../final/proof/frames/room-4-away-135731.png) |
+| 24 | Lesson: zone too small, backpack on the bench missed | **Proven** | 13:57:02 frame: people gone, backpack still on the bench, outside the T1 box. | [open](../../final/proof/frames/room-3-left-still-occupied.png) |
+| 20 | NFC sticker tap opens the waiter page with T1 filled in (iPhone) | **Proven** | Frames at 1.5 s / 4.5 s / 10.5 s: phone on the sticker -> link pops up -> waiter page with T1 and duties 1-9. | [open](../../final/proof/frames/nfc-3-waiter-page-T1.png) |
+| 16 | Expo app: live seats, check-in, extend, booking, tip and points on the same server | **Proven** | 10/10 end-to-end checks on the web build against the live server. Not yet tested on a real phone. | [open](../../final/app-screenshots/05-my-table.png) |
+| 22 | Tuning charts behind the 5 s / 5 min choice | **Proven** | Charts in the repo; numbers re-made by the fresh sweep (sim-tuning). | [open](../../docs/charts/tuning-occupied.png) |

@@ -3,7 +3,7 @@
    Leave a link as "#" and its buttons show "Coming soon".
    ============================================================ */
 const LINKS = {
-  video: "#",   // concept video URL (e.g. YouTube)
+  video: "https://seatsaver-live.vercel.app/video",   // concept video URL (e.g. YouTube)
   app: "https://seatsaver-app.vercel.app",     // web version of the Expo app (demo mode online)
   github: "https://github.com/Giorno-Giovanna-Dio/SeatAndTipsSaver",
   nfcDemo: "https://stupendous-douhua-9b0ade.netlify.app/",

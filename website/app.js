@@ -11,7 +11,7 @@ let me = null;
 let lastNoteId = Number(localGet("lastNoteId") || 0);
 let timer = null;
 let nfcState = { tableId: null, uid: "", source: "none" };
-let waiterSeedTableConsumed = false;
+let waiterSeedHref = null;
 let menuItems = [];
 let orderQuantities = {};
 let checkoutRefresh = false;
@@ -1325,9 +1325,10 @@ async function viewWaiter() {
   const incoming = params();
   const qt = incoming.table;
   if (incoming.link) sessionSet("waiterTableLink", incoming.link);
-  if (qt) {
+  // Use the table in the link once per link. Redraws (after Save, live updates) must keep the waiter's own choice.
+  if (qt && waiterSeedHref !== location.href) {
     waiterPick = { table: qt, duties: [] };
-    waiterSeedTableConsumed = true;
+    waiterSeedHref = location.href;
     if (incoming.link) history.replaceState(null, "", "#/waiter");
   }
   if (!waiterToken()) return viewWaiterLogin();

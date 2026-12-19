@@ -1,0 +1,243 @@
+1
+00:00:00,400 --> 00:00:02,616
+You finally find a seat in a busy café.
+
+2
+00:00:02,656 --> 00:00:05,625
+But there's a bag on it, a laptop, and nobody there.
+
+3
+00:00:05,665 --> 00:00:08,750
+Are they coming back in a minute, or gone for an hour?
+
+4
+00:00:10,400 --> 00:00:13,081
+Café seats are shared, but nobody can see them.
+
+5
+00:00:13,121 --> 00:00:14,933
+A bag can hold a seat for hours.
+
+6
+00:00:14,973 --> 00:00:17,307
+A restroom break looks just like leaving.
+
+7
+00:00:17,347 --> 00:00:20,260
+And you walk in with no idea which tables are free.
+
+8
+00:00:21,899 --> 00:00:25,380
+Meet SeatSaver: human-centered smart seating for cafés.
+
+9
+00:00:25,420 --> 00:00:29,605
+One small AI camera, a live seat map on every phone, and one goal.
+
+10
+00:00:29,645 --> 00:00:32,229
+Fair seats for everyone, with no nagging.
+
+11
+00:00:33,899 --> 00:00:38,968
+Inside is a Realtek AMB82-mini board, with its own AI chip and a wide-angle camera.
+
+12
+00:00:39,008 --> 00:00:42,231
+Mount it high, and one camera covers the whole table.
+
+13
+00:00:42,271 --> 00:00:43,769
+No sensors on every seat.
+
+14
+00:00:45,399 --> 00:00:50,123
+The board finds people, bags and laptops on its own, about five times a second.
+
+15
+00:00:50,163 --> 00:00:55,370
+You only count as seated after five seconds, so people walking past don't take a table.
+
+16
+00:00:57,000 --> 00:00:58,867
+Then simple timers keep it fair.
+
+17
+00:00:58,907 --> 00:01:02,979
+If nobody is there for thirty seconds, the seat turns Away, not gone.
+
+18
+00:01:03,019 --> 00:01:05,959
+Come back from the restroom, and it's still yours.
+
+19
+00:01:05,999 --> 00:01:10,309
+Only after five minutes, or ten if you left a bag, is the table released.
+
+20
+00:01:12,900 --> 00:01:14,886
+Everything talks to one small server.
+
+21
+00:01:14,926 --> 00:01:17,187
+The board finds it on the Wi-Fi by itself.
+
+22
+00:01:17,227 --> 00:01:21,680
+The phone website, the mobile app and the staff view all read the same live seats.
+
+23
+00:01:23,400 --> 00:01:25,702
+Customers see a live map of every table.
+
+24
+00:01:25,742 --> 00:01:30,679
+Scan the table's QR code to check in for two hours, and buy something to add an hour.
+
+25
+00:01:30,719 --> 00:01:33,255
+A friendly reminder comes before time is up.
+
+26
+00:01:33,295 --> 00:01:35,304
+Leave on time and earn seat points.
+
+27
+00:01:35,344 --> 00:01:36,183
+No fines, ever.
+
+28
+00:01:36,223 --> 00:01:41,159
+Book ahead, and we hold your table for ten minutes, until the camera sees you arrive.
+
+29
+00:01:42,400 --> 00:01:47,537
+Staff get their own view: the live camera, every table's state, and a Record button.
+
+30
+00:01:47,578 --> 00:01:50,989
+They can free a table, end a session, or print QR cards.
+
+31
+00:01:52,400 --> 00:01:53,704
+One more thing: tips.
+
+32
+00:01:53,744 --> 00:01:57,610
+Research shows service quality only weakly predicts tip size.
+
+33
+00:01:57,650 --> 00:02:00,939
+So our Tip Recommendation System logs the real work.
+
+34
+00:02:00,979 --> 00:02:03,628
+The waiter taps duty numbers, one to nine.
+
+35
+00:02:03,668 --> 00:02:07,918
+Water, order, food, one refill, and a first visit after one minute?
+
+36
+00:02:07,958 --> 00:02:10,351
+The formula suggests thirteen percent.
+
+37
+00:02:10,391 --> 00:02:12,080
+Tipping is always optional.
+
+38
+00:02:13,400 --> 00:02:17,268
+Our first idea was for the camera to spot the waiter's orange shirt.
+
+39
+00:02:17,308 --> 00:02:21,635
+In the room test, the waiter wore no orange shirt, so nothing was confirmed.
+
+40
+00:02:21,675 --> 00:02:24,682
+So we built version two: an NFC sticker on the table.
+
+41
+00:02:24,722 --> 00:02:28,820
+Tap a phone, and the waiter page opens with the table already filled in.
+
+42
+00:02:30,400 --> 00:02:33,747
+And now, SeatSaver is a mobile app too, built with Expo.
+
+43
+00:02:33,787 --> 00:02:37,680
+The seat map, your table, booking and points, all in your pocket.
+
+44
+00:02:39,400 --> 00:02:44,638
+If Wi-Fi drops, seat events wait on a memory card and replay later, with no duplicates.
+
+45
+00:02:44,678 --> 00:02:52,890
+And privacy comes first: IDs stay on the board, only table states and times are stored, and video is saved only when staff press Record.
+
+46
+00:02:54,400 --> 00:02:55,194
+Does it work?
+
+47
+00:02:55,234 --> 00:02:59,947
+On November twenty-first, we tested a real outdoor table with four people.
+
+48
+00:02:59,987 --> 00:03:01,488
+They sat down: Occupied.
+
+49
+00:03:01,528 --> 00:03:03,929
+They left: Away, thirty seconds later.
+
+50
+00:03:03,969 --> 00:03:05,598
+Five minutes on: Released.
+
+51
+00:03:05,638 --> 00:03:07,332
+Eleven seconds later: Free.
+
+52
+00:03:07,372 --> 00:03:10,608
+Every change reached the laptop within two seconds.
+
+53
+00:03:10,648 --> 00:03:15,810
+And in seven hundred noisy simulation runs, not one seat was released by mistake.
+
+54
+00:03:17,400 --> 00:03:18,857
+And we checked ourselves.
+
+55
+00:03:18,897 --> 00:03:27,243
+We ran our claims again on one laptop: the seat logic, the simulations, one hundred and twenty-nine server tests, and a full customer visit.
+
+56
+00:03:27,283 --> 00:03:29,520
+It even caught a bug, and we fixed it.
+
+57
+00:03:30,900 --> 00:03:38,360
+Next, we want to test many tables at once, run scored tests in a real room, and connect the NFC tap to tip suggestions.
+
+58
+00:03:39,900 --> 00:03:45,120
+SeatSaver was built by Team 03, for IoT Applications and Practice at N T N U.
+
+59
+00:03:46,400 --> 00:03:50,298
+Try the app, visit our page, and explore the code on GitHub.
+
+60
+00:03:50,338 --> 00:03:50,954
+SeatSaver.
+
+61
+00:03:50,994 --> 00:03:52,530
+Fair seats for everyone.

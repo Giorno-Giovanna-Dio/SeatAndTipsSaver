@@ -1,5 +1,5 @@
 $ python tests/rehearsal/tip_rehearsal.py http://127.0.0.1:8010
-Sat Dec 19 12:24:46 CST 2026
+Sat Dec 19 20:24:15 CST 2026
 PASS staff added waiter Mei
 PASS customer checked in at T3
 PASS waiter scanning a table QR gets the duty pad with that table
@@ -11,11 +11,11 @@ PASS queued log sent after reconnect
 waiting 70 s for the 1-minute match window to pass...
 PASS log with no visit is flagged on the waiter page
 PASS admin sees suggestion and flagged log
-FAIL checkout shows Mei and duties in words
-PASS thank-you shows the tip (suggested 12%, chose 15%)
+PASS checkout shows Mei and duties in words
+PASS thank-you shows the tip (suggested 13%, chose 15%)
 PASS admin: checkout and review listed, waiter card has tips
 PASS no page errors
-13/14 checks passed
+14/14 checks passed
 exit code: 0
-Sat Dec 19 12:26:12 CST 2026
-DB: /var/folders/p_/cl08gvrx7k7g9pyszsc95gy40000gn/T/tmp.ytTgtRtdek/rehearsal.db
+Sat Dec 19 20:25:41 CST 2026
+DB: /var/folders/p_/cl08gvrx7k7g9pyszsc95gy40000gn/T/tmp.CBQaGR553d/rehearsal.db

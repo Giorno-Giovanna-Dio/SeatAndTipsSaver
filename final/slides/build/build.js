@@ -626,14 +626,31 @@ const exists = (p) => fs.existsSync(p);
     notes(s, "We are honest about what is proven. The camera, timers, website, offline buffer and the NFC tap were tested for real. Booking, points, the tip formula and the app were tested in simulation and rehearsal scripts. Next: a multi-table test, wiring NFC into tip matching, and a pilot at a real café.");
   }
 
-  // ===== 28. Thank you =====
+  // ===== 28. Receipts =====
+  {
+    const s = slide("CONTENT", "Receipts", "We ran our own claims again", "Market, status, next");
+    const shots = [["proof-sim.png", "700 simulated runs: 0 wrong releases"], ["proof-tests.png", "129 server tests pass"], ["proof-tips.png", "Tip system, start to finish: 14/14"], ["proof-firmware.png", "Firmware compiles: 9.58 of 16 MB"]];
+    shots.forEach(([f, c], i) => {
+      const x = M + (i % 2) * 3.95, y = 1.8 + Math.floor(i / 2) * 2.45;
+      s.addImage({ path: path.join(__dirname, f), x, y, w: 3.75, h: 1.95, altText: c });
+      T(s, c, { x, y: y + 2.0, w: 3.75, h: 0.3, fontSize: 12, color: HEX.muted });
+    });
+    [["20", "proven", HEX.free], ["3", "partly proven", HEX.away], ["1", "needs the camera board", HEX.muted]].forEach(([n, t, c], i) => {
+      T(s, [{ text: n, options: { fontSize: 44, bold: true, color: c, fontFace: "Cambria" } }, { text: "  " + t, options: { fontSize: 17, bold: true } }], { x: 8.75, y: 1.75 + i * 0.85, w: 3.9, h: 0.75, valign: "middle" });
+    });
+    card(s, 8.75, 4.45, 3.95, 1.95);
+    T(s, "The re-run caught a real bug: after a QR scan, Save moved the waiter back to the wrong table. We fixed it and the test now passes.", { x: 8.98, y: 4.55, w: 3.5, h: 1.75, fontSize: 15, valign: "middle" });
+    notes(s, "We did not want to only claim things, so on December 19 we ran our own claims again on one laptop. Twenty are proven. Three are partly proven: the offline buffer, because its microSD part needs the board; the room scan, which found no table in our old low-resolution clip; and the room-test video, which shows only part of the timeline. The detection speed needs the camera board to run again. The re-run also found a bug in the waiter page, and we fixed it. The full list is in final/proof/RECEIPTS.md.");
+  }
+
+  // ===== 29. Thank you =====
   {
     const s = slide("DARK", "", "", "Market, status, next");
     T(s, "Thank you", { x: M, y: 1.3, w: 7.5, h: 1.2, fontSize: 60, bold: true, color: "FFFFFF", fontFace: "Cambria" });
     T(s, "Questions welcome.", { x: M, y: 2.5, w: 7, h: 0.5, fontSize: 22, italic: true, color: HEX.copperLight, fontFace: "Cambria" });
-    const links = [["Website", LINKS.site], ["Expo app", LINKS.app], ["Concept video", LINKS.video], ["Code", LINKS.github]];
+    const links = [["Website", LINKS.site], ["Live slides", LINKS.live], ["Expo app", LINKS.app], ["Concept video", LINKS.video], ["Code", LINKS.github]];
     links.forEach(([k, v], i) => {
-      T(s, [{ text: k + "   ", options: { bold: true, color: HEX.copperLight } }, { text: v, options: { color: "FFFFFF" } }], { x: M, y: 3.5 + i * 0.5, w: 8, h: 0.42, fontSize: 16 });
+      T(s, [{ text: k + "   ", options: { bold: true, color: HEX.copperLight } }, { text: v, options: { color: "FFFFFF" } }], { x: M, y: 3.4 + i * 0.5, w: 8, h: 0.42, fontSize: 16 });
     });
     T(s, "Team 03 · 楊子葶 · 陳柔蓁 · 鍾岳熹 · 古立雄", { x: M, y: 6.3, w: 8.5, h: 0.4, fontSize: 15, color: HEX.creamText, fontFace: "Heiti TC" });
     img(s, A("image10.png"), 9.2, 1.0, 3.4, 5.4, { alt: "SeatSaver device" });
