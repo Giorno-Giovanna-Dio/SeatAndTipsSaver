@@ -179,35 +179,35 @@ If Wi-Fi drops, seat events wait on a memory card and replay later, with no dupl
 And privacy comes first: IDs stay on the board, only table states and times are stored, and video is saved only when staff press Record.
 
 46
-00:02:54,400 --> 00:02:55,194
+00:02:54,400 --> 00:02:55,200
 Does it work?
 
 47
-00:02:55,234 --> 00:02:59,947
+00:02:55,240 --> 00:02:59,983
 On November twenty-first, we tested a real outdoor table with four people.
 
 48
-00:02:59,987 --> 00:03:01,488
+00:03:00,023 --> 00:03:01,535
 They sat down: Occupied.
 
 49
-00:03:01,528 --> 00:03:03,929
+00:03:01,575 --> 00:03:03,991
 They left: Away, thirty seconds later.
 
 50
-00:03:03,969 --> 00:03:05,598
+00:03:04,031 --> 00:03:05,672
 Five minutes on: Released.
 
 51
-00:03:05,638 --> 00:03:07,332
+00:03:05,712 --> 00:03:07,417
 Eleven seconds later: Free.
 
 52
-00:03:07,372 --> 00:03:10,608
-Every change reached the laptop within two seconds.
+00:03:07,457 --> 00:03:10,843
+In the room, the timers ran just as we designed them.
 
 53
-00:03:10,648 --> 00:03:15,810
+00:03:10,883 --> 00:03:16,079
 And in seven hundred noisy simulation runs, not one seat was released by mistake.
 
 54

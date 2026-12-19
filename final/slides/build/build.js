@@ -344,7 +344,7 @@ const exists = (p) => fs.existsSync(p);
   {
     const s = slide("CONTENT", "Reliability and privacy", "Keeps working when the network doesn't", "How it works");
     const t = [["image34.png", "Finds the server itself", "The board connects to whichever laptop runs SeatSaver on the same Wi-Fi; no IP to type."],
-      ["image7.png", "Offline buffer", "Seat events wait on the microSD and are sent on reconnect, without duplicates. Proven Oct 19: 3 events kept through a restart."],
+      ["image7.png", "Offline buffer", "Seat events wait on the microSD and are sent on reconnect, without duplicates. Tested Oct 19: 3 events kept through a restart."],
       ["image46.png", "Detection never waits", "Wi-Fi runs in a background task, so a slow network can't freeze seat tracking."],
       ["image33.png", "Phones on any network", "A fixed https address (Tailscale Funnel) for customers on mobile data. Staff login and video stay local."]];
     t.forEach(([ic, h, b], i) => {
@@ -355,9 +355,9 @@ const exists = (p) => fs.existsSync(p);
     });
     s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: M, y: 5.45, w: W - 2 * M, h: 1.15, rectRadius: 0.08, fill: { color: HEX.esp }, line: { color: HEX.esp } });
     icon(s, "image41.png", M + 0.3, 5.7, 0.65);
-    T(s, [{ text: "Privacy by design: ", options: { bold: true, color: HEX.copperLight } }, { text: "IDs are anonymous and stay on the board. Only table states, counts and times are stored; video is saved only when staff press Record.", options: { color: "FFFFFF" } }],
+    T(s, [{ text: "Privacy by design: ", options: { bold: true, color: HEX.copperLight } }, { text: "IDs are anonymous. From the camera, only table states, counts and times are stored; video is saved only when staff press Record.", options: { color: "FFFFFF" } }],
       { x: M + 1.2, y: 5.55, w: W - 2 * M - 1.5, h: 0.95, fontSize: 16, valign: "middle" });
-    notes(s, "Café Wi-Fi is unreliable, so the board buffers events on microSD and replays them without duplicates; we proved this on October 19. Privacy: no faces or images are stored, only table states and times.");
+    notes(s, "Café Wi-Fi is unreliable, so the board buffers events on microSD and replays them without duplicates; we tested this on October 19. Privacy: the system never recognizes faces. From the camera we store only table states and times; video is saved only when staff press Record. By default the laptop also looks at live frames for the orange-shirt check and throws them away.");
   }
 
   // ===== 13. Customers =====
@@ -418,7 +418,7 @@ const exists = (p) => fs.existsSync(p);
     T(s, "WHY", { x: M + 0.35, y: 2.1, w: 3, h: 0.3, fontSize: 12, bold: true, color: HEX.copperLight, charSpacing: 3 });
     T(s, "Service quality only weakly predicts how much people tip.", { x: M + 0.35, y: 2.5, w: 5.2, h: 1.3, fontSize: 24, bold: true, color: "FFFFFF", fontFace: "Cambria" });
     T(s, "A meta-analysis of the service–tipping relationship found only a small link between service ratings and tip size (Lynn & McCall, 2000). So tips can reward the wrong things. SeatSaver already watches the tables, so it can log real effort instead.", { x: M + 0.35, y: 3.95, w: 5.2, h: 2.2, fontSize: 15, color: HEX.creamText });
-    const ins = [["image40.png", "Duty numbers", "Waiters tap 1–9 on their phone instead of typing."], ["image34.png", "Verified visit", "An NFC tap (v2) or the camera (v1) proves the waiter was at the table."],
+    const ins = [["image40.png", "Duty numbers", "Waiters tap 1–9 on their phone instead of typing."], ["image34.png", "Verified visit", "The camera (v1) checks that a waiter was at the table; an NFC tap (v2) is next."],
       ["image49.png", "Suggested tip", "Customer sees who served them, what was done, and a tip %."], ["image50.png", "Learning", "Stars, tags, a comment and the tip itself teach the formula."]];
     iconRows(s, ins, 6.95, 1.9, W - M - 6.95, 1.15);
     notes(s, "Research shows service quality only weakly predicts tips. Our system gives customers facts instead: who served them, what they did, verified by a tap or the camera, and a suggested tip.");
@@ -519,14 +519,14 @@ const exists = (p) => fs.existsSync(p);
       valAxisMinVal: 95, valAxisMaxVal: 100, valAxisLabelFontSize: 11, catAxisLabelFontSize: 13, valAxisLabelColor: HEX.muted, catAxisLabelColor: HEX.ink, valAxisLabelFontFace: "+mn-lt", catAxisLabelFontFace: "+mn-lt",
       valGridLine: { color: HEX.line, size: 0.5 }, catGridLine: { style: "none" }, showLegend: false, showTitle: true, title: "State accuracy by scenario (%)", titleFontSize: 14, titleColor: HEX.ink, titleFontFace: "+mn-lt", catAxisOrientation: "maxMin", barGapWidthPct: 60,
     });
-    const st = [["700", "simulated runs", "100 per scenario, with 15% missed detections, jitter and false boxes"], ["0", "wrong releases", "no seat was released while someone still had it"], ["~30 s", "to notice leaving", "from the person leaving to the table showing Away"]];
+    const st = [["700", "simulated runs", "100 per scenario, with missed detections, jitter and false boxes"], ["0", "wrong releases", "no seat was released while someone still had it"], ["~30 s", "to notice leaving", "from the person leaving to the table showing Away"]];
     st.forEach(([big, u, b], i) => {
       const y = 1.85 + i * 1.55;
       T(s, [{ text: big + " ", options: { fontSize: 38, bold: true, color: HEX.copper, fontFace: "Cambria" } }, { text: u, options: { fontSize: 17, bold: true } }], { x: 8.6, y, w: 4.2, h: 0.7, valign: "bottom" });
       T(s, b, { x: 8.6, y: y + 0.72, w: 4.1, h: 0.7, fontSize: 13, color: HEX.muted });
     });
     T(s, "Tuning: occupied-after 3 s let 59% of walk-pasts mark a table; 5 s cut it to 3%.", { x: 8.6, y: 6.3, w: 4.2, h: 0.5, fontSize: 12, italic: true, color: HEX.muted });
-    notes(s, "Before the real room, we ran the real seat logic on 700 noisy simulated runs. Accuracy stayed above 98 percent in every scenario, even with lights dimmed, and no seat was ever wrongly released. The simulation also told us to raise the occupied delay from 3 to 5 seconds.");
+    notes(s, "Before the real room, we ran the real seat logic on 700 noisy simulated runs. Accuracy stayed above 98 percent in every scenario, even with lights dimmed, and no seat was wrongly released in these seven scenarios. In a later, harder test with trips of 1 to 10 minutes, guests who left a bag always kept the table, but 51 percent of guests who left nothing lost it, so they should check in by QR to get the full 10 minutes. The simulation also told us to raise the occupied delay from 3 to 5 seconds.");
   }
 
   // ===== 23. Room test =====
@@ -596,7 +596,7 @@ const exists = (p) => fs.existsSync(p);
   // ===== 26. Timeline =====
   {
     const s = slide("CONTENT", "Timeline", "From survey to working system in one semester", "Market, status, next");
-    const ev = [["Oct 5", "Survey of related projects"], ["Oct 14", "Firmware compiles; 700-run simulation"], ["Oct 19", "Offline buffer proven"], ["Nov 2", "Checkpoint 1: prototype"],
+    const ev = [["Oct 5", "Survey of related projects"], ["Oct 14", "Firmware compiles; 700-run simulation"], ["Oct 19", "Offline buffer tested"], ["Nov 2", "Checkpoint 1: prototype"],
       ["Nov 5", "Tip system added"], ["Nov 21", "Real room test at T1"], ["Nov 23", "Checkpoint 2"], ["Dec", "NFC sticker tap tested"], ["Dec 21", "Expo app, website, concept video"]];
     const x0 = M + 0.2, x1 = W - M - 0.2, y = 3.75, step = (x1 - x0) / (ev.length - 1);
     s.addShape(pres.shapes.LINE, { x: x0, y, w: x1 - x0, h: 0, line: { color: HEX.copper, width: 2.5 } });
@@ -612,8 +612,8 @@ const exists = (p) => fs.existsSync(p);
 
   // ===== 27. Status & next =====
   {
-    const s = slide("CONTENT", "Status and next steps", "What is proven, and what comes next", "Market, status, next");
-    const cols = [["Tested in a real room", HEX.free, ["Camera detection and seat timers", "Website and staff view", "Offline buffer (microSD)", "NFC sticker tap (iPhone)"]],
+    const s = slide("CONTENT", "Status and next steps", "What is tested, and what comes next", "Market, status, next");
+    const cols = [["Tested with real hardware", HEX.free, ["Camera detection and seat timers", "Website and staff view", "Offline buffer (microSD)", "NFC sticker tap (iPhone)"]],
       ["Built, tested in simulation", HEX.away, ["Booking and holds", "Seat points and streaks", "Tip formula and checkout", "Expo app on the same API"]],
       ["Next", HEX.copper, ["Multi-table room test, scored runs", "Send NFC taps to the server's tip matching", "Signed tag links that can't be copied", "Pilot at one or two real cafés"]]];
     cols.forEach(([h, c, items], i) => {
@@ -623,7 +623,7 @@ const exists = (p) => fs.existsSync(p);
       T(s, h, { x: x + 0.75, y: 2.08, w: w - 0.95, h: 0.45, fontSize: 17, bold: true, fontFace: "Cambria" });
       T(s, items.map((t, j) => ({ text: t, options: { bullet: true, breakLine: j < items.length - 1 } })), { x: x + 0.3, y: 2.75, w: w - 0.55, h: 2.6, fontSize: 15, paraSpaceAfter: 10 });
     });
-    notes(s, "We are honest about what is proven. The camera, timers, website, offline buffer and the NFC tap were tested for real. Booking, points, the tip formula and the app were tested in simulation and rehearsal scripts. Next: a multi-table test, wiring NFC into tip matching, and a pilot at a real café.");
+    notes(s, "We are honest about what is tested. The camera, timers, website, offline buffer and the NFC tap were tested for real. Booking, points, the tip formula and the app were tested in simulation and rehearsal scripts. Next: a multi-table test, wiring NFC into tip matching, and a pilot at a real café.");
   }
 
   // ===== 28. Receipts =====

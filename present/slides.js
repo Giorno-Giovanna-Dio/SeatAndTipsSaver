@@ -250,7 +250,7 @@ export function buildSlides(cfg) {
   S.push({
     id: "reliability", title: "Reliability and privacy", section: "How it works", theme: "light", duration: 10,
     claims: ["reliability"],
-    notes: "Café Wi-Fi is unreliable, so the board buffers events on microSD and replays them without duplicates; we proved this on October 19 with 3 events kept through a restart. The little animation shows it: Wi-Fi drops, events wait on the card, Wi-Fi comes back, they are sent once. Privacy: no faces or images are stored, only table states and times.",
+    notes: "Café Wi-Fi is unreliable, so the board buffers events on microSD and replays them without duplicates; we tested this on October 19 with 3 events kept through a restart. The little animation shows it: Wi-Fi drops, events wait on the card, Wi-Fi comes back, they are sent once. Privacy: the system never recognizes faces. From the camera we store only table states and times; video is saved only when staff press Record. By default the laptop also looks at live frames for the orange-shirt check and throws them away.",
     html: `${head("Reliability and privacy", "Keeps working when the network doesn't")}
       <div class="abs rl-grid">
         ${[["image34", "Finds the server itself", "The board connects to whichever laptop runs SeatSaver on the same Wi-Fi; no IP to type."],
@@ -259,8 +259,8 @@ export function buildSlides(cfg) {
           .map(([i, h, p], k) => `<div class="card rl-card" data-in="${0.2 + k * 0.12}">${ic(i, "sm")}<div><h4>${h}</h4><p>${p}</p></div></div>`).join("")}
       </div>
       <div class="card abs rl-demo" data-in="0.3">
-        <div class="row" style="align-items:center;gap:18px">${ic("image7", "sm")}<div><h4>Offline buffer</h4><p class="muted" style="font-size:21px">Proven Oct 19: 3 events kept through a restart, sent without duplicates.</p></div></div>
-        <svg viewBox="0 0 760 290" class="rl-svg">
+        <div class="row" style="align-items:center;gap:18px">${ic("image7", "sm")}<div><h4>Offline buffer</h4><p class="muted" style="font-size:21px">Tested Oct 19: 3 events kept through a restart, sent without duplicates.</p></div></div>
+        <svg viewBox="0 0 760 290" class="rl-svg" style="overflow:visible">
           <rect x="20" y="60" width="170" height="110" rx="18" fill="#F1E6DA"/><text x="105" y="108" text-anchor="middle" class="rl-t">Camera</text><text x="105" y="138" text-anchor="middle" class="rl-s">board</text>
           <rect x="570" y="60" width="170" height="110" rx="18" fill="#231812"/><text x="655" y="108" text-anchor="middle" class="rl-t" fill="#fff">Server</text><text x="655" y="138" text-anchor="middle" class="rl-s" fill="#E0A57A">laptop</text>
           <line x1="200" y1="115" x2="560" y2="115" class="rl-link" stroke-width="5" stroke-dasharray="14 10"/>
@@ -270,7 +270,7 @@ export function buildSlides(cfg) {
           <text x="655" y="200" text-anchor="middle" class="rl-got">received: 0</text>
         </svg>
       </div>
-      <div class="card esp abs rl-priv" data-in="0.7">${ic("image41", "sm")}<p><b style="color:#E0A57A">Privacy by design:</b> IDs are anonymous and stay on the board. Only table states, counts and times are stored; video is saved only when staff press Record.</p></div>${FOOT}`,
+      <div class="card esp abs rl-priv" data-in="0.7">${ic("image41", "sm")}<p><b style="color:#E0A57A">Privacy by design:</b> IDs are anonymous. From the camera, only table states, counts and times are stored; video is saved only when staff press Record.</p></div>${FOOT}`,
     render(t, el) {
       // 9 s loop: 0-1 online; 1 Wi-Fi drops; events at 1.6, 2.6, 3.6 queue; 5.0 back; replay 5.2-6.6; hold
       const T = t % 9;
@@ -347,7 +347,7 @@ export function buildSlides(cfg) {
       <div class="card esp abs tw-why" data-in="0.2"><div class="kicker" style="color:#E0A57A">Why</div>
         <h3>Service quality only weakly predicts how much people tip.</h3>
         <p>A meta-analysis of the service and tipping relationship found only a small link between service ratings and tip size (Lynn &amp; McCall, 2000). So tips can reward the wrong things. SeatSaver already watches the tables, so it can log real effort instead.</p></div>
-      <div class="abs rows tw-rows">${[["image40", "Duty numbers", "Waiters tap 1–9 on their phone instead of typing."], ["image34", "Verified visit", "An NFC tap (v2) or the camera (v1) proves the waiter was at the table."],
+      <div class="abs rows tw-rows">${[["image40", "Duty numbers", "Waiters tap 1–9 on their phone instead of typing."], ["image34", "Verified visit", "The camera (v1) checks that a waiter was at the table; an NFC tap (v2) is next."],
         ["image49", "Suggested tip", "Customer sees who served them, what was done, and a tip %."], ["image50", "Learning", "Stars, tags, a comment and the tip itself teach the formula."]]
         .map(([i, h, p], k) => `<div class="row" data-in="${0.45 + k * 0.12}">${ic(i, "sm")}<div><h4>${h}</h4><p>${p}</p></div></div>`).join("")}</div>${FOOT}`,
   });
@@ -396,13 +396,13 @@ export function buildSlides(cfg) {
   S.push({
     id: "simresults", title: "Results · simulation", section: "Results", theme: "light", duration: 9,
     claims: ["simresults"],
-    notes: "Before the real room, we ran the real seat logic on 700 noisy simulated runs. Accuracy stayed above 98 percent in every scenario, even with lights dimmed, and no seat was ever wrongly released. The simulation also told us to raise the occupied delay from 3 to 5 seconds.",
+    notes: "Before the real room, we ran the real seat logic on 700 noisy simulated runs. Accuracy stayed above 98 percent in every scenario, even with lights dimmed, and no seat was wrongly released in these seven scenarios. In a later, harder test with trips of 1 to 10 minutes, guests who left a bag always kept the table, but 51 percent of guests who left nothing lost it, so they should check in by QR to get the full 10 minutes. The simulation also told us to raise the occupied delay from 3 to 5 seconds.",
     html: `${head("Results · simulation", "700 noisy runs, zero wrong releases")}
       <div class="card abs sr-chart" data-in="0.15"><div class="sr-h">State accuracy by scenario (%) · axis from 95 to 100</div>
         <div class="sr-axis">${[95, 96, 97, 98, 99, 100].map((v) => `<span style="left:${((v - 95) / 5) * 100}%">${v}</span>`).join("")}</div>
         ${SIM.map(([n, v]) => `<div class="sr-row"><span class="sr-n">${n}</span><span class="sr-track">${[1, 2, 3, 4].map((g) => `<i style="left:${g * 20}%"></i>`).join("")}<span class="sr-bar" data-v="${v}"></span></span><span class="sr-v" data-v="${v}">0.0</span></div>`).join("")}
       </div>
-      <div class="abs sr-stats">${[["700", "simulated runs", "100 per scenario, with 15% missed detections, jitter and false boxes"], ["0", "wrong releases", "no seat was released while someone still had it"], ["~30 s", "to notice leaving", "from the person leaving to the table showing Away"]]
+      <div class="abs sr-stats">${[["700", "simulated runs", "100 per scenario, with missed detections, jitter and false boxes"], ["0", "wrong releases", "no seat was released while someone still had it"], ["~30 s", "to notice leaving", "from the person leaving to the table showing Away"]]
         .map(([b, u, p], k) => `<div data-in="${0.4 + k * 0.15}"><div><span class="big sr-big" data-final="${b}" style="font-size:76px">${b}</span> <b style="font-size:28px">${u}</b></div><p>${p}</p></div>`).join("")}
         <p class="sr-tune" data-in="1.0">Tuning: occupied-after 3 s let 59% of walk-pasts mark a table; 5 s cut it to 3%.</p></div>${FOOT}`,
     render(t, el) {
@@ -464,7 +464,7 @@ export function buildSlides(cfg) {
   });
 
   // 23 --------------------------------------------------------------- semester timeline
-  const EV = [["Oct 5", "Survey of related projects"], ["Oct 14", "Firmware compiles; 700-run simulation"], ["Oct 19", "Offline buffer proven"], ["Nov 2", "Checkpoint 1: prototype"],
+  const EV = [["Oct 5", "Survey of related projects"], ["Oct 14", "Firmware compiles; 700-run simulation"], ["Oct 19", "Offline buffer tested"], ["Nov 2", "Checkpoint 1: prototype"],
     ["Nov 5", "Tip system added"], ["Nov 21", "Real room test at T1"], ["Nov 23", "Checkpoint 2"], ["Dec", "NFC sticker tap tested"], ["Dec 21", "Expo app, website, concept video"]];
   S.push({
     id: "timeline", title: "Timeline", section: "Market, status, next", theme: "light", duration: 9,
@@ -483,9 +483,9 @@ export function buildSlides(cfg) {
   S.push({
     id: "status", title: "Status and next steps", section: "Market, status, next", theme: "light", duration: 9,
     claims: ["status"],
-    notes: "We are honest about what is proven. The camera, timers, website, offline buffer and the NFC tap were tested for real. Booking, points, the tip formula and the app were tested in simulation and rehearsal scripts. Next: a multi-table test, wiring NFC into tip matching, and a pilot at a real café.",
-    html: `${head("Status and next steps", "What is proven, and what comes next")}
-      <div class="abs ss-cols">${[["Tested in a real room", "free", ["Camera detection and seat timers", "Website and staff view", "Offline buffer (microSD)", "NFC sticker tap (iPhone)"]],
+    notes: "We are honest about what is tested. The camera, timers, website, offline buffer and the NFC tap were tested for real. Booking, points, the tip formula and the app were tested in simulation and rehearsal scripts. Next: a multi-table test, wiring NFC into tip matching, and a pilot at a real café.",
+    html: `${head("Status and next steps", "What is tested, and what comes next")}
+      <div class="abs ss-cols">${[["Tested with real hardware", "free", ["Camera detection and seat timers", "Website and staff view", "Offline buffer (microSD)", "NFC sticker tap (iPhone)"]],
         ["Built, tested in simulation", "away", ["Booking and holds", "Seat points and streaks", "Tip formula and checkout", "Expo app on the same API"]],
         ["Next", "copper", ["Multi-table room test, scored runs", "Send NFC taps to the server's tip matching", "Signed tag links that can't be copied", "Pilot at one or two real cafés"]]]
         .map(([h, c, items], k) => `<div class="card ss-col" data-in="${0.2 + k * 0.15}"><h3><span class="dot" style="background:${c === "copper" ? "#B0673A" : STATE_C[c === "free" ? "free" : "away"]};width:20px;height:20px"></span>${h}</h3><ul>${items.map((x, j) => `<li data-in="${0.45 + k * 0.15 + j * 0.08}">${x}</li>`).join("")}</ul></div>`).join("")}</div>${FOOT}`,

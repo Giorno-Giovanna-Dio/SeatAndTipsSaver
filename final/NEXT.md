@@ -11,8 +11,6 @@
 
 ## Left to do
 - 12/21: hand in `final/report/Team03_Report.pdf` (source `report.html`, rebuild with `node final/report/build.js`, charts with `figs/make_figs.py`). Read it once first. Practise the talk.
-- Redeploy landing and presentation: wording changed ("A short restroom break keeps the seat"; "within 2 s" removed).
-- The concept video (scene 13) still says "within two seconds": no log proves it. Re-render that scene or be ready to say it is from our notes.
 - 12/25 23:55: PeerReview_03_41370034H.pdf and TeamEvaluation_03_41370034H.pdf.
 - Try the app on a real phone in Expo Go (only the web build is tested).
 - Ask David: merge `final-deliverables` into `main`?

@@ -61,10 +61,10 @@
     <div id="ftag"><i>●</i><span id="ftxt">Real recording · Nov 21</span></div>
     <div id="tl">
       <div id="rail"></div><div id="railfill"></div>
-      <div class="row" id="r0" style="top:0"><div class="dot"></div><div class="time">13:55:51</div><div class="state" style="background:var(--occupied)">Occupied</div><div class="note">they sat down</div><div class="ok">✓ &lt; 2 s</div></div>
-      <div class="row" id="r1" style="top:150px"><div class="dot"></div><div class="time">13:57:27</div><div class="state" style="background:var(--away)">Away</div><div class="note">~30 s after leaving</div><div class="ok">✓ &lt; 2 s</div></div>
-      <div class="row" id="r2" style="top:300px"><div class="dot"></div><div class="time">14:02:27</div><div class="state" style="background:var(--released)">Released</div><div class="note">5 min later</div><div class="ok">✓ &lt; 2 s</div></div>
-      <div class="row" id="r3" style="top:450px"><div class="dot"></div><div class="time">14:02:38</div><div class="state" style="background:var(--free)">Free</div><div class="note">11 s later</div><div class="ok">✓ &lt; 2 s</div></div>
+      <div class="row" id="r0" style="top:0"><div class="dot"></div><div class="time">13:55:51</div><div class="state" style="background:var(--occupied)">Occupied</div><div class="note">they sat down</div><div class="ok">✓</div></div>
+      <div class="row" id="r1" style="top:150px"><div class="dot"></div><div class="time">13:57:27</div><div class="state" style="background:var(--away)">Away</div><div class="note">~30 s after leaving</div><div class="ok">✓</div></div>
+      <div class="row" id="r2" style="top:300px"><div class="dot"></div><div class="time">14:02:27</div><div class="state" style="background:var(--released)">Released</div><div class="note">5 min later</div><div class="ok">✓</div></div>
+      <div class="row" id="r3" style="top:450px"><div class="dot"></div><div class="time">14:02:38</div><div class="state" style="background:var(--free)">Free</div><div class="note">11 s later</div><div class="ok">✓</div></div>
     </div>
   </div>
 
@@ -80,7 +80,7 @@
 </div>
 <script>
 // VO (scene time): "Does it work?" .4 · "On November 21st…" 1.3 · "They sat down: Occupied." 5.7/6.6 · "They left: Away" 7.6/8.3
-// "Five minutes on: Released." 10.3/11.5 · "Eleven seconds later: Free." 12.3/13.7 · "Every change… 2 s" 14.2 · "700 runs" 17.1 · "not one…" 19.8
+// "Five minutes on: Released." 10.3/11.5 · "Eleven seconds later: Free." 12.3/13.7 · "In the room…" 15.0 · "700 runs" 17.3 · "not one…" 20.0
 const C = { occupied: '#B5532F', away: '#D49A2A', released: '#7A4A2A', free: '#3E8E41' };
 const ROWS = [[6.6, 'occupied'], [8.3, 'away'], [11.5, 'released'], [13.7, 'free']];
 const SIM = [['Normal stay', 100.0], ['Restroom break', 99.9], ['Bag left', 99.9], ['Bag-only “saved” seat', 98.5],
@@ -96,10 +96,10 @@ CUTS.forEach(([a, b, off]) => { for (let n = Math.round((a + off) * 30); n <= Ma
   clipEl.appendChild(im); FRAMES[n] = im; } });
 let curFrame = null;
 const CAPS = [[1.2, 6.2, 'Room test · Nov 21, 2026 · outdoor table T1 · 4 people'],
-  [6.3, 14.0, 'Real timeline from the room test'],
-  [14.1, 16.6, 'Every change reached the laptop <b>within 2 s</b>'],
-  [17.2, 22.8, '700 noisy simulation runs · <b>0 wrong releases</b>']];
-const SPLIT = 16.6;
+  [6.3, 14.8, 'Real timeline from the room test'],
+  [14.9, 16.9, 'In the room, the timers ran <b>as designed</b>'],
+  [17.4, 22.8, '700 noisy simulation runs · <b>0 wrong releases</b>']];
+const SPLIT = 16.85;
 const bars = $('#bars');
 SIM.forEach(([n, v], i) => { const d = document.createElement('div'); d.className = 'bar'; d.id = 'b' + i;
   d.innerHTML = `<div class="name">${n}</div><div class="track"><div class="fill"></div></div><div class="val">${v.toFixed(1)}%</div>`; bars.appendChild(d); });
@@ -129,13 +129,13 @@ window.SCENE = { duration: 23, render(t) {
     dot.style.borderColor = on > .01 ? hexMix('#4a3a30', '#FAF6F1', on) : 'rgba(250,246,241,.25)';
     dot.style.transform = `scale(${1 + .25 * pop})`; dot.style.boxShadow = `0 0 ${36 * on}px ${C[s]}aa`;
     const st = r.querySelector('.state'); st.style.opacity = on; st.style.transform = `translateX(${(1 - on) * 18}px) scale(${1 + .08 * pop})`;
-    const ok = r.querySelector('.ok'), ko = prog(t, 14.25 + i * .12, 14.6 + i * .12, ease.back); ok.style.opacity = clamp(ko); ok.style.transform = `scale(${.6 + .4 * ko})`;
+    const ok = r.querySelector('.ok'), ko = prog(t, 15.0 + i * .12, 15.35 + i * .12, ease.back); ok.style.opacity = clamp(ko); ok.style.transform = `scale(${.6 + .4 * ko})`;
   });
   // part 2
   const p2in = prog(t, SPLIT, SPLIT + .7, ease.out), p2 = $('#p2');
   p2.style.opacity = p2in; p2.style.transform = `translateY(${(1 - p2in) * 30}px)`;
-  const n = Math.round(700 * prog(t, 17.0, 18.8, ease.out)); $('#cnt').textContent = n;
-  const z = prog(t, 19.7, 20.2, ease.back); $('#zero').style.opacity = clamp(z); $('#zero').style.transform = `scale(${.85 + .15 * z})`;
+  const n = Math.round(700 * prog(t, 17.3, 19.1, ease.out)); $('#cnt').textContent = n;
+  const z = prog(t, 20.0, 20.5, ease.back); $('#zero').style.opacity = clamp(z); $('#zero').style.transform = `scale(${.85 + .15 * z})`;
   $('#bars .bh').style.opacity = prog(t, 17.3, 17.8);
   SIM.forEach(([, v], i) => { const b = $('#b' + i), a = 17.5 + i * .2, k = prog(t, a, a + .9, ease.out);
     b.style.opacity = prog(t, a - .1, a + .3, ease.out); b.querySelector('.fill').style.width = (v * k) + '%'; });

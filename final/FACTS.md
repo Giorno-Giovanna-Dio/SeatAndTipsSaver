@@ -48,9 +48,9 @@ Mount camera high → laptop runs **YOLO11n on ~15 frames** to find table + benc
 - Points: +10 for leaving on time, +5 more if you leave after a reminder; streaks unlock booking further ahead and longer holds. No fines.
 - Staff: live camera (café network only), Record button (.mp4), mark table free / end session, phone address + printable QR cards.
 - Reliability: board finds the server itself on the Wi-Fi; Wi-Fi runs in a background task so detection never waits;
-  microSD buffers seat events and replays them without duplicates (proven Oct 19: 3 events kept through a restart);
+  microSD buffers seat events and replays them without duplicates (tested Oct 19, no saved log: 3 events kept through a restart);
   fixed https address (Tailscale Funnel) for phones on mobile data.
-- Privacy: IDs are anonymous and stay on the board; only table states, counts and times are stored; video is saved only when staff press Record. No cameras images stored otherwise.
+- Privacy: IDs are anonymous; from the camera, only table states, counts and times are stored; video is saved only when staff press Record. No cameras images stored otherwise.
 
 ## Tip Recommendation System
 - Why: service quality only weakly predicts tip size (Lynn & McCall, 2000, meta-analysis), so tips can reward the wrong things. SeatSaver reuses the same camera to log real effort.
@@ -72,7 +72,7 @@ Mount camera high → laptop runs **YOLO11n on ~15 frames** to find table + benc
 - Tuning: occupied-after 3 s let 59% of walk-pasts mark a table occupied; **5 s → 3%** (chosen).
 - Real room test, **Nov 21, 2026**, outdoor table T1 (4 seats, two benches), 4 people (1 admin, 2 customers, 1 waiter):
   13:55:51 Occupied (sat down) → 13:57:27 Away (~30 s after leaving) → 14:02:27 Released (5 min later) → 14:02:38 Free (11 s later).
-  Each change reached the laptop **within 2 s**; both customers left a 5-star review; 6:38 of video recorded.
+  Both customers left a 5-star review; 6:38 of video recorded.
 - Lessons: zone too small (backpack on bench missed) → redo zone with benches; waiter wore no orange shirt → no duties confirmed, no tip suggested → standard 10% team tip + waiter reminder; QR cards pointed to the wrong address → fixed; board reload restarted T1 at free → server now resets tables on board reload.
 
 ## Honest status (say this, don't overclaim)
@@ -81,7 +81,7 @@ Mount camera high → laptop runs **YOLO11n on ~15 frames** to find table + benc
 - New for the final: Expo mobile app, landing page, polished concept video.
 - Expo app (mobile/, Expo SDK 58): Seats (live, polls every 3 s), My table (check in 120 min, +60), Book (hold 10 min), Points, Checkout + tip, Settings, demo mode with clear banner, deep link seatsaver://table/T1.
   Verified: mobile/scripts/verify_web.py 10/10 PASS on the web build against the live FastAPI server + fake camera (checkout showed "Suggested tip: 13%"). Not yet run on a physical phone.
-- Backend tests on Mac: pytest 107 passed, 5 skipped (need OpenCV).
+- Backend tests on Mac: pytest 129 passed (Dec 19).
 - Built and tested for real (small): NFC sticker tap opens the waiter page with the table filled in (iPhone).
 - Not done: multi-table room test, scored scenario runs in a real room, NFC wired into the server's tip matching.
 
