@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SeatSaver: Fair seats for everyone</title>
+  <meta name="description" content="SeatSaver: human-centered smart seating for cafés, plus a Tip Recommendation System. One AI camera, seat timers, a live seat map on any phone. CSC9017 IoT, NTNU, Team 03.">
+  <meta name="theme-color" content="#231812">
+  <meta property="og:title" content="SeatSaver: Fair seats for everyone">
+  <meta property="og:description" content="Human-Centered Smart Seating for Cafés, plus a Tip Recommendation System.">
+  <meta property="og:image" content="assets/device.webp">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="top">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="SeatSaver, back to top">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="#B0673A"/><path d="M9 21V13a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v8M7 21h18M11 21v3M21 21v3" fill="none" stroke="#FAF6F1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>SeatSaver</span>
+      </a>
+      <nav aria-label="Sections">
+        <ul class="nav-links">
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#logic">Seat logic</a></li>
+          <li><a href="#tips">Tips</a></li>
+          <li><a href="#results">Results</a></li>
+          <li><a href="#team">Team</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Human-Centered Smart Seating for Cafés</p>
+          <h1 id="hero-title">Fair seats<br>for everyone.</h1>
+          <p class="lede">One AI camera over the table tells a restroom break from a seat someone left hours ago, shows every phone which tables are free, and suggests tips based on the service actually given.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" data-link="video" href="#">Watch the concept video</a>
+            <a class="btn btn-ghost" data-link="app" href="#">Try the app</a>
+            <a class="btn btn-ghost" data-link="github" href="#">GitHub</a>
+          </div>
+          <p class="hero-meta">CSC9017 IoT Applications and Practice · NTNU · Fall 2026 · Team 03</p>
+        </div>
+        <figure class="hero-device">
+          <img src="assets/device.webp" width="760" height="1125" alt="Render of the SeatSaver device: a cream and brown enclosure with a wide-angle camera lens on top and the SeatSaver name on the front." fetchpriority="high">
+        </figure>
+      </div>
+    </section>
+
+    <!-- PROBLEM -->
+    <section class="section" id="problem" aria-labelledby="problem-title">
+      <div class="wrap">
+        <p class="kicker">The problem</p>
+        <h2 id="problem-title">Café seats are shared, but nobody can see who is really using them.</h2>
+        <ol class="pains">
+          <li class="reveal">
+            <span class="num">01</span>
+            <h3>Seat hogging</h3>
+            <p>A bag or laptop keeps a seat for hours while its owner is away.</p>
+          </li>
+          <li class="reveal">
+            <span class="num">02</span>
+            <h3>Away or gone?</h3>
+            <p>A restroom break looks the same as leaving. Releasing too early is unfair; too late wastes seats.</p>
+          </li>
+          <li class="reveal">
+            <span class="num">03</span>
+            <h3>No live info</h3>
+            <p>Customers walk in without knowing which tables are free, held, or about to free up.</p>
+          </li>
+        </ol>
+        <blockquote class="question reveal">
+          <p>How can technology help people share limited café seating more fairly, without nagging them?</p>
+          <cite>Our design question</cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section section-paper" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <p class="kicker">How it works</p>
+        <h2 id="how-title">Sense, understand, show, act, reward.</h2>
+        <ol class="steps">
+          <li class="reveal"><span class="step-n">1</span><h3>Sense</h3><p>One AI camera over the table finds people and bags on the board itself. No per-seat sensors.</p></li>
+          <li class="reveal"><span class="step-n">2</span><h3>Understand</h3><p>Seat timers decide occupied, away, or released.</p></li>
+          <li class="reveal"><span class="step-n">3</span><h3>Show</h3><p>Live seat map on any phone; staff view with the camera.</p></li>
+          <li class="reveal"><span class="step-n">4</span><h3>Act</h3><p>Scan the table QR to check in, extend, leave or book ahead.</p></li>
+          <li class="reveal"><span class="step-n">5</span><h3>Reward</h3><p>Seat points for leaving on time. No fines, ever.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- DEVICE -->
+    <section class="section" id="device" aria-labelledby="device-title">
+      <div class="wrap device-grid">
+        <div>
+          <p class="kicker">The device</p>
+          <h2 id="device-title">One small camera board does the seeing.</h2>
+          <p class="body-lg">A Realtek AMB82-mini runs the detector on its own chip, so only table states leave the board.</p>
+          <dl class="specs">
+            <div><dt>Board</dt><dd>Realtek AMB82-mini (RTL8735B)</dd></div>
+            <div><dt>Compute</dt><dd>500 MHz MCU + 0.4 TOPS NPU</dd></div>
+            <div><dt>Camera</dt><dd>JXF37, 1080p, 130° wide-angle</dd></div>
+            <div><dt>Detector</dt><dd>YOLOv4-tiny on the NPU, 5.2 frames/s (65 ms per frame)</dd></div>
+            <div><dt>Network</dt><dd>Dual-band Wi-Fi; finds the server on its own</dd></div>
+            <div><dt>Offline</dt><dd>Real-time clock + microSD buffer that replays seat events without duplicates</dd></div>
+            <div><dt>Power</dt><dd>5 V USB: a phone charger or power bank</dd></div>
+          </dl>
+          <p class="note">Detection keeps one anonymous ID per person across frames; a person counts for a table after 5 s. Bags and laptops are detected too, so a "saved" seat is told apart from an empty one.</p>
+        </div>
+        <div class="device-media">
+          <figure class="frame reveal">
+            <img src="assets/cam-occupied.webp" width="960" height="584" loading="lazy" alt="Wide-angle camera frame of an outdoor wooden table: two people are seated inside detection boxes and the overlay reads T1 Occupied.">
+            <figcaption>What the board sees: people boxed with anonymous IDs, table T1 marked Occupied.</figcaption>
+          </figure>
+          <div class="mounts">
+            <figure class="reveal">
+              <img src="assets/mount-2.webp" width="720" height="960" loading="lazy" alt="The camera board taped high on a wooden beam, pointing down at the table area.">
+            </figure>
+            <figure class="reveal">
+              <img src="assets/mount-3.webp" width="720" height="960" loading="lazy" alt="The camera board on the beam with its USB cable running to a power bank.">
+            </figure>
+          </div>
+          <p class="caption">Mounted high over the test table, powered by a USB power bank.</p>
+        </div>
+      </div>
+      <div class="wrap setup reveal">
+        <h3>Room setup, no firmware upload</h3>
+        <ol class="setup-steps">
+          <li>Mount the camera high</li>
+          <li>Laptop runs YOLO11n on ~15 frames to find table and benches</li>
+          <li>Staff fix boxes and seat counts</li>
+          <li>Board downloads the layout over Wi-Fi</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- SEAT LOGIC -->
+    <section class="section section-dark" id="logic" aria-labelledby="logic-title">
+      <div class="wrap logic-grid">
+        <div class="logic-copy">
+          <p class="kicker">Seat logic</p>
+          <h2 id="logic-title">A restroom break never loses the seat.</h2>
+          <p class="body-lg">Four states and a few patient timers. Coming back while Away puts the table straight back to Occupied.</p>
+          <ol class="rules" id="rules">
+            <li data-step="0"><span class="dot s-free"></span><strong>Free → Occupied</strong><span>a person is seen for 5 s</span></li>
+            <li data-step="1"><span class="dot s-occupied"></span><strong>Occupied → Away</strong><span>nobody for 30 s</span></li>
+            <li data-step="2"><span class="dot s-away"></span><strong>Away → Released</strong><span>5 min with nothing left, 10 min with a bag</span></li>
+            <li data-step="3"><span class="dot s-released"></span><strong>Released → Free</strong><span>table empty for 10 s</span></li>
+            <li data-step="4"><span class="dot s-occupied"></span><strong>Away → Occupied</strong><span>the person comes back</span></li>
+          </ol>
+          <p class="note note-dark">Checked-in customers keep a 10-minute grace; checking out on the phone frees the table as soon as the camera sees it empty.</p>
+          <div class="logic-controls">
+            <button class="btn btn-small" id="logic-toggle" type="button" aria-pressed="false">Pause</button>
+            <button class="btn btn-small btn-ghost-dark" id="logic-next" type="button">Next step</button>
+          </div>
+        </div>
+        <figure class="diagram" aria-labelledby="diagram-cap">
+          <svg viewBox="0 0 640 480" role="img" aria-labelledby="diagram-title diagram-desc" id="state-svg">
+            <title id="diagram-title">Seat state diagram</title>
+            <desc id="diagram-desc">Free goes to Occupied after a person is seen for 5 seconds. Occupied goes to Away after nobody is seen for 30 seconds. Away goes to Released after 5 minutes, or 10 minutes with a bag left. Released goes to Free after the table is empty for 10 seconds. Away returns to Occupied if the person comes back.</desc>
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8a7666"/></marker>
+              <marker id="arrow-on" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#E7B48C"/></marker>
+            </defs>
+            <!-- edges -->
+            <g class="edges" fill="none" stroke-width="2.5">
+              <path class="edge" data-edge="0" d="M222 110 H 412" />
+              <path class="edge" data-edge="1" d="M500 160 V 318" />
+              <path class="edge" data-edge="2" d="M412 370 H 222" />
+              <path class="edge" data-edge="3" d="M140 318 V 160" />
+              <path class="edge edge-back" data-edge="4" d="M560 320 C 620 270, 620 210, 560 160" />
+            </g>
+            <g class="edge-labels">
+              <text x="317" y="92" text-anchor="middle">person 5 s</text>
+              <text x="486" y="244" text-anchor="end">nobody 30 s</text>
+              <text x="317" y="356" text-anchor="middle">5 min, or</text>
+              <text x="317" y="398" text-anchor="middle">10 min with a bag</text>
+              <text x="154" y="244">empty 10 s</text>
+              <text x="616" y="244" text-anchor="start" class="lbl-back" transform="rotate(90 616 244)" dx="-34">comes back</text>
+            </g>
+            <!-- nodes -->
+            <g class="node" data-node="0" transform="translate(140 110)">
+              <rect x="-82" y="-48" width="164" height="96" rx="22" />
+              <circle cx="-50" cy="0" r="9" fill="#3E8E41" />
+              <text x="-30" y="7">Free</text>
+            </g>
+            <g class="node" data-node="1" transform="translate(500 110)">
+              <rect x="-88" y="-48" width="176" height="96" rx="22" />
+              <circle cx="-58" cy="0" r="9" fill="#B5532F" />
+              <text x="-38" y="7">Occupied</text>
+            </g>
+            <g class="node" data-node="2" transform="translate(500 370)">
+              <rect x="-88" y="-48" width="176" height="96" rx="22" />
+              <circle cx="-42" cy="0" r="9" fill="#D49A2A" />
+              <text x="-22" y="7">Away</text>
+            </g>
+            <g class="node" data-node="3" transform="translate(140 370)">
+              <rect x="-82" y="-48" width="164" height="96" rx="22" />
+              <circle cx="-62" cy="0" r="9" fill="#7A4A2A" stroke="#E9D9C8" stroke-width="2" />
+              <text x="-42" y="7">Released</text>
+            </g>
+            <circle class="token" id="token" r="7" cx="140" cy="110" opacity="0" />
+          </svg>
+          <figcaption id="diagram-cap" class="diagram-cap" aria-live="polite">Free: waiting for someone to sit down.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <p class="kicker">On your phone</p>
+        <h2 id="features-title">One website for customers, one view for staff.</h2>
+        <p class="body-lg narrow">Works in any phone browser, with a new Expo mobile app for the final. Phones on mobile data reach it through a fixed https address.</p>
+
+        <div class="feature-block">
+          <div class="feature-text">
+            <h3>For customers</h3>
+            <ul class="ticks">
+              <li><strong>Live seat map.</strong> See which tables are free, occupied, away or reserved before you walk in.</li>
+              <li><strong>QR check-in.</strong> Scan the table card for 120 min; buy something to extend +60 min.</li>
+              <li><strong>Booking.</strong> Free-soon prediction, a 10-minute hold, the camera confirms you arrived, no-shows are released.</li>
+              <li><strong>Seat points, no fines.</strong> +10 for leaving on time, +5 more if you leave after a reminder. Streaks unlock booking further ahead and longer holds.</li>
+              <li><strong>Reminders and your own account.</strong> Passwords are stored hashed.</li>
+            </ul>
+          </div>
+          <div class="phones" role="list">
+            <figure class="phone reveal" role="listitem"><img src="assets/app-seatmap.webp" width="560" height="953" loading="lazy" alt="Phone screen titled Seats right now: a map with Table 1 shown as Occupied, free around 09:02 PM, and a colour legend for free, occupied, away, abandoned and reserved."><figcaption>Seat map</figcaption></figure>
+            <figure class="phone reveal" role="listitem"><img src="assets/app-mytable.webp" width="560" height="953" loading="lazy" alt="Phone screen for Table 1 showing 120 min time left, the camera status Occupied, and a button to buy a drink and extend by 60 minutes."><figcaption>My table</figcaption></figure>
+            <figure class="phone reveal" role="listitem"><img src="assets/app-points.webp" width="560" height="953" loading="lazy" alt="Phone screen showing 10 seat points, a streak of on-time releases, a 10-minute booking hold, and the note: no fines."><figcaption>Seat points</figcaption></figure>
+          </div>
+        </div>
+
+        <div class="feature-block feature-flip">
+          <div class="feature-text">
+            <h3>For staff</h3>
+            <ul class="ticks">
+              <li><strong>Live camera.</strong> Visible on the café network only.</li>
+              <li><strong>Record button.</strong> Saves an .mp4 only when staff press it.</li>
+              <li><strong>Table control.</strong> Mark a table free or end a session.</li>
+              <li><strong>Setup helpers.</strong> Phone address and printable QR cards for each table.</li>
+            </ul>
+          </div>
+          <div class="staff-media">
+            <figure class="frame reveal">
+              <img src="assets/staff-camera.webp" width="1028" height="790" loading="lazy" alt="Staff view titled Live camera: the outdoor table marked T1 Free, with a copper Record button and a saved recording file name below.">
+              <figcaption>Staff view: live camera and the Record button.</figcaption>
+            </figure>
+            <figure class="phone phone-sm reveal"><img src="assets/app-staff.webp" width="560" height="953" loading="lazy" alt="Phone screen titled Tables now: Table 1 with a suggested 13% tip, the waiter's logged duties, and a Flagged logs section that is empty."><figcaption>Tables now</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIPS -->
+    <section class="section section-paper" id="tips" aria-labelledby="tips-title">
+      <div class="wrap">
+        <p class="kicker">Tip Recommendation System</p>
+        <h2 id="tips-title">Tips based on the service you actually got.</h2>
+        <p class="body-lg narrow">Service quality only weakly predicts tip size (Lynn &amp; McCall, 2000, meta-analysis), so tips can reward the wrong things. SeatSaver logs real effort and turns it into a suggestion. Tipping is always optional.</p>
+
+        <ol class="flow">
+          <li class="reveal"><span>1</span>Waiter taps duty numbers on their phone.</li>
+          <li class="reveal"><span>2</span>The visit is checked at the table (camera in v1, NFC tap in v2, see below).</li>
+          <li class="reveal"><span>3</span>The duty log and the visit are matched within ±3 min.</li>
+          <li class="reveal"><span>4</span>A formula suggests a tip %.</li>
+          <li class="reveal"><span>5</span>The customer sees who served them and what was done, picks a tip, leaves a review.</li>
+          <li class="reveal"><span>6</span>Every checkout becomes training data.</li>
+        </ol>
+
+        <div class="calc reveal" id="calc">
+          <div class="calc-inputs">
+            <h3>Try the formula</h3>
+            <p class="calc-help">Pick the duties a waiter did (all assumed confirmed). Refills, special requests and fixes each add +1%, up to +5%.</p>
+            <fieldset class="duties">
+              <legend>Duties</legend>
+              <div class="duty-grid" id="duty-grid"></div>
+            </fieldset>
+            <div class="slider">
+              <label for="first">First visit after <output id="first-out" for="first">1 min</output></label>
+              <input type="range" id="first" min="0" max="15" step="1" value="1">
+              <div class="slider-scale" aria-hidden="true"><span>0</span><span>3</span><span>10</span><span>15 min</span></div>
+            </div>
+          </div>
+          <div class="calc-result" aria-live="polite">
+            <p class="calc-label">Suggested tip</p>
+            <p class="calc-pct"><span id="tip-pct">13</span>%</p>
+            <p class="calc-math" id="tip-math">10 + 1 + 2 = 13%</p>
+            <ul class="calc-lines" id="tip-lines"></ul>
+            <p class="calc-rule">Base 10%. +1% per confirmed 4, 8 or 9 (max +5%). +2% first visit within 3 min. −2% first visit after 10 min. Kept between 5% and 20%.</p>
+            <button class="btn btn-small btn-ghost" id="calc-reset" type="button">Reset to the 13% example</button>
+          </div>
+        </div>
+        <p class="note">No match: the log is flagged for admin. Nothing logged: the customer can still tip the standard 10% to the team.</p>
+
+        <div class="nfc">
+          <div class="nfc-text">
+            <h3>Checking the waiter's visit: v1 camera, v2 NFC tap</h3>
+            <div class="versions">
+              <div class="version">
+                <p class="v-tag v-fail">v1 · failed in the room</p>
+                <p>The camera looked for an <strong>orange shirt</strong> at the table for ≥10 s (≥40% orange pixels in the shoulder area). On Nov 21 the waiter wore no orange shirt, so no duties were confirmed and no tip was suggested.</p>
+              </div>
+              <div class="version">
+                <p class="v-tag v-ok">v2 · works, tested with a real sticker</p>
+                <p>An <strong>NFC sticker</strong> on each table. The waiter taps their phone on it, the link pops up, and the waiter page opens with the table (T1) already filled in, ready to tap duties 1–9. Cheap, and no camera needed for waiters. Proven on an iPhone.</p>
+              </div>
+            </div>
+            <p class="note">Honest scope: the NFC page is a standalone web demo (no server). It is not yet wired into the server's tip matching, and a tag link alone can be copied; a signed or rotating tag link is future work. <a data-link="nfcDemo" href="#">Open the NFC web demo</a>.</p>
+          </div>
+          <div class="nfc-frames" role="list">
+            <figure class="reveal" role="listitem"><img src="assets/nfc-tap.webp" width="480" height="853" loading="lazy" alt="Hand holding an iPhone over the table after tapping the NFC sticker; a notification with the waiter link appears on the lock screen."><figcaption><span>1</span> Tap the sticker</figcaption></figure>
+            <figure class="reveal" role="listitem"><img src="assets/nfc-page.webp" width="480" height="853" loading="lazy" alt="The iPhone showing the waiter web page with a green NFC tag verified banner and table T1 selected."><figcaption><span>2</span> Table filled in</figcaption></figure>
+            <figure class="reveal" role="listitem"><img src="assets/nfc-duties.webp" width="480" height="853" loading="lazy" alt="The iPhone showing the duty buttons 1 to 9 on the waiter page and a verified service log below."><figcaption><span>3</span> Tap duties 1–9</figcaption></figure>
+          </div>
+        </div>
+
+        <div class="tip-screens">
+          <figure class="phone reveal"><img src="assets/app-waiter.webp" width="560" height="1140" loading="lazy" alt="Waiter log screen with table T1 selected and duty buttons 1 to 9; duties 1 Water and 2 Order are highlighted."><figcaption>Waiter log</figcaption></figure>
+          <figure class="phone reveal"><img src="assets/app-checkout.webp" width="560" height="953" loading="lazy" alt="Check out screen for Table 1: served by Waiter1, a list of duties done, and tip buttons 10%, 13% suggested, 15%, other, and no tip."><figcaption>Customer checkout</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS -->
+    <section class="section" id="results" aria-labelledby="results-title">
+      <div class="wrap">
+        <p class="kicker">Results</p>
+        <h2 id="results-title">What we measured, and where.</h2>
+
+        <h3 class="sub">In simulation <span class="label">700 noisy runs, 100 per scenario</span></h3>
+        <div class="stats">
+          <div class="stat reveal"><p class="stat-n">0</p><p>wrong releases across 700 runs</p></div>
+          <div class="stat reveal"><p class="stat-n">~30 s</p><p>to notice that a person left</p></div>
+          <div class="stat reveal"><p class="stat-n">59% → 3%</p><p>walk-pasts marked occupied, when "occupied after" went from 3 s to 5 s (5 s chosen)</p></div>
+        </div>
+        <table class="acc reveal">
+          <caption>State accuracy by scenario (simulation)</caption>
+          <thead><tr><th scope="col">Scenario</th><th scope="col">Accuracy</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Normal stay</th><td>100.0%</td></tr>
+            <tr><th scope="row">Restroom break</th><td>99.9%</td></tr>
+            <tr><th scope="row">Bag left</th><td>99.9%</td></tr>
+            <tr><th scope="row">Bag-only "saved" seat</th><td>98.5%</td></tr>
+            <tr><th scope="row">Group of 3</th><td>100.0%</td></tr>
+            <tr><th scope="row">Lights dimmed (45% missed detections)</th><td>99.9%</td></tr>
+            <tr><th scope="row">Noisy false detections</th><td>98.3%</td></tr>
+          </tbody>
+        </table>
+
+        <h3 class="sub">In a real room <span class="label">Nov 21, 2026 · outdoor table T1 · 4 seats, two benches · 4 people</span></h3>
+        <ol class="timeline">
+          <li class="reveal">
+            <time>13:55:51</time>
+            <p class="t-state"><span class="dot s-occupied"></span>Occupied</p>
+            <p>Customers sat down.</p>
+            <img src="assets/cam-occupied-2.webp" width="960" height="584" loading="lazy" alt="Camera frame: two customers seated at the table and the waiter standing beside it, overlay T1 Occupied.">
+          </li>
+          <li class="reveal">
+            <time>13:57:27</time>
+            <p class="t-state"><span class="dot s-away"></span>Away</p>
+            <p>~30 s after they left.</p>
+            <img src="assets/cam-away.webp" width="960" height="584" loading="lazy" alt="Camera frame: people walking away from the table, a backpack left on the bench, overlay T1 Away.">
+          </li>
+          <li class="reveal">
+            <time>14:02:27</time>
+            <p class="t-state"><span class="dot s-released"></span>Released</p>
+            <p>5 min later.</p>
+            <div class="t-blank" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="none" stroke="currentColor" stroke-width="3" opacity=".25"/><circle cx="24" cy="24" r="19" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="119.4" stroke-dashoffset="0" transform="rotate(-90 24 24)"/></svg><span>5:00 timer ran out</span></div>
+          </li>
+          <li class="reveal">
+            <time>14:02:38</time>
+            <p class="t-state"><span class="dot s-free"></span>Free</p>
+            <p>11 s later.</p>
+            <img src="assets/staff-camera.webp" width="1028" height="790" loading="lazy" alt="Staff view of the empty table with the overlay T1 Free.">
+          </li>
+        </ol>
+        <p class="caption">Frames are from the camera during that test; the burned-in clock shows when each frame was taken.</p>
+        <div class="stats stats-room">
+          <div class="stat reveal"><p class="stat-n">≤ 2 s</p><p>for each state change to reach the laptop</p></div>
+          <div class="stat reveal"><p class="stat-n">2 of 2</p><p>customers left a 5-star review</p></div>
+          <div class="stat reveal"><p class="stat-n">6:38</p><p>of video recorded</p></div>
+        </div>
+
+        <div class="lessons reveal">
+          <h3>What went wrong, and what we changed</h3>
+          <ul>
+            <li><strong>Zone too small:</strong> a backpack on the bench was missed. We redo the zone to include the benches.</li>
+            <li><strong>No orange shirt:</strong> no duties confirmed, no tip suggested, so the standard 10% team tip was shown and the waiter got a reminder. This led to the NFC tap (v2).</li>
+            <li><strong>QR cards pointed to the wrong address:</strong> fixed.</li>
+            <li><strong>Board reload restarted T1 at free:</strong> the server now resets tables on board reload.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRIVACY -->
+    <section class="section section-dark" id="privacy" aria-labelledby="privacy-title">
+      <div class="wrap privacy-grid">
+        <div>
+          <p class="kicker">Privacy</p>
+          <h2 id="privacy-title">It counts seats, not faces.</h2>
+        </div>
+        <ul class="privacy-list">
+          <li class="reveal"><h3>Anonymous IDs</h3><p>IDs are anonymous and stay on the board.</p></li>
+          <li class="reveal"><h3>Only states are stored</h3><p>Table states, counts and times. Nothing else.</p></li>
+          <li class="reveal"><h3>Video only on request</h3><p>Saved only when staff press Record. No camera images are stored otherwise.</p></li>
+          <li class="reveal"><h3>Café network only</h3><p>The live camera view is not reachable from outside the café network.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- STATUS -->
+    <section class="section" id="status" aria-labelledby="status-title">
+      <div class="wrap">
+        <p class="kicker">Honest status</p>
+        <h2 id="status-title">What is built, what is tested, what is not done.</h2>
+        <div class="status-grid">
+          <div class="status reveal">
+            <h3><span class="dot s-free"></span>Tested in a real room</h3>
+            <ul><li>Camera detection</li><li>Seat timers</li><li>Website</li><li>Staff view</li><li>Offline buffer (3 events kept through a restart, Oct 19)</li><li>NFC sticker tap opens the waiter page (iPhone, small test)</li></ul>
+          </div>
+          <div class="status reveal">
+            <h3><span class="dot s-away"></span>Simulation or rehearsal only</h3>
+            <ul><li>Booking</li><li>Seat points</li><li>Tip system (orange-shirt retest not yet done in a room)</li></ul>
+          </div>
+          <div class="status reveal">
+            <h3><span class="dot s-reserved"></span>New for the final</h3>
+            <ul><li>Expo mobile app</li><li>This landing page</li><li>Polished concept video</li></ul>
+          </div>
+          <div class="status reveal">
+            <h3><span class="dot s-none"></span>Not done yet</h3>
+            <ul><li>Multi-table room test</li><li>Scored scenario runs in a real room</li><li>NFC wired into the server's tip matching</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEAM -->
+    <section class="section section-paper" id="team" aria-labelledby="team-title">
+      <div class="wrap">
+        <p class="kicker">Team 03</p>
+        <h2 id="team-title">Made by four students at NTNU.</h2>
+        <p class="body-lg">CSC9017 IoT Applications and Practice, Fall 2026.</p>
+        <ul class="team">
+          <li class="reveal"><span class="avatar" aria-hidden="true">楊</span><p class="t-name" lang="zh-Hant">楊子葶</p><p class="t-id">41447031S</p></li>
+          <li class="reveal"><span class="avatar" aria-hidden="true">陳</span><p class="t-name" lang="zh-Hant">陳柔蓁</p><p class="t-id">41371125H</p></li>
+          <li class="reveal"><span class="avatar" aria-hidden="true">鍾</span><p class="t-name" lang="zh-Hant">鍾岳熹</p><p class="t-id">41370034H</p></li>
+          <li class="reveal"><span class="avatar" aria-hidden="true">古</span><p class="t-name" lang="zh-Hant">古立雄</p><p class="t-id">61447093S</p></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p class="footer-brand">SeatSaver</p>
+        <p>Fair seats for everyone.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a data-link="video" href="#">Concept video</a></li>
+        <li><a data-link="app" href="#">Expo app</a></li>
+        <li><a data-link="github" href="#">GitHub</a></li>
+      </ul>
+      <p class="footer-small">CSC9017 IoT Applications and Practice · NTNU · Fall 2026 · Team 03. A course project, not a commercial product.</p>
+    </div>
+  </footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
