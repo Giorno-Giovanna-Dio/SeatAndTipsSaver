@@ -87,6 +87,7 @@ Mount camera high → laptop runs **YOLO11n on ~15 frames** to find table + benc
 
 ## Links (fill in when live)
 - GitHub: https://github.com/Giorno-Giovanna-Dio/SeatAndTipsSaver
-- Landing page: TBD
-- Expo app: TBD
+- Landing page: https://seatsaver-sigma.vercel.app
+- Expo app (web, demo mode online): https://seatsaver-app.vercel.app
+- Expo Go update (scan QR in Expo Go): https://expo.dev/accounts/david-the-creator/projects/seatsaver/updates/81b0255e-7758-4a16-adc3-fd7d62c4f45a
 - Concept video: TBD

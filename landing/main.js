@@ -4,7 +4,7 @@
    ============================================================ */
 const LINKS = {
   video: "#",   // concept video URL (e.g. YouTube)
-  app: "#",     // Expo app link (e.g. expo.dev or Expo Go QR page)
+  app: "https://seatsaver-app.vercel.app",     // web version of the Expo app (demo mode online)
   github: "https://github.com/Giorno-Giovanna-Dio/SeatAndTipsSaver",
   nfcDemo: "https://stupendous-douhua-9b0ade.netlify.app/",
 };
