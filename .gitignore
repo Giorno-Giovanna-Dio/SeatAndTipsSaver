@@ -6,3 +6,8 @@ node_modules/
 backend/node_modules/
 *.log
 .DS_Store
+final/video/vo/*.wav
+final/video/vo/*.aiff
+final/video/music/*.wav
+final/video/render/frames/
+final/video/out/

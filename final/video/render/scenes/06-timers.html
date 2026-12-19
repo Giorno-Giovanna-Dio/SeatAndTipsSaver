@@ -1,0 +1,184 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="brand.css">
+<script src="lib.js"></script>
+<style>
+  #head { left: 120px; top: 96px; }
+  #head .title { margin-top: 14px; }
+  #illus { left: 90px; top: 250px; width: 880px; height: 700px; }
+  #chip { position: absolute; left: 530px; top: 394px; transform: translateX(-50%); font-weight: 600; font-size: 30px;
+    padding: 10px 26px; border-radius: 999px; color: #fff; white-space: nowrap; }
+  #timer { position: absolute; left: 110px; top: 296px; display: flex; align-items: center; gap: 22px; }
+  #timer .lab { font-size: 28px; font-weight: 600; }
+  #timer .sub { font-size: 20px; color: var(--muted); margin-top: 4px; letter-spacing: .02em; }
+  #timer .clock { font-variant-numeric: tabular-nums; }
+  #diagram { left: 0; top: 0; width: 1920px; height: 1080px; }
+  .node { position: absolute; left: 1100px; width: 420px; height: 96px; margin-top: -48px; border-radius: 22px;
+    display: flex; align-items: center; gap: 22px; padding: 0 30px; font-size: 38px; font-weight: 600;
+    background: rgba(250, 246, 241, .06); border: 2px solid rgba(250, 246, 241, .14); transform-origin: 50% 50%; }
+  .node .dot { width: 26px; height: 26px; border-radius: 50%; }
+  .node .hint { margin-left: auto; font-size: 20px; font-weight: 500; color: var(--muted); }
+  .elabel { position: absolute; font-size: 24px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+</style></head>
+<body><div class="stage">
+  <div id="head" class="abs">
+    <div class="eyebrow">How it works · Seat timers</div>
+    <div class="title">Away is not gone.</div>
+  </div>
+  <div class="wordmark">Seat<i>Saver</i></div>
+
+  <!-- left: top view of table T1 seen by the camera -->
+  <svg id="illus" class="abs" viewBox="0 0 880 700">
+    <defs>
+      <pattern id="planks" width="480" height="40" patternUnits="userSpaceOnUse">
+        <rect width="480" height="40" fill="#8A4F2C"/><rect y="38" width="480" height="2" fill="#6E3D21"/>
+      </pattern>
+      <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+    </defs>
+    <!-- camera + field of view -->
+    <polygon points="440,64 90,640 790,640" fill="rgba(250,246,241,.035)" stroke="rgba(250,246,241,.18)" stroke-dasharray="6 10" stroke-width="2"/>
+    <g transform="translate(440,40)">
+      <rect x="-46" y="-22" width="92" height="44" rx="12" fill="#FAF6F1"/>
+      <rect x="18" y="-22" width="28" height="44" rx="6" fill="#B0673A"/>
+      <circle cx="-8" cy="0" r="14" fill="#231812"/><circle cx="-8" cy="0" r="5" fill="#4A6FA5"/>
+    </g>
+    <text x="500" y="47" font-size="20" font-weight="600" fill="rgba(250,246,241,.55)" font-family="Avenir Next">AMB82-mini · on-board AI</text>
+    <!-- zone -->
+    <rect id="zone" x="170" y="170" width="540" height="440" rx="26" fill="none" stroke-width="4"/>
+    <text x="190" y="205" font-size="22" font-weight="700" fill="rgba(250,246,241,.7)" font-family="Avenir Next">T1</text>
+    <!-- benches + table -->
+    <rect x="210" y="215" width="460" height="46" rx="10" fill="#5A3A26"/>
+    <rect x="200" y="280" width="480" height="230" rx="12" fill="url(#planks)"/>
+    <rect x="210" y="528" width="460" height="46" rx="10" fill="#5A3A26"/>
+    <!-- bag -->
+    <g id="bag"><rect x="-32" y="-26" width="64" height="52" rx="12" fill="#3B5168"/><rect x="-32" y="-26" width="64" height="20" rx="10" fill="#2E4054"/>
+      <path d="M-14,-26 q14,-16 28,0" stroke="#2E4054" stroke-width="5" fill="none"/></g>
+    <!-- person (top view: shoulders + head) -->
+    <g id="person"><rect x="-50" y="-44" width="18" height="44" rx="9" fill="#C9B29A"/><rect x="32" y="-44" width="18" height="44" rx="9" fill="#C9B29A"/>
+      <ellipse rx="54" ry="24" fill="#D9C7B2"/><circle cy="-4" r="21" fill="#2B1D14"/></g>
+    <!-- detection boxes -->
+    <g id="pbox"><rect x="-66" y="-46" width="132" height="92" fill="none" stroke="#FAF6F1" stroke-width="2.5"/>
+      <rect x="-66" y="-74" width="128" height="28" fill="#FAF6F1"/><text x="-58" y="-53" font-size="19" font-weight="700" fill="#231812" font-family="Avenir Next">person · ID 1</text></g>
+    <g id="bbox"><rect x="-44" y="-38" width="88" height="76" fill="none" stroke="#D49A2A" stroke-width="2.5"/>
+      <rect x="-44" y="-64" width="52" height="26" fill="#D49A2A"/><text x="-38" y="-44" font-size="19" font-weight="700" fill="#231812" font-family="Avenir Next">bag</text></g>
+  </svg>
+  <div id="chip"></div>
+  <div id="timer">
+    <svg width="96" height="96" viewBox="0 0 96 96"><circle cx="48" cy="48" r="40" fill="none" stroke="rgba(250,246,241,.12)" stroke-width="9"/>
+      <circle id="ring" cx="48" cy="48" r="40" fill="none" stroke-width="9" stroke-linecap="round" transform="rotate(-90 48 48)" stroke-dasharray="251.3" stroke-dashoffset="251.3"/></svg>
+    <div><div class="lab"><span id="tlab"></span> <span class="clock" id="tclock"></span></div><div class="sub">Timers sped up for this video</div></div>
+  </div>
+
+  <!-- right: state diagram -->
+  <svg id="diagram" class="abs" viewBox="0 0 1920 1080">
+    <g fill="none" stroke-width="4" marker-end="url(#ah2)">
+      <defs><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+      <path id="e0" d="M1310,370 L1310,444"/>
+      <path id="e1" d="M1310,550 L1310,624"/>
+      <path id="e2" d="M1310,730 L1310,804"/>
+      <path id="e3" d="M1524,858 L1600,858 Q1630,858 1630,828 L1630,348 Q1630,318 1600,318 L1530,318"/>
+      <path id="e4" d="M1096,678 L1050,678 Q1020,678 1020,648 L1020,528 Q1020,498 1050,498 L1090,498"/>
+    </g>
+  </svg>
+  <div class="node" id="n0" style="top:318px"><span class="dot" style="background:var(--free)"></span>Free</div>
+  <div class="node" id="n1" style="top:498px"><span class="dot" style="background:var(--occupied)"></span>Occupied</div>
+  <div class="node" id="n2" style="top:678px"><span class="dot" style="background:var(--away)"></span>Away<span class="hint">seat kept</span></div>
+  <div class="node" id="n3" style="top:858px"><span class="dot" style="background:var(--released)"></span>Released</div>
+  <div class="elabel" id="l0" style="left:1332px;top:392px">person 5 s</div>
+  <div class="elabel" id="l1" style="left:1332px;top:572px">nobody 30 s</div>
+  <div class="elabel" id="l2" style="left:1332px;top:752px">5 min · 10 min with a bag</div>
+  <div class="elabel" id="l3" style="left:1650px;top:572px">empty 10 s</div>
+  <div class="elabel" id="l4" style="left:996px;top:572px;transform:translateX(-100%)">comes back</div>
+
+  <div class="caption" id="cap"></div>
+  <div class="vignette"></div>
+</div>
+<script>
+const C = { free: '#3E8E41', occupied: '#B5532F', away: '#D49A2A', released: '#7A4A2A' };
+const NAME = { free: 'Free', occupied: 'Occupied', away: 'Away', released: 'Released' };
+const NODE = { free: 0, occupied: 1, away: 2, released: 3 };
+// state changes (scene seconds) — synced to vo/06-timers.wav starting at 0.5 s
+const STATES = [[0, 'free'], [2.6, 'occupied'], [5.2, 'away'], [7.2, 'occupied'], [10.2, 'away'], [12.6, 'released'], [13.7, 'free']];
+// which diagram edge lights up when
+const EDGES = [[2.3, 3.3, 0], [4.9, 5.9, 1], [6.9, 8.0, 4], [9.9, 10.7, 1], [12.3, 13.2, 2], [13.4, 14.4, 3]];
+// count-up timers: [start, end, label, simulated seconds, colour, cut-off (timer stops early if person returns)]
+const TIMERS = [[1.9, 2.6, 'person seen ·', 5, 'occupied'], [3.6, 5.2, 'nobody ·', 30, 'away'],
+  [5.3, 8.3, 'away, bag left ·', 600, 'released', 7.0], [9.6, 10.2, 'nobody ·', 30, 'away'],
+  [10.4, 12.6, 'nothing left ·', 300, 'released'], [12.8, 13.7, 'table empty ·', 10, 'free']];
+const CAPS = [[3.3, 6.5, 'Nobody there for 30 s → <b>Away</b>, not gone'],
+  [6.6, 9.2, 'Back from the restroom → <b>still yours</b>'],
+  [9.3, 13.1, '5 min empty (10 with a bag) → <b>Released</b>'],
+  [13.2, 16.2, 'Empty 10 s → <b>Free</b> for the next guest']];
+const SEAT = [330, 551], OUT = [900, 700], BAGSPOT = [480, 551];
+const WALKS = [[1.0, 1.9, OUT, SEAT], [3.0, 3.8, SEAT, OUT], [6.3, 7.1, OUT, SEAT], [9.0, 9.8, SEAT, OUT]];
+const fmt = s => { s = Math.floor(s); return s >= 60 ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : `${s} s`; };
+
+function personAt(t) {
+  for (const [a, b, p, q] of WALKS) if (t >= a && t <= b) { const k = prog(t, a, b); return { x: lerp(p[0], q[0], k), y: lerp(p[1], q[1], k), walking: true }; }
+  // between walks: seated if last walk ended at SEAT
+  let pos = OUT; for (const [a, b, p, q] of WALKS) if (t > b) pos = q;
+  return { x: pos[0], y: pos[1], walking: false };
+}
+function stateAt(t) { let i = 0; STATES.forEach((s, j) => { if (t >= s[0]) i = j; }); return i; }
+
+window.SCENE = { duration: 16, render(t) {
+  // header
+  const h = prog(t, 0, .8, ease.out); $('#head').style.opacity = h; $('#head').style.transform = `translateY(${(1 - h) * 24}px)`;
+  // state + zone colour (blend over .35 s)
+  const i = stateAt(t), cur = STATES[i][1], prev = i ? STATES[i - 1][1] : cur;
+  const k = prog(t, STATES[i][0], STATES[i][0] + .35);
+  const col = hexMix(C[prev], C[cur], k);
+  const zone = $('#zone'); zone.setAttribute('stroke', col); zone.setAttribute('fill', col + '22');
+  const chip = $('#chip'); chip.textContent = 'T1 · ' + NAME[cur]; chip.style.background = col;
+  chip.style.transform = `translateX(-50%) scale(${1 + .12 * Math.sin(Math.PI * k) })`;
+  chip.style.opacity = prog(t, .3, .9, ease.out);
+  // diagram nodes
+  ['free', 'occupied', 'away', 'released'].forEach((s, j) => {
+    const n = $('#n' + j), appear = prog(t, .4 + j * .15, .9 + j * .15, ease.back);
+    const on = s === cur ? k : (s === prev && i ? 1 - k : 0);
+    n.style.opacity = appear * (.38 + .62 * on);
+    n.style.transform = `translateX(${(1 - appear) * 40}px) scale(${1 + .06 * on})`;
+    n.style.borderColor = on > .01 ? hexMix('#4a3a30', C[s], on) : 'rgba(250,246,241,.14)';
+    n.style.boxShadow = `0 0 ${50 * on}px ${C[s]}66`;
+  });
+  for (let e = 0; e < 5; e++) {
+    const p = $('#e' + e), len = p.getTotalLength(), draw = prog(t, 1.0 + e * .12, 1.8 + e * .12);
+    let lit = 0; EDGES.forEach(([a, b, id]) => { if (id === e) lit = Math.max(lit, window_(t, a, b, .25)); });
+    p.style.strokeDasharray = len; p.style.strokeDashoffset = len * (1 - draw);
+    p.setAttribute('stroke', lit > 0 ? hexMix('#5c4a3e', '#FAF6F1', lit) : '#5c4a3e');
+    p.style.strokeWidth = 4 + 3 * lit;
+    const l = $('#l' + e); l.style.opacity = draw * (.6 + .4 * lit); l.style.color = lit > .5 ? '#FAF6F1' : '';
+  }
+  // person + bag + detection boxes
+  const P = personAt(t), person = $('#person');
+  const fadeOut = Math.hypot(P.x - OUT[0], P.y - OUT[1]) < 1 ? 0 : clamp(Math.hypot(P.x - OUT[0], P.y - OUT[1]) / 180);
+  const bob = P.walking ? Math.sin(t * 18) * 6 : 0;
+  person.setAttribute('transform', `translate(${P.x},${P.y}) rotate(${bob})`); person.style.opacity = fadeOut;
+  const inZone = P.x < 690 && P.y < 600 && fadeOut > .9;
+  $('#pbox').setAttribute('transform', `translate(${P.x},${P.y})`); $('#pbox').style.opacity = inZone ? 1 : 0;
+  const carried = (t >= 1.0 && t < 1.9) || (t >= 9.0 && t <= 9.8);
+  const onBench = t >= 1.9 && t < 9.0;
+  const bag = $('#bag'); const bx = carried ? P.x + 70 : BAGSPOT[0], by = carried ? P.y + 6 : BAGSPOT[1];
+  bag.setAttribute('transform', `translate(${bx},${by})`); bag.style.opacity = carried ? fadeOut : (onBench ? 1 : 0);
+  $('#bbox').setAttribute('transform', `translate(${bx},${by})`); $('#bbox').style.opacity = (onBench || (carried && inZone)) && t > 2.0 ? 1 : 0;
+  // timer
+  let shown = 0;
+  for (const [a, b, lab, sim, c, cut] of TIMERS) {
+    const end = cut ?? b;
+    if (t >= a - .2 && t <= end + .5) {
+      const f = clamp((Math.min(t, end) - a) / (b - a));
+      $('#ring').style.strokeDashoffset = 251.3 * (1 - f); $('#ring').setAttribute('stroke', C[c]);
+      $('#tlab').textContent = lab; $('#tclock').textContent = fmt(f * sim) + ' / ' + fmt(sim);
+      shown = window_(t, a - .2, end + .5, .2);
+    }
+  }
+  $('#timer').style.opacity = shown;
+  // caption
+  let cap = 0;
+  for (const [a, b, html] of CAPS) if (t >= a && t <= b) { $('#cap').innerHTML = html; cap = window_(t, a, b, .3); }
+  $('#cap').style.opacity = cap; $('#cap').style.transform = `translateX(-50%) translateY(${(1 - cap) * 14}px)`;
+}};
+window.SCENE.render(0);
+</script>
+</body></html>

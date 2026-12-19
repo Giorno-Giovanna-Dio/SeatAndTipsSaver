@@ -1,0 +1,17 @@
+01-hook        8.39 s   32 words
+02-problem     9.90 s   35 words
+03-meet       10.37 s   28 words
+04-device      9.91 s   30 words
+05-detect     10.01 s   31 words
+06-timers     13.35 s   43 words
+07-customer   17.80 s   60 words
+08-staff       8.63 s   27 words
+09-tips       19.72 s   51 words
+10-nfc        15.46 s   52 words
+11-app         7.32 s   23 words
+12-reliable   13.53 s   41 words
+13-results    21.45 s   55 words
+14-vision      7.50 s   24 words
+15-team        5.26 s   16 words
+16-cta         6.17 s   17 words
+TOTAL VO: 184.778315 s

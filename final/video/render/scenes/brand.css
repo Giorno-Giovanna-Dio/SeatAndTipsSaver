@@ -1,0 +1,25 @@
+/* SeatSaver video brand tokens: colors from final/FACTS.md. Fonts are macOS system fonts (offline). */
+@font-face { font-family: 'SS Serif'; src: url('file:///System/Library/Fonts/NewYork.ttf'); }
+:root {
+  --espresso: #231812; --copper: #B0673A; --cream: #FAF6F1; --ink: #2B1D14;
+  --free: #3E8E41; --occupied: #B5532F; --away: #D49A2A; --released: #7A4A2A; --reserved: #4A6FA5;
+  --muted: rgba(250, 246, 241, .55);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--espresso); }
+body { font-family: 'Avenir Next', 'Helvetica Neue', sans-serif; color: var(--cream); position: relative; }
+.stage { position: absolute; inset: 0; overflow: hidden;
+  background: radial-gradient(1200px 800px at 25% 55%, rgba(176, 103, 58, .16), transparent 70%),
+              radial-gradient(900px 700px at 90% 10%, rgba(176, 103, 58, .08), transparent 70%), var(--espresso); }
+.vignette { position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, .45) 100%); }
+.eyebrow { font-weight: 600; font-size: 22px; letter-spacing: .28em; text-transform: uppercase; color: var(--copper); }
+.title { font-family: 'SS Serif', Georgia, serif; font-weight: 500; font-size: 84px; letter-spacing: -.01em; line-height: 1.05; }
+.abs { position: absolute; }
+/* bottom caption bar used in every scene for on-screen text */
+.caption { position: absolute; left: 50%; bottom: 52px; transform: translateX(-50%); white-space: nowrap;
+  font-size: 38px; font-weight: 500; padding: 18px 34px; border-radius: 16px;
+  background: rgba(250, 246, 241, .08); border: 1px solid rgba(250, 246, 241, .14); }
+.caption b { font-weight: 700; }
+.wordmark { position: absolute; right: 64px; top: 56px; font-weight: 600; font-size: 22px; letter-spacing: .04em; color: var(--muted); }
+.wordmark i { font-style: normal; color: var(--copper); }
